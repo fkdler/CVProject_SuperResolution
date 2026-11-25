@@ -190,15 +190,13 @@ def train(args):
     write_json(output / "report.json", report)
 
 
-def evaluate(args):
-    from drct_ms.evaluation import (PROTOCOLS, input_from_bgr, load_dataset,
-                                    metrics, read_bgr, reflect_pad_to_window, to_bgr_uint8, unpad_output)
+def evaluation_inputs(split, directory, plan):
+    from drct_ms.evaluation import load_dataset, read_bgr
 
-    plan = read_json(args.plan)
-    if args.split == "div2k-valid":
+    if split == "div2k-valid":
         from tools.fetch_set14 import png_header
 
-        dataset = div2k_dataset(args.dataset or DATASET, plan)
+        dataset = div2k_dataset(directory or DATASET, plan)
         pairs, manifest_hash = dataset.valid_pairs, dataset.manifest_sha256
         read_pair = dataset.read_pair
         window = read_json(NETWORK)["network_g"]["window_size"]
@@ -210,7 +208,7 @@ def evaluate(args):
         # Start with the largest allocation so earlier shapes cannot fragment the pool.
         execution_pairs = sorted(pairs, key=padded_area, reverse=True)
     else:
-        directory = args.dataset or ROOT / "data/Set14"
+        directory = directory or ROOT / "data/Set14"
         metadata, manifest_hash = load_dataset(directory)
         pairs = metadata["pairs"]
         execution_pairs = pairs
@@ -221,7 +219,15 @@ def evaluate(args):
             return read_bgr(directory / pair["lr"]["file"]), read_bgr(directory / pair["hr"]["file"]), {
                 "bottom_hr": 0, "right_hr": 0,
             }
+    return execution_pairs, manifest_hash, read_pair
 
+
+def evaluate(args):
+    from drct_ms.evaluation import (PROTOCOLS, input_from_bgr, metrics, reflect_pad_to_window,
+                                    to_bgr_uint8, unpad_output)
+
+    plan = read_json(args.plan)
+    execution_pairs, manifest_hash, read_pair = evaluation_inputs(args.split, args.dataset, plan)
     config = plan["training"]
     ms, model, info = load_model(args.checkpoint, config["mode"], config["seed"], args.conv_backend)
     from drct_ms.self_ensemble import ENSEMBLE_VIEWS, ensemble_forward
@@ -255,6 +261,11 @@ def evaluate(args):
     }
     if adapter_info is not None:
         report["patch_adapter"] = adapter_info
+    if args.bicubic_projection:
+        from drct_ms.back_projection import BicubicX4, interval_error
+        from mindspore import ops
+
+        report["bicubic_projection"] = args.bicubic_projection
     write_json(output / "report.json", report)
     ms.runtime.synchronize()
     ms.runtime.reset_peak_memory_stats()
@@ -263,8 +274,16 @@ def evaluate(args):
         lr, hr, trim = read_pair(image_id)
         value, original_size = reflect_pad_to_window(input_from_bgr(lr), info["config"]["window_size"])
         started = time.perf_counter()
-        sr = ensemble_forward(model, ms.Tensor(value, ms.float32), args.self_ensemble).asnumpy()
+        observed = ms.Tensor(value, ms.float32)
+        prediction = ensemble_forward(model, observed, args.self_ensemble)
+        if args.bicubic_projection and args.bicubic_projection != "baseline":
+            h, w = original_size
+            observed = observed[:, :, :h, :w]
+            operator = BicubicX4(h, w)
+            prediction = operator.correct(prediction[:, :, :h * 4, :w * 4], observed, args.bicubic_projection)
+        sr = prediction.asnumpy()
         inference_seconds = time.perf_counter() - started
+        del prediction
         sr = unpad_output(sr, original_size)
         if sr.shape != (1, 3, hr.shape[0], hr.shape[1]):
             raise ValueError(f"Unexpected output dimensions for {image_id}")
@@ -272,6 +291,16 @@ def evaluate(args):
                "lr_sha256": pair["lr"]["sha256"], "hr_sha256": pair["hr"]["sha256"],
                "inference_seconds": inference_seconds,
                **metrics(to_bgr_uint8(sr), hr, "y_shave4")}
+        if args.bicubic_projection:
+            h, w = original_size
+            if args.bicubic_projection == "baseline":
+                observed = observed[:, :, :h, :w]
+                operator = BicubicX4(h, w)
+            for label, image in (("sr", sr), ("hr", input_from_bgr(hr))):
+                delta = observed - operator.downsample(ms.Tensor(image, ms.float32))
+                outside = interval_error(delta, observed)
+                row[f"{label}_lr_rmse_codes"] = 255 * float(ops.sqrt(ops.mean(delta**2)).asnumpy())
+                row[f"{label}_lr_bin_violation_rmse_codes"] = 255 * float(ops.sqrt(ops.mean(outside**2)).asnumpy())
         rows.append(row)
         write_json(output / "report.json", report)
         print(json.dumps(row, allow_nan=False), flush=True)
@@ -455,6 +484,7 @@ def main():
     evaluation.add_argument("--split", choices=("div2k-valid", "set14"), default="div2k-valid")
     evaluation.add_argument("--dataset", type=Path)
     evaluation.add_argument("--checkpoint", type=Path, default=OFFICIAL)
+    evaluation.add_argument("--bicubic-projection", choices=("baseline", "center1", "center4", "interval4"))
     evaluation.add_argument("--patch-adapter", type=Path, help="Evaluate a trained patch-token adapter on its bound backbone")
     evaluation.add_argument("--self-ensemble", choices=("single", "hflip", "d4"), default="single")
     evaluation.set_defaults(run=evaluate)
