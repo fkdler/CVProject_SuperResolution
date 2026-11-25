@@ -18,3 +18,4 @@ Stage 5 的主目标是在现有 Ascend 910B4 上提高超分重建画质。画�
 | [02-geometric-self-ensemble](02-geometric-self-ensemble.md) | 画质实验，比较单视角、水平翻转和八视角自集成 |
 | [03-vit-patch-adapter](03-vit-patch-adapter.md) | 结构实验，同参数量对照局部与全局 patch token 注意力 |
 | [04-bicubic-back-projection](04-bicubic-back-projection.md) | 退化一致性实验，测量 LR 误差与 HR 画质的关系 |
+| [05-window-phase-ensemble](05-window-phase-ensemble.md) | 推理分窗实验，与 D4 对照同预算及额外视角 |

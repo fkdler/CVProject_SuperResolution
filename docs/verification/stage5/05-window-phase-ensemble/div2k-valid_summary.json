@@ -1,0 +1,465 @@
+{
+  "identity": {
+    "checkpoint_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+    "environment": {
+      "mindspore": "2.7.2",
+      "python": "3.11.10",
+      "machine": "aarch64",
+      "device": "Ascend",
+      "mode": "pynative",
+      "precision": "FP32 / HF32 off",
+      "conv_backend": "matmul_chunked"
+    },
+    "source_sha256": {
+      "src/drct_ms/__init__.py": "0e834a505f961e124c5b25b0cebee59e819037fa768e7e9f34794272cd5e7c55",
+      "src/drct_ms/back_projection.py": "a0041ce69b688beb5fbafef4a10c2b5ad468efdaa82c078b76e770c2af89fcb1",
+      "src/drct_ms/checkpoint.py": "7eb3f757550bdd1fee5f4a5203c69f53f21f9e1f4e0fcf910c8f1a140786ea7f",
+      "src/drct_ms/evaluation.py": "6978b749cdd02df9e7c18fbb1626bac0ffa0c6124b23c30dc9994decc8854944",
+      "src/drct_ms/models/__init__.py": "81c3d471a5dbf0bf3ff2bf1a5f647c5389e226016a563f156aba31f44a20c125",
+      "src/drct_ms/models/convolution.py": "56ecc9b382e5c9f1b2a9b74d6e15f4f8625ba4a8639d6af72ade53b0b192f7fb",
+      "src/drct_ms/models/drct.py": "ffa094b754216f42e96a891f198048d0bf5df7dbd6833fe982712dd87d4398d0",
+      "src/drct_ms/models/geometry.py": "6da312794ca75c657d0d88636add860d4f2249936ca841a64c94214e1e9c13ba",
+      "src/drct_ms/models/patch_adapter.py": "0e385a3bc6be11f0457df9b5ed53d4d47d6a29d0e98ccb6fe4e20545bdf5f764",
+      "src/drct_ms/models/primitives.py": "81894e18f188c8111db82c91a7c21322b0164077682466d5c560d11e85550177",
+      "src/drct_ms/phase_ensemble.py": "6dcc34ff3f5d11eb22dcf3290567df0914602179402add7c2e632ab358c1c157",
+      "src/drct_ms/runtime.py": "1d374a0cdf808136b1b5d271c075713fc88e3c8e6039e1fcd9336ed6a68ebae0",
+      "src/drct_ms/self_ensemble.py": "6123284e41b36727d440b18ef7d1a5acf80b3eb0c2d25dacb35b1bd0bcea1237",
+      "src/drct_ms/training.py": "c1c16c0f0a93577f27f36d47404bdfe11bc7ec976e9ca9f0eb0f3717f44e1f5c",
+      "src/drct_ms/training_data.py": "f7485a080ed745a9f9f0a6fec62232d3c8a95108925d91db80f6fa5a38b44f20",
+      "tools/experiment.py": "71c564003c7ea6e244a135103a599b5fbbf60a2f0a7ca0164ffd9512133bd5fe",
+      "tools/experiment_data.py": "e09f0aa7d906038e2a0c5802211cdf627182d6fa9372fc28df348b37d54710d7",
+      "tools/phase_study.py": "a53ca0c850b281a40a05ee5b8b2d16c5bb615c1f3c712eae36055c151486e7cc"
+    }
+  },
+  "split": "div2k-valid",
+  "dataset_manifest_sha256": "9654b00c1381888c20736fc8bc0559588db86ef93306a6e94e971168f98c5cd8",
+  "required_gain_vs_d4_db": 0.02,
+  "selected": null,
+  "accepted": false,
+  "modes": {
+    "single": {
+      "forward_count": 1,
+      "views": [
+        {
+          "origin_lr": [
+            0,
+            0
+          ],
+          "transpose_hw": false,
+          "flip_axes_nchw": []
+        }
+      ],
+      "average": {
+        "psnr": 32.07353761951037,
+        "ssim": 0.9005994313044233,
+        "psnr_y32": 31.98714349423462
+      },
+      "mean_gain_vs_d4_db": -0.06784426597757376,
+      "mean_interior_gain_vs_d4_db": -0.06774625623697705,
+      "mean_ssim_gain_vs_d4": -0.000705643909943085,
+      "psnr_improved_vs_d4": 0,
+      "sum_of_view_seconds": 36.375621339306235
+    },
+    "d4": {
+      "forward_count": 8,
+      "views": [
+        {
+          "origin_lr": [
+            0,
+            0
+          ],
+          "transpose_hw": false,
+          "flip_axes_nchw": []
+        },
+        {
+          "origin_lr": [
+            0,
+            0
+          ],
+          "transpose_hw": false,
+          "flip_axes_nchw": [
+            3
+          ]
+        },
+        {
+          "origin_lr": [
+            0,
+            0
+          ],
+          "transpose_hw": false,
+          "flip_axes_nchw": [
+            2
+          ]
+        },
+        {
+          "origin_lr": [
+            0,
+            0
+          ],
+          "transpose_hw": false,
+          "flip_axes_nchw": [
+            2,
+            3
+          ]
+        },
+        {
+          "origin_lr": [
+            0,
+            0
+          ],
+          "transpose_hw": true,
+          "flip_axes_nchw": []
+        },
+        {
+          "origin_lr": [
+            0,
+            0
+          ],
+          "transpose_hw": true,
+          "flip_axes_nchw": [
+            3
+          ]
+        },
+        {
+          "origin_lr": [
+            0,
+            0
+          ],
+          "transpose_hw": true,
+          "flip_axes_nchw": [
+            2
+          ]
+        },
+        {
+          "origin_lr": [
+            0,
+            0
+          ],
+          "transpose_hw": true,
+          "flip_axes_nchw": [
+            2,
+            3
+          ]
+        }
+      ],
+      "average": {
+        "psnr": 32.141381885487945,
+        "ssim": 0.9013050752143664,
+        "psnr_y32": 32.054889750471595
+      },
+      "mean_gain_vs_d4_db": 0.0,
+      "mean_interior_gain_vs_d4_db": 0.0,
+      "mean_ssim_gain_vs_d4": 0.0,
+      "psnr_improved_vs_d4": 0,
+      "sum_of_view_seconds": 220.77516267448664
+    },
+    "phase4": {
+      "forward_count": 4,
+      "views": [
+        {
+          "origin_lr": [
+            0,
+            0
+          ],
+          "transpose_hw": false,
+          "flip_axes_nchw": []
+        },
+        {
+          "origin_lr": [
+            0,
+            8
+          ],
+          "transpose_hw": false,
+          "flip_axes_nchw": []
+        },
+        {
+          "origin_lr": [
+            8,
+            0
+          ],
+          "transpose_hw": false,
+          "flip_axes_nchw": []
+        },
+        {
+          "origin_lr": [
+            8,
+            8
+          ],
+          "transpose_hw": false,
+          "flip_axes_nchw": []
+        }
+      ],
+      "average": {
+        "psnr": 32.11330411559591,
+        "ssim": 0.900959681420229,
+        "psnr_y32": 32.02725243081861
+      },
+      "mean_gain_vs_d4_db": -0.028077769892029814,
+      "mean_interior_gain_vs_d4_db": -0.027637319652979553,
+      "mean_ssim_gain_vs_d4": -0.0003453937941374774,
+      "psnr_improved_vs_d4": 0,
+      "sum_of_view_seconds": 116.8560278955847
+    },
+    "phase8": {
+      "forward_count": 8,
+      "views": [
+        {
+          "origin_lr": [
+            0,
+            0
+          ],
+          "transpose_hw": false,
+          "flip_axes_nchw": []
+        },
+        {
+          "origin_lr": [
+            0,
+            0
+          ],
+          "transpose_hw": false,
+          "flip_axes_nchw": [
+            3
+          ]
+        },
+        {
+          "origin_lr": [
+            0,
+            8
+          ],
+          "transpose_hw": false,
+          "flip_axes_nchw": []
+        },
+        {
+          "origin_lr": [
+            0,
+            8
+          ],
+          "transpose_hw": false,
+          "flip_axes_nchw": [
+            3
+          ]
+        },
+        {
+          "origin_lr": [
+            8,
+            0
+          ],
+          "transpose_hw": false,
+          "flip_axes_nchw": []
+        },
+        {
+          "origin_lr": [
+            8,
+            0
+          ],
+          "transpose_hw": false,
+          "flip_axes_nchw": [
+            3
+          ]
+        },
+        {
+          "origin_lr": [
+            8,
+            8
+          ],
+          "transpose_hw": false,
+          "flip_axes_nchw": []
+        },
+        {
+          "origin_lr": [
+            8,
+            8
+          ],
+          "transpose_hw": false,
+          "flip_axes_nchw": [
+            3
+          ]
+        }
+      ],
+      "average": {
+        "psnr": 32.134918658985534,
+        "ssim": 0.901191305000422,
+        "psnr_y32": 32.04872000499388
+      },
+      "mean_gain_vs_d4_db": -0.006463226502406716,
+      "mean_interior_gain_vs_d4_db": -0.006169745477714983,
+      "mean_ssim_gain_vs_d4": -0.00011377021394438913,
+      "psnr_improved_vs_d4": 1,
+      "sum_of_view_seconds": 223.56932998634875
+    },
+    "joint16": {
+      "forward_count": 16,
+      "views": [
+        {
+          "origin_lr": [
+            0,
+            0
+          ],
+          "transpose_hw": false,
+          "flip_axes_nchw": []
+        },
+        {
+          "origin_lr": [
+            0,
+            0
+          ],
+          "transpose_hw": false,
+          "flip_axes_nchw": [
+            3
+          ]
+        },
+        {
+          "origin_lr": [
+            0,
+            0
+          ],
+          "transpose_hw": false,
+          "flip_axes_nchw": [
+            2
+          ]
+        },
+        {
+          "origin_lr": [
+            0,
+            0
+          ],
+          "transpose_hw": false,
+          "flip_axes_nchw": [
+            2,
+            3
+          ]
+        },
+        {
+          "origin_lr": [
+            0,
+            0
+          ],
+          "transpose_hw": true,
+          "flip_axes_nchw": []
+        },
+        {
+          "origin_lr": [
+            0,
+            0
+          ],
+          "transpose_hw": true,
+          "flip_axes_nchw": [
+            3
+          ]
+        },
+        {
+          "origin_lr": [
+            0,
+            0
+          ],
+          "transpose_hw": true,
+          "flip_axes_nchw": [
+            2
+          ]
+        },
+        {
+          "origin_lr": [
+            0,
+            0
+          ],
+          "transpose_hw": true,
+          "flip_axes_nchw": [
+            2,
+            3
+          ]
+        },
+        {
+          "origin_lr": [
+            8,
+            8
+          ],
+          "transpose_hw": false,
+          "flip_axes_nchw": []
+        },
+        {
+          "origin_lr": [
+            8,
+            8
+          ],
+          "transpose_hw": false,
+          "flip_axes_nchw": [
+            3
+          ]
+        },
+        {
+          "origin_lr": [
+            8,
+            8
+          ],
+          "transpose_hw": false,
+          "flip_axes_nchw": [
+            2
+          ]
+        },
+        {
+          "origin_lr": [
+            8,
+            8
+          ],
+          "transpose_hw": false,
+          "flip_axes_nchw": [
+            2,
+            3
+          ]
+        },
+        {
+          "origin_lr": [
+            8,
+            8
+          ],
+          "transpose_hw": true,
+          "flip_axes_nchw": []
+        },
+        {
+          "origin_lr": [
+            8,
+            8
+          ],
+          "transpose_hw": true,
+          "flip_axes_nchw": [
+            3
+          ]
+        },
+        {
+          "origin_lr": [
+            8,
+            8
+          ],
+          "transpose_hw": true,
+          "flip_axes_nchw": [
+            2
+          ]
+        },
+        {
+          "origin_lr": [
+            8,
+            8
+          ],
+          "transpose_hw": true,
+          "flip_axes_nchw": [
+            2,
+            3
+          ]
+        }
+      ],
+      "average": {
+        "psnr": 32.149567919962195,
+        "ssim": 0.9013764639674752,
+        "psnr_y32": 32.063505511566845
+      },
+      "mean_gain_vs_d4_db": 0.008186034474250814,
+      "mean_interior_gain_vs_d4_db": 0.00861576109525286,
+      "mean_ssim_gain_vs_d4": 7.138875310870596e-05,
+      "psnr_improved_vs_d4": 8,
+      "sum_of_view_seconds": 438.8540579173714
+    }
+  },
+  "allocator_peak_bytes_shared_run": 5929679872,
+  "pool_peak_reserved_bytes_shared_run": 11341398016,
+  "wall_seconds": 672.151562564075
+}

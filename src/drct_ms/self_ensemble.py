@@ -15,23 +15,27 @@ ENSEMBLE_VIEWS = {
 }
 
 
+def oriented_forward(model, padded, view):
+    transpose, axes = view
+    spatial_transpose = (0, 1, 3, 2)
+    value = ops.transpose(padded, spatial_transpose) if transpose else padded
+    if axes:
+        value = ops.flip(value, axes)
+    output = model(value)
+    if axes:
+        output = ops.flip(output, axes)
+    return ops.transpose(output, spatial_transpose) if transpose else output
+
+
 def ensemble_forward(model, padded, mode):
     """Transform LR, reverse the transform on SR, then average unquantized outputs."""
     views = ENSEMBLE_VIEWS[mode]
     if len(views) == 1:
         return model(padded)
 
-    spatial_transpose = (0, 1, 3, 2)
     total = None
-    for transpose, axes in views:
-        value = ops.transpose(padded, spatial_transpose) if transpose else padded
-        if axes:
-            value = ops.flip(value, axes)
-        sr = model(value)
-        if axes:
-            sr = ops.flip(sr, axes)
-        if transpose:
-            sr = ops.transpose(sr, spatial_transpose)
+    for view in views:
+        sr = oriented_forward(model, padded, view)
         total = sr if total is None else total + sr
         # Finish each full view before queuing the next view's activations.
         ms.runtime.synchronize()
