@@ -1,5 +1,7 @@
 # Stage 5 优化记录
 
+Stage 5 的主目标是在现有 Ascend 910B4 上提高超分重建画质。画质实验以 DIV2K 验证集逐图 PSNR 和 SSIM 为判据，冻结后再测 Set14。内存与耗时用于衡量运行代价。
+
 每轮使用 `NN-<优化主题>` 作为固定标识。`NN` 从 `01` 起递增，主题使用小写英文和短横线。同一设计的复跑沿用原标识，在产物目录里递增 `run01`、`run02`。测试失败或决定搁置的轮次仍保留编号和结论。
 
 | 内容 | 固定位置 |
@@ -12,4 +14,5 @@
 
 | 轮次 | 内容 |
 |---|---|
-| [01-matmul-row-chunks](01-matmul-row-chunks.md) | 降低全图推理中 3×3 等价卷积的展开内存 |
+| [01-matmul-row-chunks](01-matmul-row-chunks.md) | 工程性能实验，降低 3×3 等价卷积的展开内存 |
+| [02-geometric-self-ensemble](02-geometric-self-ensemble.md) | 画质实验，比较单视角、水平翻转和八视角自集成 |

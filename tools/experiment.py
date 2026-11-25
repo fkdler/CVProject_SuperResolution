@@ -224,6 +224,8 @@ def evaluate(args):
 
     config = plan["training"]
     ms, model, info = load_model(args.checkpoint, config["mode"], config["seed"], args.conv_backend)
+    from drct_ms.self_ensemble import ENSEMBLE_VIEWS, ensemble_forward
+
     if (args.split == "div2k-valid" and info["kind"] == "experiment_ema"
             and info["identity"]["dataset_manifest_sha256"] != manifest_hash):
         raise ValueError("Experiment EMA and the DIV2K train/validation manifest differ")
@@ -235,25 +237,38 @@ def evaluate(args):
         "dataset_manifest_sha256": manifest_hash, "checkpoint": info, "rows": rows,
         "environment": environment(ms, config["mode"], args.conv_backend), "source_sha256": source_hashes(),
         "evaluation_order": [pair["id"] for pair in execution_pairs],
+        "self_ensemble": {
+            "mode": args.self_ensemble,
+            "views": [{"transpose_hw": transpose, "flip_axes_nchw": list(axes)}
+                      for transpose, axes in ENSEMBLE_VIEWS[args.self_ensemble]],
+        },
+        "inference_timing_scope": "input tensor to host FP32 output, including first use of each shape",
         "complete": False,
     }
     write_json(output / "report.json", report)
+    ms.runtime.synchronize()
+    ms.runtime.reset_peak_memory_stats()
     for pair in execution_pairs:
         image_id = pair["id"]
         lr, hr, trim = read_pair(image_id)
         value, original_size = reflect_pad_to_window(input_from_bgr(lr), info["config"]["window_size"])
-        sr = model(ms.Tensor(value, ms.float32)).asnumpy()
+        started = time.perf_counter()
+        sr = ensemble_forward(model, ms.Tensor(value, ms.float32), args.self_ensemble).asnumpy()
+        inference_seconds = time.perf_counter() - started
         sr = unpad_output(sr, original_size)
         if sr.shape != (1, 3, hr.shape[0], hr.shape[1]):
             raise ValueError(f"Unexpected output dimensions for {image_id}")
         row = {"id": image_id, "lr_shape": list(lr.shape[:2]), **trim,
                "lr_sha256": pair["lr"]["sha256"], "hr_sha256": pair["hr"]["sha256"],
+               "inference_seconds": inference_seconds,
                **metrics(to_bgr_uint8(sr), hr, "y_shave4")}
         rows.append(row)
         write_json(output / "report.json", report)
         print(json.dumps(row, allow_nan=False), flush=True)
     rows.sort(key=lambda row: row["id"])
     report["average"] = {key: statistics.mean(row[key] for row in rows) for key in ("psnr", "ssim")}
+    report["allocator_peak_bytes"] = ms.runtime.max_memory_allocated()
+    report["pool_peak_reserved_bytes"] = ms.runtime.max_memory_reserved()
     if args.split == "set14":
         report["reference_parity_manifest_matches"] = manifest_hash == read_json(
             ROOT / "docs/verification/stage3/evaluation_parity.json"
@@ -430,6 +445,7 @@ def main():
     evaluation.add_argument("--split", choices=("div2k-valid", "set14"), default="div2k-valid")
     evaluation.add_argument("--dataset", type=Path)
     evaluation.add_argument("--checkpoint", type=Path, default=OFFICIAL)
+    evaluation.add_argument("--self-ensemble", choices=("single", "hflip", "d4"), default="single")
     evaluation.set_defaults(run=evaluate)
     speed = subparsers.add_parser("benchmark", help="Warm synchronized inference on one fixed shape")
     speed.add_argument("--shape", type=int, nargs=2, metavar=("H", "W"), required=True)

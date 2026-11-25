@@ -1,0 +1,275 @@
+{
+  "split": "div2k-valid",
+  "passed": true,
+  "checks": {
+    "d4_mean_psnr_gain_at_least_0_05_db": true,
+    "d4_mean_ssim_nondecreasing": true,
+    "d4_psnr_improves_majority_of_images": true
+  },
+  "identity": {
+    "checkpoint_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+    "environment": {
+      "mindspore": "2.7.2",
+      "python": "3.11.10",
+      "machine": "aarch64",
+      "device": "Ascend",
+      "mode": "pynative",
+      "precision": "FP32 / HF32 off",
+      "conv_backend": "matmul_chunked"
+    },
+    "source_sha256": {
+      "src/drct_ms/__init__.py": "0e834a505f961e124c5b25b0cebee59e819037fa768e7e9f34794272cd5e7c55",
+      "src/drct_ms/checkpoint.py": "7eb3f757550bdd1fee5f4a5203c69f53f21f9e1f4e0fcf910c8f1a140786ea7f",
+      "src/drct_ms/evaluation.py": "6978b749cdd02df9e7c18fbb1626bac0ffa0c6124b23c30dc9994decc8854944",
+      "src/drct_ms/models/__init__.py": "81c3d471a5dbf0bf3ff2bf1a5f647c5389e226016a563f156aba31f44a20c125",
+      "src/drct_ms/models/convolution.py": "56ecc9b382e5c9f1b2a9b74d6e15f4f8625ba4a8639d6af72ade53b0b192f7fb",
+      "src/drct_ms/models/drct.py": "ebf2b82dc54f2f281d76c4807659f02ce6d6dbe21276c060e872d4993270ae9a",
+      "src/drct_ms/models/geometry.py": "6da312794ca75c657d0d88636add860d4f2249936ca841a64c94214e1e9c13ba",
+      "src/drct_ms/models/primitives.py": "81894e18f188c8111db82c91a7c21322b0164077682466d5c560d11e85550177",
+      "src/drct_ms/runtime.py": "1d374a0cdf808136b1b5d271c075713fc88e3c8e6039e1fcd9336ed6a68ebae0",
+      "src/drct_ms/self_ensemble.py": "6d401141d17f25bd9d1501efdeb7ea2dbdef3654c3edb375766da1e7d0cd7332",
+      "src/drct_ms/training.py": "c1c16c0f0a93577f27f36d47404bdfe11bc7ec976e9ca9f0eb0f3717f44e1f5c",
+      "src/drct_ms/training_data.py": "f7485a080ed745a9f9f0a6fec62232d3c8a95108925d91db80f6fa5a38b44f20",
+      "tools/experiment.py": "e0b7425a5e0ccc60ea584488a0526e000f9c022911a9e95b4c6543998bb41982",
+      "tools/experiment_data.py": "e09f0aa7d906038e2a0c5802211cdf627182d6fa9372fc28df348b37d54710d7"
+    }
+  },
+  "protocol": {
+    "channel": "BT.601 Y",
+    "crop_border_hr": 4
+  },
+  "dataset_manifest_sha256": "9654b00c1381888c20736fc8bc0559588db86ef93306a6e94e971168f98c5cd8",
+  "modes": {
+    "single": {
+      "views": [
+        {
+          "transpose_hw": false,
+          "flip_axes_nchw": []
+        }
+      ],
+      "average": {
+        "psnr": 32.07353761951037,
+        "ssim": 0.9005994313044233
+      },
+      "mean_psnr_gain_db": 0.0,
+      "mean_ssim_gain": 0.0,
+      "psnr_improved_count": 0,
+      "worst_psnr_gain_db": 0.0,
+      "inference_total_seconds": 37.04673787098727,
+      "allocator_peak_bytes": 5473725440,
+      "pool_peak_reserved_bytes": 8220835840,
+      "per_image_deltas": [
+        {
+          "id": "0801",
+          "delta_psnr": 0.0,
+          "delta_ssim": 0.0
+        },
+        {
+          "id": "0814",
+          "delta_psnr": 0.0,
+          "delta_ssim": 0.0
+        },
+        {
+          "id": "0827",
+          "delta_psnr": 0.0,
+          "delta_ssim": 0.0
+        },
+        {
+          "id": "0840",
+          "delta_psnr": 0.0,
+          "delta_ssim": 0.0
+        },
+        {
+          "id": "0853",
+          "delta_psnr": 0.0,
+          "delta_ssim": 0.0
+        },
+        {
+          "id": "0866",
+          "delta_psnr": 0.0,
+          "delta_ssim": 0.0
+        },
+        {
+          "id": "0879",
+          "delta_psnr": 0.0,
+          "delta_ssim": 0.0
+        },
+        {
+          "id": "0892",
+          "delta_psnr": 0.0,
+          "delta_ssim": 0.0
+        }
+      ]
+    },
+    "hflip": {
+      "views": [
+        {
+          "transpose_hw": false,
+          "flip_axes_nchw": []
+        },
+        {
+          "transpose_hw": false,
+          "flip_axes_nchw": [
+            3
+          ]
+        }
+      ],
+      "average": {
+        "psnr": 32.10757590883781,
+        "ssim": 0.9009436559684623
+      },
+      "mean_psnr_gain_db": 0.03403828932743824,
+      "mean_ssim_gain": 0.0003442246640389668,
+      "psnr_improved_count": 8,
+      "worst_psnr_gain_db": 0.004470989646762291,
+      "inference_total_seconds": 63.66456007401575,
+      "allocator_peak_bytes": 5530393088,
+      "pool_peak_reserved_bytes": 8220835840,
+      "per_image_deltas": [
+        {
+          "id": "0801",
+          "delta_psnr": 0.01677347337529511,
+          "delta_ssim": 0.000281897620028948
+        },
+        {
+          "id": "0814",
+          "delta_psnr": 0.045315363395687314,
+          "delta_ssim": 0.00043227498991427193
+        },
+        {
+          "id": "0827",
+          "delta_psnr": 0.04645476158741246,
+          "delta_ssim": 0.00028853334254630436
+        },
+        {
+          "id": "0840",
+          "delta_psnr": 0.014878460478616518,
+          "delta_ssim": 0.00032905582725106797
+        },
+        {
+          "id": "0853",
+          "delta_psnr": 0.03917579545749561,
+          "delta_ssim": 0.00020544831133195718
+        },
+        {
+          "id": "0866",
+          "delta_psnr": 0.004470989646762291,
+          "delta_ssim": 0.0001761375989423053
+        },
+        {
+          "id": "0879",
+          "delta_psnr": 0.0315459323824534,
+          "delta_ssim": 0.0005208650772218215
+        },
+        {
+          "id": "0892",
+          "delta_psnr": 0.07369153829578323,
+          "delta_ssim": 0.000519584545075058
+        }
+      ]
+    },
+    "d4": {
+      "views": [
+        {
+          "transpose_hw": false,
+          "flip_axes_nchw": []
+        },
+        {
+          "transpose_hw": false,
+          "flip_axes_nchw": [
+            3
+          ]
+        },
+        {
+          "transpose_hw": false,
+          "flip_axes_nchw": [
+            2
+          ]
+        },
+        {
+          "transpose_hw": false,
+          "flip_axes_nchw": [
+            2,
+            3
+          ]
+        },
+        {
+          "transpose_hw": true,
+          "flip_axes_nchw": []
+        },
+        {
+          "transpose_hw": true,
+          "flip_axes_nchw": [
+            3
+          ]
+        },
+        {
+          "transpose_hw": true,
+          "flip_axes_nchw": [
+            2
+          ]
+        },
+        {
+          "transpose_hw": true,
+          "flip_axes_nchw": [
+            2,
+            3
+          ]
+        }
+      ],
+      "average": {
+        "psnr": 32.141381885487945,
+        "ssim": 0.9013050752143664
+      },
+      "mean_psnr_gain_db": 0.06784426597757376,
+      "mean_ssim_gain": 0.000705643909943085,
+      "psnr_improved_count": 8,
+      "worst_psnr_gain_db": 0.009808730582587799,
+      "inference_total_seconds": 220.66711721901083,
+      "allocator_peak_bytes": 5577579520,
+      "pool_peak_reserved_bytes": 8220835840,
+      "per_image_deltas": [
+        {
+          "id": "0801",
+          "delta_psnr": 0.027348129634280127,
+          "delta_ssim": 0.00045510555126371255
+        },
+        {
+          "id": "0814",
+          "delta_psnr": 0.10604939839273797,
+          "delta_ssim": 0.0010207585525704443
+        },
+        {
+          "id": "0827",
+          "delta_psnr": 0.059689294678335614,
+          "delta_ssim": 0.00043144668180006285
+        },
+        {
+          "id": "0840",
+          "delta_psnr": 0.02944762773486076,
+          "delta_ssim": 0.0006868517509629468
+        },
+        {
+          "id": "0853",
+          "delta_psnr": 0.0696791164597883,
+          "delta_ssim": 0.00039629329419266224
+        },
+        {
+          "id": "0866",
+          "delta_psnr": 0.009808730582587799,
+          "delta_ssim": 0.0002994024940604634
+        },
+        {
+          "id": "0879",
+          "delta_psnr": 0.08073440659118347,
+          "delta_ssim": 0.001160270957138776
+        },
+        {
+          "id": "0892",
+          "delta_psnr": 0.15999742374681603,
+          "delta_ssim": 0.001195021997555612
+        }
+      ]
+    }
+  }
+}
