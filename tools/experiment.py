@@ -240,6 +240,17 @@ def evaluate(args):
         if args.split == "div2k-valid" and adapter_info["dataset_manifest_sha256"] != manifest_hash:
             raise ValueError("Patch adapter and the DIV2K train/validation manifest differ")
 
+    readout_info = None
+    if args.readout:
+        from drct_ms.readout_calibration import apply_readout_calibration
+
+        mode, path = args.readout
+        if mode not in {"point", "spatial"}:
+            raise ValueError("Choose the point or spatial readout calibration")
+        readout_info = apply_readout_calibration(model, Path(path), mode, info["checkpoint_sha256"], args.conv_backend)
+        if args.split == "div2k-valid" and readout_info["training_dataset_sha256"] != manifest_hash:
+            raise ValueError("Readout calibration and the DIV2K train/validation manifest differ")
+
     if (args.split == "div2k-valid" and info["kind"] == "experiment_ema"
             and info["identity"]["dataset_manifest_sha256"] != manifest_hash):
         raise ValueError("Experiment EMA and the DIV2K train/validation manifest differ")
@@ -261,6 +272,8 @@ def evaluate(args):
     }
     if adapter_info is not None:
         report["patch_adapter"] = adapter_info
+    if readout_info is not None:
+        report["readout_calibration"] = readout_info
     if args.bicubic_projection:
         from drct_ms.back_projection import BicubicX4, interval_error
         from mindspore import ops
@@ -485,7 +498,9 @@ def main():
     evaluation.add_argument("--dataset", type=Path)
     evaluation.add_argument("--checkpoint", type=Path, default=OFFICIAL)
     evaluation.add_argument("--bicubic-projection", choices=("baseline", "center1", "center4", "interval4"))
-    evaluation.add_argument("--patch-adapter", type=Path, help="Evaluate a trained patch-token adapter on its bound backbone")
+    adjustments = evaluation.add_mutually_exclusive_group()
+    adjustments.add_argument("--patch-adapter", type=Path, help="Evaluate a trained patch-token adapter on its bound backbone")
+    adjustments.add_argument("--readout", nargs=2, metavar=("MODE", "JSON"), help="Apply a point or spatial luminance calibration")
     evaluation.add_argument("--self-ensemble", choices=("single", "hflip", "d4"), default="single")
     evaluation.set_defaults(run=evaluate)
     speed = subparsers.add_parser("benchmark", help="Warm synchronized inference on one fixed shape")
