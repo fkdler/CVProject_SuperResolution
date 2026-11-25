@@ -226,6 +226,14 @@ def evaluate(args):
     ms, model, info = load_model(args.checkpoint, config["mode"], config["seed"], args.conv_backend)
     from drct_ms.self_ensemble import ENSEMBLE_VIEWS, ensemble_forward
 
+    adapter_info = None
+    if args.patch_adapter:
+        from drct_ms.models.patch_adapter import load_trained_adapter
+
+        model, adapter_info = load_trained_adapter(args.patch_adapter, model, info["checkpoint_sha256"], args.conv_backend)
+        if args.split == "div2k-valid" and adapter_info["dataset_manifest_sha256"] != manifest_hash:
+            raise ValueError("Patch adapter and the DIV2K train/validation manifest differ")
+
     if (args.split == "div2k-valid" and info["kind"] == "experiment_ema"
             and info["identity"]["dataset_manifest_sha256"] != manifest_hash):
         raise ValueError("Experiment EMA and the DIV2K train/validation manifest differ")
@@ -245,6 +253,8 @@ def evaluate(args):
         "inference_timing_scope": "input tensor to host FP32 output, including first use of each shape",
         "complete": False,
     }
+    if adapter_info is not None:
+        report["patch_adapter"] = adapter_info
     write_json(output / "report.json", report)
     ms.runtime.synchronize()
     ms.runtime.reset_peak_memory_stats()
@@ -445,6 +455,7 @@ def main():
     evaluation.add_argument("--split", choices=("div2k-valid", "set14"), default="div2k-valid")
     evaluation.add_argument("--dataset", type=Path)
     evaluation.add_argument("--checkpoint", type=Path, default=OFFICIAL)
+    evaluation.add_argument("--patch-adapter", type=Path, help="Evaluate a trained patch-token adapter on its bound backbone")
     evaluation.add_argument("--self-ensemble", choices=("single", "hflip", "d4"), default="single")
     evaluation.set_defaults(run=evaluate)
     speed = subparsers.add_parser("benchmark", help="Warm synchronized inference on one fixed shape")

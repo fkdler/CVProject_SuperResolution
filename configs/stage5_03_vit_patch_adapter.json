@@ -1,0 +1,24 @@
+{
+  "dataset_selection": "configs/div2k_baseline_selection.json",
+  "total_steps": 128,
+  "adapter": {"patch_size": 16, "width": 32, "heads": 4},
+  "training": {
+    "seed": 0,
+    "mode": "pynative",
+    "lr_patch_size": 64,
+    "batch_size": 1,
+    "learning_rate": 0.0001,
+    "betas": [0.9, 0.99],
+    "eps": 1e-8,
+    "weight_decay": 0.0,
+    "milestones": [125000, 200000, 225000, 240000],
+    "gamma": 0.5,
+    "ema_decay": 0.95,
+    "hflip": true,
+    "rotation": true
+  },
+  "acceptance": {
+    "min_psnr_gain_vs_official_db": 0.05,
+    "min_psnr_gain_vs_local_db": 0.01
+  }
+}

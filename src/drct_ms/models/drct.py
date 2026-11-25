@@ -251,9 +251,14 @@ class DRCT(nn.Cell):
             x = layer(x, x_size)
         return self.patch_unembed(self.norm(x), x_size)
 
-    def construct(self, x):
+    def forward_with_features(self, x):
         mean = ops.cast(self.mean, x.dtype)
         x = self.conv_first((x - mean) * self.img_range)
         x = self.conv_after_body(self.forward_features(x)) + x
-        x = self.conv_before_upsample(x)
-        return self.conv_last(self.upsample(x)) / self.img_range + mean
+        features = self.conv_before_upsample(x)
+        prediction = self.conv_last(self.upsample(features)) / self.img_range + mean
+        return prediction, features
+
+    def construct(self, x):
+        prediction, _ = self.forward_with_features(x)
+        return prediction

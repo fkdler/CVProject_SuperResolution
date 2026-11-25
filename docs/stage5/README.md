@@ -16,3 +16,4 @@ Stage 5 的主目标是在现有 Ascend 910B4 上提高超分重建画质。画�
 |---|---|
 | [01-matmul-row-chunks](01-matmul-row-chunks.md) | 工程性能实验，降低 3×3 等价卷积的展开内存 |
 | [02-geometric-self-ensemble](02-geometric-self-ensemble.md) | 画质实验，比较单视角、水平翻转和八视角自集成 |
+| [03-vit-patch-adapter](03-vit-patch-adapter.md) | 结构实验，同参数量对照局部与全局 patch token 注意力 |
