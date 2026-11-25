@@ -3,7 +3,7 @@
 CV 课程大作业，目标运行环境为 **MindSpore 2.7.2 / Ascend 910B4**。
 当前已编写完整MindSpore DRCT-L、严格权重转换和逐层/完整输出对齐工具。
 Ascend PYNATIVE和GRAPH O0合成输入对齐均通过；Stage3的Set14完整推理和14图跨框架对齐已完成。
-训练能力属于尚未开始的Stage4。
+Stage4 已完成短训与跨进程恢复，Stage5 的优化实验见[轮次索引](docs/stage5/README.md)。
 
 **计算约束：所有模型、参考生成、权重转换和数值测试仅在ModelArts执行。**
 本地仅编辑源码、静态检查、整理和传输文件，不安装或调用任何推理框架。
@@ -58,7 +58,7 @@ python -S tools/build_cloud_bundle.py
 第一阶段已有的本地CPU结果和 [环境快照](docs/verification/reference_environment.txt)
 保留为历史记录，原本地参考环境不再调用。所有数值工具和pytest收集入口都有云端保护。
 
-## MindSpore 验证入口（待运行）
+## MindSpore 验证入口
 
 已编写窗口划分/合并、PatchEmbed/UnEmbed、MLP、Attention、Swin、RDG、
 PixelShuffle、DropPath与完整12组L网络。目标MindSpore环境无需安装PyTorch；

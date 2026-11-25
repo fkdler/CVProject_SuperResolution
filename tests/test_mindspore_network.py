@@ -105,13 +105,14 @@ def test_swin_finite_input_gradient():
     assert np.count_nonzero(gradient) > 0
 
 
-@pytest.mark.parametrize("kernel", [1, 3])
-def test_equivalent_convolution_output_and_gradient(kernel):
+@pytest.mark.parametrize("kernel,max_patch_bytes", [(1, 0), (3, 0), (3, 2 * 3 * 7 * 9 * 4 * 2)])
+def test_equivalent_convolution_output_and_gradient(kernel, max_patch_bytes):
     rng = np.random.default_rng(18)
     x = rng.normal(0, 0.2, (2, 3, 5, 7)).astype(np.float32)
     weight = rng.normal(0, 0.1, (4, 3, kernel, kernel)).astype(np.float32)
     bias = rng.normal(0, 0.1, 4).astype(np.float32)
-    net = MatmulConv2d(3, 4, kernel)
+    # The bounded case takes 2+2+1 rows for each of the two images.
+    net = MatmulConv2d(3, 4, kernel, max_patch_bytes)
     net.weight.set_data(ms.Tensor(weight))
     net.bias.set_data(ms.Tensor(bias))
     padding = kernel // 2

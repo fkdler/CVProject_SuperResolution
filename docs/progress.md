@@ -1,6 +1,13 @@
 # 开发进度
 
-更新：2026-11-22。Stage3 和 Stage4 已通过原定验收，Stage5 原版实验入口与对照基线已在 Ascend 验收。
+更新日期为 2026-11-25。Stage5 首轮推理内存优化已通过 Ascend 对照验收。
+
+## Stage5 第 01 轮优化
+
+- 增加 3×3 等价卷积按输出行分块的 `matmul_chunked` 选项，可用原版官方 EMA 显式评测和测速。
+- Ascend 910B4 上，LR 256×256 和 480×512 的 MindSpore 张量分配峰值分别减少 68.05% 和 73.04%。两档稳态 p50 差均在 0.32% 内。
+- 三档整网输出通过原 FP32 容差，DIV2K 验证 8 张图的最大逐图 PSNR 差为 1.16e-5 dB，SSIM 差为 1.09e-7。卷积输出和输入梯度在 PYNATIVE、GRAPH O0 各通过 3 项组件测试。
+- 本轮整网运行采用 PYNATIVE FP32 和最大图优先，完整 GRAPH 与训练内存仍待验证。命名与存放规则见[轮次索引](stage5/README.md)，思考、实现、结果及分析见[第 01 轮记录](stage5/01-matmul-row-chunks.md)。
 
 ## Stage5 对照基线
 

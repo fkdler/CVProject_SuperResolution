@@ -1,0 +1,152 @@
+{
+  "passed": true,
+  "checks": {
+    "paired_official_ema": true,
+    "raw_fp32_parity": true,
+    "div2k_per_image_parity": true,
+    "largest_shape_allocator_reduction_at_least_10_percent": true,
+    "largest_shape_p50_increase_at_most_25_percent": true
+  },
+  "raw_atol": 0.0001,
+  "raw_rtol": 0.0001,
+  "benchmark": [
+    {
+      "shape_lr": [
+        64,
+        64
+      ],
+      "checkpoint_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+      "matmul": {
+        "p50_ms": 224.407389,
+        "p95_ms": 238.8184962,
+        "allocator_peak_bytes": 563998720,
+        "pool_peak_reserved_bytes": 704643072
+      },
+      "matmul_chunked": {
+        "p50_ms": 222.3177565,
+        "p95_ms": 236.41882515,
+        "allocator_peak_bytes": 563998720,
+        "pool_peak_reserved_bytes": 713031680
+      },
+      "raw_fp32": {
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "rmse": 0.0,
+        "relative_l2": 0.0
+      },
+      "raw_allclose": true,
+      "allocator_reduction_percent": 0.0,
+      "p50_change_percent": -0.9311781173123479
+    },
+    {
+      "shape_lr": [
+        256,
+        256
+      ],
+      "checkpoint_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+      "matmul": {
+        "p50_ms": 1234.4133889999998,
+        "p95_ms": 1254.67324895,
+        "allocator_peak_bytes": 5513742336,
+        "pool_peak_reserved_bytes": 7163871232
+      },
+      "matmul_chunked": {
+        "p50_ms": 1231.756472,
+        "p95_ms": 1241.1805198,
+        "allocator_peak_bytes": 1761394176,
+        "pool_peak_reserved_bytes": 3279945728
+      },
+      "raw_fp32": {
+        "max_abs": 1.2516975402832031e-06,
+        "mean_abs": 7.203904317520937e-08,
+        "rmse": 1.1196071999975777e-07,
+        "relative_l2": 1.7330156545998527e-07
+      },
+      "raw_allclose": true,
+      "allocator_reduction_percent": 68.05447065417603,
+      "p50_change_percent": -0.2152372149942572
+    },
+    {
+      "shape_lr": [
+        480,
+        512
+      ],
+      "checkpoint_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+      "matmul": {
+        "p50_ms": 4236.639251500001,
+        "p95_ms": 4242.868295700001,
+        "allocator_peak_bytes": 20326977536,
+        "pool_peak_reserved_bytes": 25216155648
+      },
+      "matmul_chunked": {
+        "p50_ms": 4223.333192,
+        "p95_ms": 4231.3418929,
+        "allocator_peak_bytes": 5480257024,
+        "pool_peak_reserved_bytes": 8220835840
+      },
+      "raw_fp32": {
+        "max_abs": 2.2649765014648438e-06,
+        "mean_abs": 2.4858741198841017e-07,
+        "rmse": 3.200094238596381e-07,
+        "relative_l2": 4.960428941358782e-07
+      },
+      "raw_allclose": true,
+      "allocator_reduction_percent": 73.03948895356324,
+      "p50_change_percent": -0.3140710999948726
+    }
+  ],
+  "div2k": {
+    "dataset_manifest_sha256": "9654b00c1381888c20736fc8bc0559588db86ef93306a6e94e971168f98c5cd8",
+    "checkpoint_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+    "matmul": {
+      "psnr": 32.07353678972375,
+      "ssim": 0.9005994266856262
+    },
+    "matmul_chunked": {
+      "psnr": 32.07353761951037,
+      "ssim": 0.9005994313044233
+    },
+    "per_image": [
+      {
+        "id": "0801",
+        "delta_psnr": -6.059187391826981e-07,
+        "delta_ssim": -1.6224512067175567e-08
+      },
+      {
+        "id": "0814",
+        "delta_psnr": -2.304430253730061e-06,
+        "delta_ssim": 3.390198410890832e-08
+      },
+      {
+        "id": "0827",
+        "delta_psnr": -1.01582491396357e-06,
+        "delta_ssim": -1.0905375891212543e-07
+      },
+      {
+        "id": "0840",
+        "delta_psnr": 0.0,
+        "delta_ssim": -2.265629739373054e-08
+      },
+      {
+        "id": "0853",
+        "delta_psnr": 1.1555647439820405e-05,
+        "delta_ssim": 8.213540136914332e-08
+      },
+      {
+        "id": "0866",
+        "delta_psnr": 7.148311134130836e-07,
+        "delta_ssim": 6.025669463394223e-08
+      },
+      {
+        "id": "0879",
+        "delta_psnr": 0.0,
+        "delta_ssim": 1.0592580812485153e-08
+      },
+      {
+        "id": "0892",
+        "delta_psnr": -1.7060116519473922e-06,
+        "delta_ssim": -2.001715460053788e-09
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "benchmark": {
+    "mode": "pynative",
+    "seed": 0,
+    "warmup": 5,
+    "repeats": 20,
+    "shapes_lr": [[64, 64], [256, 256], [480, 512]]
+  }
+}

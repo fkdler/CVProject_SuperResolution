@@ -58,7 +58,7 @@ def main():
     parser.add_argument("--mode", choices=["pynative", "graph"], default="pynative")
     parser.add_argument("--report", type=Path, required=True)
     parser.add_argument("--trace", action="store_true", help="Extra eager trace for the rectangular case")
-    parser.add_argument("--conv-backend", choices=["native", "matmul"], default="matmul")
+    parser.add_argument("--conv-backend", choices=["native", "matmul", "matmul_chunked"], default="matmul")
     parser.add_argument("--atol", type=float, default=1e-4)
     parser.add_argument("--rtol", type=float, default=1e-4)
     args = parser.parse_args()

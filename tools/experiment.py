@@ -1,4 +1,4 @@
-"""Train, evaluate and benchmark the MindSpore DRCT-L comparison baseline on ModelArts."""
+"""Train, evaluate and benchmark MindSpore DRCT-L on ModelArts."""
 
 import argparse
 import csv
@@ -66,7 +66,7 @@ def checkpoint_info(path, network):
     return {**info, "kind": kind}
 
 
-def load_model(path, mode, seed):
+def load_model(path, mode, seed, conv_backend="matmul"):
     from drct_ms.runtime import configure_ascend
 
     network = read_json(NETWORK)["network_g"]
@@ -75,7 +75,7 @@ def load_model(path, mode, seed):
     from drct_ms.checkpoint import load_checkpoint_strict
     from drct_ms.models.drct import DRCT
 
-    model = DRCT(**network, conv_backend="matmul")
+    model = DRCT(**network, conv_backend=conv_backend)
     load_checkpoint_strict(model, path)
     model.set_train(False)
     return ms, model, info
@@ -87,7 +87,7 @@ def div2k_dataset(path, plan):
     return ExperimentDIV2K(path, read_json(ROOT / plan["dataset_selection"]))
 
 
-def environment(ms, mode):
+def environment(ms, mode, conv_backend="matmul"):
     return {
         "mindspore": ms.__version__,
         "python": platform.python_version(),
@@ -95,7 +95,7 @@ def environment(ms, mode):
         "device": "Ascend",
         "mode": mode,
         "precision": "FP32 / HF32 off",
-        "conv_backend": "matmul",
+        "conv_backend": conv_backend,
     }
 
 
@@ -223,7 +223,7 @@ def evaluate(args):
             }
 
     config = plan["training"]
-    ms, model, info = load_model(args.checkpoint, config["mode"], config["seed"])
+    ms, model, info = load_model(args.checkpoint, config["mode"], config["seed"], args.conv_backend)
     if (args.split == "div2k-valid" and info["kind"] == "experiment_ema"
             and info["identity"]["dataset_manifest_sha256"] != manifest_hash):
         raise ValueError("Experiment EMA and the DIV2K train/validation manifest differ")
@@ -233,7 +233,7 @@ def evaluate(args):
         "split": args.split, "scope": "full-image", "protocol": PROTOCOLS["y_shave4"],
         "quantization": "uint8 before metrics", "padding": "right/bottom reflect to window",
         "dataset_manifest_sha256": manifest_hash, "checkpoint": info, "rows": rows,
-        "environment": environment(ms, config["mode"]), "source_sha256": source_hashes(),
+        "environment": environment(ms, config["mode"], args.conv_backend), "source_sha256": source_hashes(),
         "evaluation_order": [pair["id"] for pair in execution_pairs],
         "complete": False,
     }
@@ -271,7 +271,7 @@ def benchmark(args):
     height, width = args.shape
     if list(args.shape) not in config["shapes_lr"] or config["warmup"] < 1 or config["repeats"] < 2:
         raise ValueError("Use a predeclared shape, at least one warmup and at least two repetitions")
-    ms, model, info = load_model(args.checkpoint, config["mode"], config["seed"])
+    ms, model, info = load_model(args.checkpoint, config["mode"], config["seed"], args.conv_backend)
     window = info["config"]["window_size"]
     if min(height, width) < window or height % window or width % window:
         raise ValueError("Benchmark dimensions must be positive multiples of the model window")
@@ -313,7 +313,7 @@ def benchmark(args):
     snapshot = subprocess.run(["npu-smi", "info"], capture_output=True, text=True, timeout=20)
     (output / "npu_smi.log").write_text(snapshot.stdout + snapshot.stderr, encoding="utf-8")
     report = {
-        "environment": environment(ms, config["mode"]), "checkpoint": info,
+        "environment": environment(ms, config["mode"], args.conv_backend), "checkpoint": info,
         "input_shape": list(value.shape), "output_shape": list(expected),
         "input_sha256": hashlib.sha256(input_host.tobytes()).hexdigest(),
         "output_sha256": hashlib.sha256(materialized.tobytes()).hexdigest(),
@@ -327,6 +327,8 @@ def benchmark(args):
         "timing_scope": "host wall clock, synchronized forward, precreated input; no output copy or metrics",
         "source_sha256": source_hashes(),
     }
+    if args.save_raw:
+        np.save(output / "output.npy", materialized, allow_pickle=False)
     write_json(output / "report.json", report)
     print(json.dumps({key: report[key] for key in ("input_shape", "p50_ms", "p95_ms", "allocator_peak_bytes")}))
 
@@ -432,7 +434,10 @@ def main():
     speed = subparsers.add_parser("benchmark", help="Warm synchronized inference on one fixed shape")
     speed.add_argument("--shape", type=int, nargs=2, metavar=("H", "W"), required=True)
     speed.add_argument("--checkpoint", type=Path, default=OFFICIAL)
+    speed.add_argument("--save-raw", action="store_true", help="Save unquantized output for a paired comparison")
     speed.set_defaults(run=benchmark)
+    for command in (evaluation, speed):
+        command.add_argument("--conv-backend", choices=("matmul", "matmul_chunked"), default="matmul")
     for command in (training, evaluation, speed):
         command.add_argument("--plan", type=Path, default=PLAN)
         command.add_argument("--output", type=Path, required=True)

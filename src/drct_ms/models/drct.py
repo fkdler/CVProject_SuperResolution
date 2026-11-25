@@ -11,7 +11,7 @@ import numpy as np
 from mindspore import nn, ops, Tensor, Parameter
 
 from .geometry import relative_position_index, shifted_window_mask
-from .convolution import MatmulConv2d
+from .convolution import CHUNKED_PATCH_BYTES, MatmulConv2d
 from .primitives import (Mlp, PatchEmbed, PatchUnEmbed, PixelShuffle, window_partition,
                          window_reverse, cyclic_shift_bhwc)
 
@@ -19,6 +19,8 @@ from .primitives import (Mlp, PatchEmbed, PatchUnEmbed, PixelShuffle, window_par
 def conv2d(in_channels, out_channels, kernel_size, backend="matmul"):
     if backend == "matmul":
         return MatmulConv2d(in_channels, out_channels, kernel_size)
+    if backend == "matmul_chunked":
+        return MatmulConv2d(in_channels, out_channels, kernel_size, CHUNKED_PATCH_BYTES)
     if backend != "native":
         raise ValueError("Unknown convolution backend")
     # Both padding and bias differ from MindSpore defaults.
