@@ -1,0 +1,18 @@
+....                                                                     [100%]
+=============================== warnings summary ===============================
+tests/test_pointwise_retrieval.py::test_cross_retrieval_selects_a_precise_neighbour_of_the_remote_anchor
+  /usr/local/Ascend/cann-8.5.2/python/site-packages/asc_op_compile_base/asc_op_compiler/ascendc_compile_gen_code.py:161: DeprecationWarning: invalid escape sequence '\w'
+    match = re.search(f'{option}=(\w+)', ' '.join(compile_options))
+
+tests/test_pointwise_retrieval.py: 68 warnings
+  /usr/local/Ascend/cann-8.5.2/python/site-packages/tbe/common/context/op_context.py:38: DeprecationWarning: currentThread() is deprecated, use current_thread() instead
+    return _contexts.setdefault(threading.currentThread().ident, [])
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================= slowest 5 durations ==============================
+14.18s call     tests/test_pointwise_retrieval.py::test_cross_retrieval_selects_a_precise_neighbour_of_the_remote_anchor
+3.00s setup    tests/test_pointwise_retrieval.py::test_cross_retrieval_selects_a_precise_neighbour_of_the_remote_anchor
+1.20s call     tests/test_pointwise_retrieval.py::test_zero_initial_residual_is_supported_on_rectangular_and_full_grids[shape0-47]
+1.10s call     tests/test_pointwise_retrieval.py::test_zero_initial_residual_is_supported_on_rectangular_and_full_grids[shape1-4096]
+0.34s call     tests/test_pointwise_retrieval.py::test_missing_anchor_and_invalid_pixels_receive_zero_weight
+4 passed, 69 warnings in 34.66s

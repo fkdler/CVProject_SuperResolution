@@ -2,10 +2,16 @@
 
 更新日期为 2026-11-27。Stage5 围绕现有硬件上的超分画质，继续做固定权重和轻量训练的实证对照。
 
-## Stage5 两轮结构实验计划
+## Stage5 两轮结构实验
 
-- 先测试 [第 07 轮跨 RDG 历史融合](stage5/07-cross-rdg-history-fusion.md) 的静态与动态同位置深度权重，再测试 [第 08 轮逐位置纹理检索](stage5/08-pointwise-texture-retrieval.md) 的局部与跨窗候选。
-- 两轮各用官方转换 EMA 独立起跑，先在固定 DIV2K 验证子集上评测，按预设门槛冻结后再测 Set14。执行顺序和记录位置见[轮次索引](stage5/README.md)。
+- 已按顺序完成 [第 07 轮跨 RDG 历史融合](stage5/07-cross-rdg-history-fusion.md) 和 [第 08 轮逐位置纹理检索](stage5/08-pointwise-texture-retrieval.md)。两轮从同一官方转换 EMA 独立起跑，384 个训练批次哈希逐一相同，使用相同八张 DIV2K 验证图和指标。
+- 四个分支的平均 PSNR 均低于原版，候选均未达到预设画质门槛。执行顺序和文档命名见[轮次索引](stage5/README.md)。
+
+## Stage5 第 08 轮逐位置纹理检索
+
+- 在相同参数量和候选预算下比较局部与跨窗检索。四项 Ascend 组件测试、原版对齐及两组各 384 步有限梯度训练完成。
+- 固定诊断裁剪上，跨窗组有 76.46% 的查询使用锚点邻域，候选加权读取距离由局部组的 1.27 个 LR 像素增至 4.16。跨窗路径实际参与重建。
+- DIV2K 八图平均 PSNR 相对原版下降 0.00184 dB 和 0.00181 dB，跨窗组比局部组高 0.000032 dB，两组均为 0/8 图改善。验收按 JSON 决策结束于 DIV2K，数据和分析见[第 08 轮记录](stage5/08-pointwise-texture-retrieval.md)。
 
 ## Stage5 第 07 轮跨 RDG 历史融合
 

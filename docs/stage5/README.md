@@ -20,8 +20,8 @@ Stage 5 的主目标是在现有 Ascend 910B4 上提高超分重建画质。画�
 | [04-bicubic-back-projection](04-bicubic-back-projection.md) | 退化一致性实验，测量 LR 误差与 HR 画质的关系 |
 | [05-window-phase-ensemble](05-window-phase-ensemble.md) | 推理分窗实验，与 D4 对照同预算及额外视角 |
 | [06-luminance-readout-calibration](06-luminance-readout-calibration.md) | 学习末层亮度残差，对比逐点和邻域读出 |
-| [07-cross-rdg-history-fusion](07-cross-rdg-history-fusion.md) | 对比 RDG 历史特征的静态融合与逐位置动态融合 |
-| [08-pointwise-texture-retrieval](08-pointwise-texture-retrieval.md) | 对比候选数量相同的局部与跨窗纹理检索 |
+| [07-cross-rdg-history-fusion](07-cross-rdg-history-fusion.md) | 对比 RDG 历史特征的静态融合与逐位置动态融合，已完成 DIV2K 验收 |
+| [08-pointwise-texture-retrieval](08-pointwise-texture-retrieval.md) | 对比候选数量相同的局部与跨窗纹理检索，已完成 DIV2K 验收 |
 
 ## 两轮结构实验计划
 

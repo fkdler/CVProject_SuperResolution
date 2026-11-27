@@ -59,6 +59,11 @@ def build_feature_adapter(settings, variant, backbone):
         if head.rdg_layers[-1] > backbone.num_layers:
             raise ValueError("RDG history index exceeds the backbone depth")
         return head
+    if kind == "pointwise_retrieval":
+        from .pointwise_retrieval import PointwiseTextureResidual
+
+        options = {key: value for key, value in settings.items() if key != "kind"}
+        return PointwiseTextureResidual(variant, **options)
     raise ValueError(f"Unknown reconstruction adapter: {kind}")
 
 

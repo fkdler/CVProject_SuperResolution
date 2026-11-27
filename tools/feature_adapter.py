@@ -99,6 +99,19 @@ def train(args):
             weights = weights.asnumpy().reshape(-1, len(reloaded.rdg_layers)).astype(np.float64)
             diagnostics[variant] = {"depth_weight_mean": weights.mean(axis=0).tolist(),
                                     "depth_weight_spatial_std": weights.std(axis=0).tolist()}
+        elif settings["kind"] == "pointwise_retrieval":
+            _, _, height, width = features.shape
+            _, keys = reloaded.encode_tokens(features)
+            indices, weights, slots = reloaded.select_tokens(keys, 0, height * width, height, width)
+            indices, weights, slots = indices.asnumpy(), weights.asnumpy(), slots.asnumpy()
+            position = np.arange(height * width).reshape(1, -1, 1)
+            distances = np.maximum(np.abs(indices // width - position // width),
+                                   np.abs(indices % width - position % width))
+            anchor_mass = (weights * (slots >= reloaded.neighbour_count)).sum(axis=-1)
+            diagnostics[variant] = {"queries_using_anchor_fraction": float((anchor_mass > 0).mean()),
+                                    "mean_anchor_attention_mass": float(anchor_mass.mean()),
+                                    "weighted_mean_chebyshev_distance_lr": float((weights * distances).sum(axis=-1).mean()),
+                                    "max_selected_distance_lr": int(distances[weights > 0].max())}
         artifact = {**common, "variant": variant, "completed_steps": trainer.step,
                     "checkpoint_sha256": sha256(path),
                     "parameter_elements": sum(p.size for p in reloaded.get_parameters())}
@@ -106,6 +119,11 @@ def train(args):
         artifacts[variant] = artifact
     if settings["kind"] == "rdg_history" and "depth_probe.weight" not in changed[candidate]:
         raise AssertionError("The dynamic depth probe did not learn")
+    if settings["kind"] == "pointwise_retrieval":
+        if any("descriptor.weight" not in changed[variant] for variant in models):
+            raise AssertionError("Both retrieval descriptors must update")
+        if artifacts[control]["parameter_elements"] != artifacts[candidate]["parameter_elements"]:
+            raise AssertionError("The two retrieval heads must have the same parameter count")
     report = {"plan": plan, "environment": environment(ms, config["mode"], BACKEND), "artifacts": artifacts,
               "frozen_backbone_sha256": frozen_digest, "frozen_backbone_unchanged": True,
               "initial_output_bitwise_equal": identity_checks, "changed_parameter_names": changed,
