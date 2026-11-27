@@ -1,0 +1,60 @@
+[WARNING] CORE(10017,ffff86f35020,python):2026-11-27-19:12:40.547.275 [mindspore/core/utils/ms_context.cc:533] GetJitLevel] Set jit level to O2 for rank table startup method.
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+[WARNING] ME(10017:281472945836064,MainProcess):2026-11-27-19:12:47.978.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(10017:281472945836064,MainProcess):2026-11-27-19:12:47.978.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(10017:281472945836064,MainProcess):2026-11-27-19:12:48.978.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(10017:281472945836064,MainProcess):2026-11-27-19:12:49.979.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+[WARNING] ME(10017:281472945836064,MainProcess):2026-11-27-19:12:54.880.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(10017:281472945836064,MainProcess):2026-11-27-19:12:54.880.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(10017:281472945836064,MainProcess):2026-11-27-19:12:55.880.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(10017:281472945836064,MainProcess):2026-11-27-19:12:56.880.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+All eight phase maps match the aligned rectangular pixel marker
+Accumulated D4 residuals on 16/128 crops
+Accumulated D4 residuals on 32/128 crops
+Accumulated D4 residuals on 48/128 crops
+Accumulated D4 residuals on 64/128 crops
+Accumulated D4 residuals on 80/128 crops
+Accumulated D4 residuals on 96/128 crops
+Accumulated D4 residuals on 112/128 crops
+Accumulated D4 residuals on 128/128 crops
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ma-user/work/stage5_20261127_09/drct_ms/tools/probe_subpixel_fusion.py", line 176, in <module>
+    main()
+  File "/home/ma-user/work/stage5_20261127_09/drct_ms/tools/probe_subpixel_fusion.py", line 170, in main
+    write_json(output / "report.json", report)
+  File "/home/ma-user/work/stage5_20261127_09/drct_ms/tools/experiment.py", line 29, in write_json
+    temporary.write_text(json.dumps(value, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/json/__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+  File "/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/json/encoder.py", line 202, in encode
+    chunks = list(chunks)
+             ^^^^^^^^^^^^
+  File "/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/json/encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/json/encoder.py", line 326, in _iterencode_list
+    yield from chunks
+  File "/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/json/encoder.py", line 326, in _iterencode_list
+    yield from chunks
+  File "/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/json/encoder.py", line 439, in _iterencode
+    o = _default(o)
+        ^^^^^^^^^^^
+  File "/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type int64 is not JSON serializable

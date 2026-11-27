@@ -1,0 +1,99 @@
+{
+  "scope": "DIV2K training crops, unclipped floating-point Y/shave4, four crops pooled per image",
+  "fit": {
+    "d4": {
+      "mean_psnr_db": 30.821102242723608
+    },
+    "global": {
+      "mean_psnr_db": 30.821319406678114
+    },
+    "phase": {
+      "mean_psnr_db": 30.821165969598777
+    },
+    "global_vs_d4": {
+      "mean_db": 0.00021716395450702597,
+      "median_db": 0.0006469211099372841,
+      "min_db": -0.004946841900604298,
+      "max_db": 0.0034858731044392086,
+      "improved_images": 11,
+      "leave_one_out_mean_range_db": [
+        -7.499888217862157e-07,
+        0.0005614310115144475
+      ]
+    },
+    "phase_vs_d4": {
+      "mean_db": 6.372687516685146e-05,
+      "median_db": 0.00015959286958289122,
+      "min_db": -0.0010912778165600924,
+      "max_db": 0.0009356950812514619,
+      "improved_images": 9,
+      "leave_one_out_mean_range_db": [
+        5.595661427877425e-06,
+        0.00014072718794864772
+      ]
+    },
+    "phase_vs_global": {
+      "mean_db": -0.00015343707934017451,
+      "median_db": -0.0004187769022894102,
+      "min_db": -0.003849012844877951,
+      "max_db": 0.003871963387707805,
+      "improved_images": 6,
+      "leave_one_out_mean_range_db": [
+        -0.00042179711047670646,
+        9.293463836234394e-05
+      ]
+    }
+  },
+  "holdout": {
+    "d4": {
+      "mean_psnr_db": 29.865712102290093
+    },
+    "global": {
+      "mean_psnr_db": 29.865301033874193
+    },
+    "phase": {
+      "mean_psnr_db": 29.865469445814213
+    },
+    "global_vs_d4": {
+      "mean_db": -0.00041106841590125533,
+      "median_db": -0.00025769803308845054,
+      "min_db": -0.003706115446943752,
+      "max_db": 0.0046960460602958375,
+      "improved_images": 5,
+      "leave_one_out_mean_range_db": [
+        -0.0007515427143143949,
+        -0.00019139861383175557
+      ]
+    },
+    "phase_vs_d4": {
+      "mean_db": -0.0002426564758795523,
+      "median_db": -0.0002213409917578414,
+      "min_db": -0.0008399163895453382,
+      "max_db": 8.711017201181055e-05,
+      "improved_images": 3,
+      "leave_one_out_mean_range_db": [
+        -0.0002646409190723098,
+        -0.00020283914830183323
+      ]
+    },
+    "phase_vs_global": {
+      "mean_db": 0.00016841194002170307,
+      "median_db": 0.00017324495824445232,
+      "min_db": -0.005158753078623032,
+      "max_db": 0.003231048224798319,
+      "improved_images": 10,
+      "leave_one_out_mean_range_db": [
+        -3.5763812296738014e-05,
+        0.0005235562745980187
+      ]
+    }
+  },
+  "samples_sha256_verified": true,
+  "distinct_batch_hashes": 128,
+  "advance_to_full_images": false,
+  "checks": {
+    "minimum_phase_gain": false,
+    "beats_global_weights": true,
+    "improves_majority": false
+  }
+}
