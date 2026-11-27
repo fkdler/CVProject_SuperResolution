@@ -1,0 +1,236 @@
+{
+  "split": "div2k-valid",
+  "adapter": {
+    "kind": "rdg_history",
+    "rdg_layers": [
+      3,
+      6,
+      9,
+      12
+    ],
+    "width": 32,
+    "chunk_tokens": 8192
+  },
+  "selected": null,
+  "checks": {
+    "static": {
+      "psnr_vs_official": false,
+      "ssim_non_decreasing": true,
+      "improves_majority": false
+    },
+    "dynamic": {
+      "psnr_vs_official": false,
+      "ssim_non_decreasing": true,
+      "improves_majority": false,
+      "psnr_vs_control": false
+    }
+  },
+  "thresholds": {
+    "min_psnr_gain_vs_official_db": 0.05,
+    "min_psnr_gain_vs_control_db": 0.01
+  },
+  "candidate_gain_over_control_db": 9.775929983302234e-06,
+  "identity": {
+    "base_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+    "plan_sha256": "193732f0f5f5437e877d6d9ff8c05d6a35ecaab2d4c941a4d4fa4947bc6baca5",
+    "adapter_sha256": {
+      "static": "fbfa7aa78223b59d8840085572dc4976efd349b62ff11809dc88efa92578a44c",
+      "dynamic": "8b45abf64059da59c57ab8e450afe5cb5b21cbd76b838805f6690d9ce5fd3414"
+    },
+    "source_sha256": {
+      "src/drct_ms/__init__.py": "0e834a505f961e124c5b25b0cebee59e819037fa768e7e9f34794272cd5e7c55",
+      "src/drct_ms/back_projection.py": "a0041ce69b688beb5fbafef4a10c2b5ad468efdaa82c078b76e770c2af89fcb1",
+      "src/drct_ms/checkpoint.py": "7eb3f757550bdd1fee5f4a5203c69f53f21f9e1f4e0fcf910c8f1a140786ea7f",
+      "src/drct_ms/evaluation.py": "6978b749cdd02df9e7c18fbb1626bac0ffa0c6124b23c30dc9994decc8854944",
+      "src/drct_ms/models/__init__.py": "81c3d471a5dbf0bf3ff2bf1a5f647c5389e226016a563f156aba31f44a20c125",
+      "src/drct_ms/models/convolution.py": "56ecc9b382e5c9f1b2a9b74d6e15f4f8625ba4a8639d6af72ade53b0b192f7fb",
+      "src/drct_ms/models/drct.py": "457ce93f9e243a2750fcbc4e779b77c8980eb29d6ea2dd22b93801c1fec3e4d7",
+      "src/drct_ms/models/feature_adapter.py": "10b73c6bf081b20d3eec7325e0bdb6cc119bb8485a5e4284d098ed52a19d28c9",
+      "src/drct_ms/models/geometry.py": "6da312794ca75c657d0d88636add860d4f2249936ca841a64c94214e1e9c13ba",
+      "src/drct_ms/models/patch_adapter.py": "0e385a3bc6be11f0457df9b5ed53d4d47d6a29d0e98ccb6fe4e20545bdf5f764",
+      "src/drct_ms/models/primitives.py": "81894e18f188c8111db82c91a7c21322b0164077682466d5c560d11e85550177",
+      "src/drct_ms/phase_ensemble.py": "6dcc34ff3f5d11eb22dcf3290567df0914602179402add7c2e632ab358c1c157",
+      "src/drct_ms/readout_calibration.py": "a7268eb449b8041958917be1d9a3d608ebd99971932f19f1fccbc3571ef6084d",
+      "src/drct_ms/runtime.py": "1d374a0cdf808136b1b5d271c075713fc88e3c8e6039e1fcd9336ed6a68ebae0",
+      "src/drct_ms/self_ensemble.py": "6123284e41b36727d440b18ef7d1a5acf80b3eb0c2d25dacb35b1bd0bcea1237",
+      "src/drct_ms/training.py": "c1c16c0f0a93577f27f36d47404bdfe11bc7ec976e9ca9f0eb0f3717f44e1f5c",
+      "src/drct_ms/training_data.py": "f7485a080ed745a9f9f0a6fec62232d3c8a95108925d91db80f6fa5a38b44f20",
+      "tools/experiment.py": "bfdfe31965b4a099b66c52931ba5a4d77c900bf1fe7b952587f5cf0af2c7e8c0",
+      "tools/experiment_data.py": "e09f0aa7d906038e2a0c5802211cdf627182d6fa9372fc28df348b37d54710d7"
+    },
+    "environment": {
+      "mindspore": "2.7.2",
+      "python": "3.11.10",
+      "machine": "aarch64",
+      "device": "Ascend",
+      "mode": "pynative",
+      "precision": "FP32 / HF32 off",
+      "conv_backend": "matmul_chunked"
+    }
+  },
+  "variants": {
+    "official": {
+      "average": {
+        "psnr": 32.07353761951037,
+        "ssim": 0.9005994313044233
+      },
+      "per_image_deltas": [
+        {
+          "id": "0801",
+          "delta_psnr": 0.0,
+          "delta_ssim": 0.0
+        },
+        {
+          "id": "0814",
+          "delta_psnr": 0.0,
+          "delta_ssim": 0.0
+        },
+        {
+          "id": "0827",
+          "delta_psnr": 0.0,
+          "delta_ssim": 0.0
+        },
+        {
+          "id": "0840",
+          "delta_psnr": 0.0,
+          "delta_ssim": 0.0
+        },
+        {
+          "id": "0853",
+          "delta_psnr": 0.0,
+          "delta_ssim": 0.0
+        },
+        {
+          "id": "0866",
+          "delta_psnr": 0.0,
+          "delta_ssim": 0.0
+        },
+        {
+          "id": "0879",
+          "delta_psnr": 0.0,
+          "delta_ssim": 0.0
+        },
+        {
+          "id": "0892",
+          "delta_psnr": 0.0,
+          "delta_ssim": 0.0
+        }
+      ],
+      "mean_psnr_gain_db": 0.0,
+      "mean_ssim_gain": 0.0,
+      "psnr_improved_count": 0,
+      "total_inference_seconds": 36.71076552569866,
+      "allocator_peak_bytes": 5473725440,
+      "pool_peak_reserved_bytes": 8220835840
+    },
+    "static": {
+      "average": {
+        "psnr": 32.07095562288507,
+        "ssim": 0.9006403561977636
+      },
+      "per_image_deltas": [
+        {
+          "id": "0801",
+          "delta_psnr": -0.0027994991949178427,
+          "delta_ssim": 7.76061163353381e-05
+        },
+        {
+          "id": "0814",
+          "delta_psnr": -0.0012725282205678923,
+          "delta_ssim": 2.281358357325569e-05
+        },
+        {
+          "id": "0827",
+          "delta_psnr": -0.0019207124172169188,
+          "delta_ssim": -2.30146351926086e-05
+        },
+        {
+          "id": "0840",
+          "delta_psnr": -0.0018881753201469564,
+          "delta_ssim": 9.878580259159442e-05
+        },
+        {
+          "id": "0853",
+          "delta_psnr": -0.006527647254500835,
+          "delta_ssim": -1.8003867776617e-05
+        },
+        {
+          "id": "0866",
+          "delta_psnr": -0.0012587264347558857,
+          "delta_ssim": 9.903046487125255e-05
+        },
+        {
+          "id": "0879",
+          "delta_psnr": -0.0011893746271525174,
+          "delta_ssim": 4.329017798687662e-05
+        },
+        {
+          "id": "0892",
+          "delta_psnr": -0.0037993095331216864,
+          "delta_ssim": 2.689150433288212e-05
+        }
+      ],
+      "mean_psnr_gain_db": -0.002581996625297567,
+      "mean_ssim_gain": 4.092489334024674e-05,
+      "psnr_improved_count": 0,
+      "total_inference_seconds": 37.656463597435504,
+      "allocator_peak_bytes": 6004568576,
+      "pool_peak_reserved_bytes": 9739173888
+    },
+    "dynamic": {
+      "average": {
+        "psnr": 32.070965398815055,
+        "ssim": 0.9006399705986
+      },
+      "per_image_deltas": [
+        {
+          "id": "0801",
+          "delta_psnr": -0.00278799044159328,
+          "delta_ssim": 7.744093321837564e-05
+        },
+        {
+          "id": "0814",
+          "delta_psnr": -0.0012857767415681565,
+          "delta_ssim": 2.2092953790187053e-05
+        },
+        {
+          "id": "0827",
+          "delta_psnr": -0.0018932911672280284,
+          "delta_ssim": -2.2904228466957832e-05
+        },
+        {
+          "id": "0840",
+          "delta_psnr": -0.0018737633226528772,
+          "delta_ssim": 9.826474510443717e-05
+        },
+        {
+          "id": "0853",
+          "delta_psnr": -0.006462983959181656,
+          "delta_ssim": -1.7112945774333532e-05
+        },
+        {
+          "id": "0866",
+          "delta_psnr": -0.0012715915213163953,
+          "delta_ssim": 9.674347885202383e-05
+        },
+        {
+          "id": "0879",
+          "delta_psnr": -0.0011962378168490773,
+          "delta_ssim": 4.2863463262099444e-05
+        },
+        {
+          "id": "0892",
+          "delta_psnr": -0.0038061305921246458,
+          "delta_ssim": 2.6925953427681115e-05
+        }
+      ],
+      "mean_psnr_gain_db": -0.0025722206953142646,
+      "mean_ssim_gain": 4.053929417668911e-05,
+      "psnr_improved_count": 0,
+      "total_inference_seconds": 37.58560979599133,
+      "allocator_peak_bytes": 6004568576,
+      "pool_peak_reserved_bytes": 8220835840
+    }
+  },
+  "dataset_manifest_sha256": "9654b00c1381888c20736fc8bc0559588db86ef93306a6e94e971168f98c5cd8"
+}

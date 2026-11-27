@@ -103,6 +103,14 @@ def batch_hash(batch):
     return hashlib.sha256(batch[0].tobytes() + batch[1].tobytes()).hexdigest()
 
 
+def parameter_digest(model):
+    digest = hashlib.sha256()
+    for name, parameter in model.parameters_dict().items():
+        digest.update(name.encode("utf-8") + b"\0")
+        digest.update(parameter.asnumpy().tobytes())
+    return digest.hexdigest()
+
+
 def export_ema(ms, trainer, path, saved, info, identity):
     from drct_ms.evaluation import file_sha256
 
@@ -232,6 +240,7 @@ def evaluate(args):
     ms, model, info = load_model(args.checkpoint, config["mode"], config["seed"], args.conv_backend)
     from drct_ms.self_ensemble import ENSEMBLE_VIEWS, ensemble_forward
 
+    sources = source_hashes()
     adapter_info = None
     if args.patch_adapter:
         from drct_ms.models.patch_adapter import load_trained_adapter
@@ -239,6 +248,28 @@ def evaluate(args):
         model, adapter_info = load_trained_adapter(args.patch_adapter, model, info["checkpoint_sha256"], args.conv_backend)
         if args.split == "div2k-valid" and adapter_info["dataset_manifest_sha256"] != manifest_hash:
             raise ValueError("Patch adapter and the DIV2K train/validation manifest differ")
+
+    feature_info = None
+    if args.feature_adapter:
+        from drct_ms.checkpoint import load_checkpoint_strict, sha256
+        from drct_ms.models.feature_adapter import DRCTWithFeatureAdapter, build_feature_adapter
+
+        path = args.feature_adapter
+        feature_info = read_json(path.with_suffix(".json"))
+        if (info["kind"] != "official_conversion" or feature_info["kind"] != "feature_adapter_ema"
+                or feature_info["checkpoint_sha256"] != sha256(path)
+                or feature_info["base_sha256"] != info["checkpoint_sha256"]
+                or feature_info["source_sha256"] != sources or feature_info["conv_backend"] != args.conv_backend
+                or feature_info["plan_sha256"] != sha256(args.plan)
+                or feature_info["adapter"] != plan["feature_adapter"]
+                or feature_info["variant"] not in plan["variants"]
+                or feature_info["completed_steps"] != plan["total_steps"]
+                or (args.split == "div2k-valid" and feature_info["dataset_manifest_sha256"] != manifest_hash)):
+            raise ValueError("Feature adapter does not match its plan, sources, backbone or validation data")
+        head = build_feature_adapter(plan["feature_adapter"], feature_info["variant"], model)
+        load_checkpoint_strict(head, path)
+        model = DRCTWithFeatureAdapter(model, head)
+        model.set_train(False)
 
     readout_info = None
     if args.readout:
@@ -260,7 +291,7 @@ def evaluate(args):
         "split": args.split, "scope": "full-image", "protocol": PROTOCOLS["y_shave4"],
         "quantization": "uint8 before metrics", "padding": "right/bottom reflect to window",
         "dataset_manifest_sha256": manifest_hash, "checkpoint": info, "rows": rows,
-        "environment": environment(ms, config["mode"], args.conv_backend), "source_sha256": source_hashes(),
+        "environment": environment(ms, config["mode"], args.conv_backend), "source_sha256": sources,
         "evaluation_order": [pair["id"] for pair in execution_pairs],
         "self_ensemble": {
             "mode": args.self_ensemble,
@@ -272,6 +303,8 @@ def evaluate(args):
     }
     if adapter_info is not None:
         report["patch_adapter"] = adapter_info
+    if feature_info is not None:
+        report["feature_adapter"] = feature_info
     if readout_info is not None:
         report["readout_calibration"] = readout_info
     if args.bicubic_projection:
@@ -500,6 +533,7 @@ def main():
     evaluation.add_argument("--bicubic-projection", choices=("baseline", "center1", "center4", "interval4"))
     adjustments = evaluation.add_mutually_exclusive_group()
     adjustments.add_argument("--patch-adapter", type=Path, help="Evaluate a trained patch-token adapter on its bound backbone")
+    adjustments.add_argument("--feature-adapter", type=Path, help="Evaluate a feature adapter from the supplied plan")
     adjustments.add_argument("--readout", nargs=2, metavar=("MODE", "JSON"), help="Apply a point or spatial luminance calibration")
     evaluation.add_argument("--self-ensemble", choices=("single", "hflip", "d4"), default="single")
     evaluation.set_defaults(run=evaluate)

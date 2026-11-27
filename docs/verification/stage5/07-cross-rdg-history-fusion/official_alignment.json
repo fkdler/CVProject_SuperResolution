@@ -1,0 +1,50 @@
+{
+  "mindspore": "2.7.2",
+  "device": "Ascend",
+  "mode": "pynative",
+  "jit_level": null,
+  "conv_backend": "matmul_chunked",
+  "precision_mode": "must_keep_origin_dtype",
+  "hf32": false,
+  "checkpoint_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+  "branch": "params_ema",
+  "atol": 0.0001,
+  "rtol": 0.0001,
+  "cases": [
+    {
+      "name": "rectangular",
+      "shape": [
+        1,
+        3,
+        32,
+        48
+      ],
+      "seconds_including_compile": 11.055464833974838,
+      "output": {
+        "max_abs": 3.159046173095703e-06,
+        "mean_abs": 4.853999497653502e-07,
+        "rmse": 6.155816217850753e-07,
+        "relative_l2": 9.584680397941086e-07
+      },
+      "passed": true
+    },
+    {
+      "name": "nominal",
+      "shape": [
+        1,
+        3,
+        64,
+        64
+      ],
+      "seconds_including_compile": 0.4307781928218901,
+      "output": {
+        "max_abs": 2.9206275939941406e-06,
+        "mean_abs": 4.840989428582058e-07,
+        "rmse": 6.128956033558294e-07,
+        "relative_l2": 9.473395496281788e-07
+      },
+      "passed": true
+    }
+  ],
+  "passed": true
+}

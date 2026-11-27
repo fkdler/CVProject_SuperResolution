@@ -251,12 +251,31 @@ class DRCT(nn.Cell):
             x = layer(x, x_size)
         return self.patch_unembed(self.norm(x), x_size)
 
+    def _reconstruct(self, shallow, deep, mean):
+        features = self.conv_before_upsample(self.conv_after_body(deep) + shallow)
+        prediction = self.conv_last(self.upsample(features)) / self.img_range + mean
+        return prediction, features
+
     def forward_with_features(self, x):
         mean = ops.cast(self.mean, x.dtype)
         x = self.conv_first((x - mean) * self.img_range)
-        x = self.conv_after_body(self.forward_features(x)) + x
-        features = self.conv_before_upsample(x)
-        prediction = self.conv_last(self.upsample(features)) / self.img_range + mean
+        return self._reconstruct(x, self.forward_features(x), mean)
+
+    def forward_with_history(self, x, rdg_layers):
+        """Capture selected one-based RDG outputs along the frozen PYNATIVE path."""
+        batch, _, height, width = x.shape
+        x_size = (height, width)
+        mean = ops.cast(self.mean, x.dtype)
+        shallow = self.conv_first((x - mean) * self.img_range)
+        tokens = self.pos_drop(self.patch_embed(shallow))
+        history = []
+        for index, layer in enumerate(self.layers, 1):
+            tokens = layer(tokens, x_size)
+            if index in rdg_layers:
+                history.append(tokens)
+        deep = self.patch_unembed(self.norm(tokens), x_size)
+        prediction, _ = self._reconstruct(shallow, deep, mean)
+        features = ops.stack(history, axis=2).reshape((batch, height, width, len(history), self.embed_dim))
         return prediction, features
 
     def construct(self, x):

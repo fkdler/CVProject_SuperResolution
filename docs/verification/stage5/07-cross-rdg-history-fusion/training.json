@@ -1,0 +1,259 @@
+{
+  "plan": {
+    "dataset_selection": "configs/div2k_baseline_selection.json",
+    "total_steps": 384,
+    "feature_adapter": {
+      "kind": "rdg_history",
+      "rdg_layers": [
+        3,
+        6,
+        9,
+        12
+      ],
+      "width": 32,
+      "chunk_tokens": 8192
+    },
+    "variants": [
+      "static",
+      "dynamic"
+    ],
+    "training": {
+      "seed": 0,
+      "mode": "pynative",
+      "lr_patch_size": 64,
+      "batch_size": 1,
+      "learning_rate": 0.0001,
+      "betas": [
+        0.9,
+        0.99
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.0,
+      "milestones": [
+        125000,
+        200000,
+        225000,
+        240000
+      ],
+      "gamma": 0.5,
+      "ema_decay": 0.95,
+      "hflip": true,
+      "rotation": true
+    },
+    "acceptance": {
+      "min_psnr_gain_vs_official_db": 0.05,
+      "min_psnr_gain_vs_control_db": 0.01
+    }
+  },
+  "environment": {
+    "mindspore": "2.7.2",
+    "python": "3.11.10",
+    "machine": "aarch64",
+    "device": "Ascend",
+    "mode": "pynative",
+    "precision": "FP32 / HF32 off",
+    "conv_backend": "matmul_chunked"
+  },
+  "artifacts": {
+    "static": {
+      "kind": "feature_adapter_ema",
+      "base_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+      "dataset_manifest_sha256": "9654b00c1381888c20736fc8bc0559588db86ef93306a6e94e971168f98c5cd8",
+      "conv_backend": "matmul_chunked",
+      "adapter": {
+        "kind": "rdg_history",
+        "rdg_layers": [
+          3,
+          6,
+          9,
+          12
+        ],
+        "width": 32,
+        "chunk_tokens": 8192
+      },
+      "shared_initialization_sha256": "12af04cb1fb86daf03a5c98b89b4382c8cd50522372af8f4f0d7823835709b2c",
+      "plan_sha256": "193732f0f5f5437e877d6d9ff8c05d6a35ecaab2d4c941a4d4fa4947bc6baca5",
+      "source_sha256": {
+        "src/drct_ms/__init__.py": "0e834a505f961e124c5b25b0cebee59e819037fa768e7e9f34794272cd5e7c55",
+        "src/drct_ms/back_projection.py": "a0041ce69b688beb5fbafef4a10c2b5ad468efdaa82c078b76e770c2af89fcb1",
+        "src/drct_ms/checkpoint.py": "7eb3f757550bdd1fee5f4a5203c69f53f21f9e1f4e0fcf910c8f1a140786ea7f",
+        "src/drct_ms/evaluation.py": "6978b749cdd02df9e7c18fbb1626bac0ffa0c6124b23c30dc9994decc8854944",
+        "src/drct_ms/models/__init__.py": "81c3d471a5dbf0bf3ff2bf1a5f647c5389e226016a563f156aba31f44a20c125",
+        "src/drct_ms/models/convolution.py": "56ecc9b382e5c9f1b2a9b74d6e15f4f8625ba4a8639d6af72ade53b0b192f7fb",
+        "src/drct_ms/models/drct.py": "457ce93f9e243a2750fcbc4e779b77c8980eb29d6ea2dd22b93801c1fec3e4d7",
+        "src/drct_ms/models/feature_adapter.py": "10b73c6bf081b20d3eec7325e0bdb6cc119bb8485a5e4284d098ed52a19d28c9",
+        "src/drct_ms/models/geometry.py": "6da312794ca75c657d0d88636add860d4f2249936ca841a64c94214e1e9c13ba",
+        "src/drct_ms/models/patch_adapter.py": "0e385a3bc6be11f0457df9b5ed53d4d47d6a29d0e98ccb6fe4e20545bdf5f764",
+        "src/drct_ms/models/primitives.py": "81894e18f188c8111db82c91a7c21322b0164077682466d5c560d11e85550177",
+        "src/drct_ms/phase_ensemble.py": "6dcc34ff3f5d11eb22dcf3290567df0914602179402add7c2e632ab358c1c157",
+        "src/drct_ms/readout_calibration.py": "a7268eb449b8041958917be1d9a3d608ebd99971932f19f1fccbc3571ef6084d",
+        "src/drct_ms/runtime.py": "1d374a0cdf808136b1b5d271c075713fc88e3c8e6039e1fcd9336ed6a68ebae0",
+        "src/drct_ms/self_ensemble.py": "6123284e41b36727d440b18ef7d1a5acf80b3eb0c2d25dacb35b1bd0bcea1237",
+        "src/drct_ms/training.py": "c1c16c0f0a93577f27f36d47404bdfe11bc7ec976e9ca9f0eb0f3717f44e1f5c",
+        "src/drct_ms/training_data.py": "f7485a080ed745a9f9f0a6fec62232d3c8a95108925d91db80f6fa5a38b44f20",
+        "tools/experiment.py": "bfdfe31965b4a099b66c52931ba5a4d77c900bf1fe7b952587f5cf0af2c7e8c0",
+        "tools/experiment_data.py": "e09f0aa7d906038e2a0c5802211cdf627182d6fa9372fc28df348b37d54710d7"
+      },
+      "variant": "static",
+      "completed_steps": 384,
+      "checkpoint_sha256": "fbfa7aa78223b59d8840085572dc4976efd349b62ff11809dc88efa92578a44c",
+      "parameter_elements": 7740
+    },
+    "dynamic": {
+      "kind": "feature_adapter_ema",
+      "base_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+      "dataset_manifest_sha256": "9654b00c1381888c20736fc8bc0559588db86ef93306a6e94e971168f98c5cd8",
+      "conv_backend": "matmul_chunked",
+      "adapter": {
+        "kind": "rdg_history",
+        "rdg_layers": [
+          3,
+          6,
+          9,
+          12
+        ],
+        "width": 32,
+        "chunk_tokens": 8192
+      },
+      "shared_initialization_sha256": "12af04cb1fb86daf03a5c98b89b4382c8cd50522372af8f4f0d7823835709b2c",
+      "plan_sha256": "193732f0f5f5437e877d6d9ff8c05d6a35ecaab2d4c941a4d4fa4947bc6baca5",
+      "source_sha256": {
+        "src/drct_ms/__init__.py": "0e834a505f961e124c5b25b0cebee59e819037fa768e7e9f34794272cd5e7c55",
+        "src/drct_ms/back_projection.py": "a0041ce69b688beb5fbafef4a10c2b5ad468efdaa82c078b76e770c2af89fcb1",
+        "src/drct_ms/checkpoint.py": "7eb3f757550bdd1fee5f4a5203c69f53f21f9e1f4e0fcf910c8f1a140786ea7f",
+        "src/drct_ms/evaluation.py": "6978b749cdd02df9e7c18fbb1626bac0ffa0c6124b23c30dc9994decc8854944",
+        "src/drct_ms/models/__init__.py": "81c3d471a5dbf0bf3ff2bf1a5f647c5389e226016a563f156aba31f44a20c125",
+        "src/drct_ms/models/convolution.py": "56ecc9b382e5c9f1b2a9b74d6e15f4f8625ba4a8639d6af72ade53b0b192f7fb",
+        "src/drct_ms/models/drct.py": "457ce93f9e243a2750fcbc4e779b77c8980eb29d6ea2dd22b93801c1fec3e4d7",
+        "src/drct_ms/models/feature_adapter.py": "10b73c6bf081b20d3eec7325e0bdb6cc119bb8485a5e4284d098ed52a19d28c9",
+        "src/drct_ms/models/geometry.py": "6da312794ca75c657d0d88636add860d4f2249936ca841a64c94214e1e9c13ba",
+        "src/drct_ms/models/patch_adapter.py": "0e385a3bc6be11f0457df9b5ed53d4d47d6a29d0e98ccb6fe4e20545bdf5f764",
+        "src/drct_ms/models/primitives.py": "81894e18f188c8111db82c91a7c21322b0164077682466d5c560d11e85550177",
+        "src/drct_ms/phase_ensemble.py": "6dcc34ff3f5d11eb22dcf3290567df0914602179402add7c2e632ab358c1c157",
+        "src/drct_ms/readout_calibration.py": "a7268eb449b8041958917be1d9a3d608ebd99971932f19f1fccbc3571ef6084d",
+        "src/drct_ms/runtime.py": "1d374a0cdf808136b1b5d271c075713fc88e3c8e6039e1fcd9336ed6a68ebae0",
+        "src/drct_ms/self_ensemble.py": "6123284e41b36727d440b18ef7d1a5acf80b3eb0c2d25dacb35b1bd0bcea1237",
+        "src/drct_ms/training.py": "c1c16c0f0a93577f27f36d47404bdfe11bc7ec976e9ca9f0eb0f3717f44e1f5c",
+        "src/drct_ms/training_data.py": "f7485a080ed745a9f9f0a6fec62232d3c8a95108925d91db80f6fa5a38b44f20",
+        "tools/experiment.py": "bfdfe31965b4a099b66c52931ba5a4d77c900bf1fe7b952587f5cf0af2c7e8c0",
+        "tools/experiment_data.py": "e09f0aa7d906038e2a0c5802211cdf627182d6fa9372fc28df348b37d54710d7"
+      },
+      "variant": "dynamic",
+      "completed_steps": 384,
+      "checkpoint_sha256": "8b45abf64059da59c57ab8e450afe5cb5b21cbd76b838805f6690d9ce5fd3414",
+      "parameter_elements": 7772
+    }
+  },
+  "frozen_backbone_sha256": "d72d83a2d2e93a5fe66388462c51affded1966fd80f9dd34e6a53b42cd9002f4",
+  "frozen_backbone_unchanged": true,
+  "initial_output_bitwise_equal": {
+    "captured_backbone": true,
+    "static": true,
+    "dynamic": true
+  },
+  "changed_parameter_names": {
+    "static": [
+      "depth_bias",
+      "norm.gamma",
+      "norm.beta",
+      "project.weight",
+      "project.bias",
+      "to_pixels.weight",
+      "to_pixels.bias"
+    ],
+    "dynamic": [
+      "depth_bias",
+      "norm.gamma",
+      "norm.beta",
+      "project.weight",
+      "project.bias",
+      "depth_probe.weight",
+      "to_pixels.weight",
+      "to_pixels.bias"
+    ]
+  },
+  "ema_diagnostic_sample": [
+    {
+      "id": "0676",
+      "global_sample": 383,
+      "epoch": 11,
+      "bottom_hr": 0,
+      "right_hr": 0,
+      "lr_top": 150,
+      "lr_left": 169,
+      "hflip_vflip_transpose": [
+        true,
+        true,
+        false
+      ]
+    }
+  ],
+  "ema_diagnostics": {
+    "static": {
+      "depth_weight_mean": [
+        0.2477484494447708,
+        0.24853579699993134,
+        0.25281354784965515,
+        0.2509022057056427
+      ],
+      "depth_weight_spatial_std": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "dynamic": {
+      "depth_weight_mean": [
+        0.24632352969274507,
+        0.24696150224554003,
+        0.2528016340729664,
+        0.25391333358129486
+      ],
+      "depth_weight_spatial_std": [
+        0.0003617337430230546,
+        0.00028789172351571405,
+        0.00030692243757678215,
+        0.0004146234999923572
+      ]
+    }
+  },
+  "trainer_sha256": "feefb4ffcf046050b7575cc867d57ded9364ab7926a86909943628ebd0532513",
+  "train_ids": [
+    "0001",
+    "0026",
+    "0051",
+    "0076",
+    "0101",
+    "0126",
+    "0151",
+    "0176",
+    "0201",
+    "0226",
+    "0251",
+    "0276",
+    "0301",
+    "0326",
+    "0351",
+    "0376",
+    "0401",
+    "0426",
+    "0451",
+    "0476",
+    "0501",
+    "0526",
+    "0551",
+    "0576",
+    "0601",
+    "0626",
+    "0651",
+    "0676",
+    "0701",
+    "0726",
+    "0751",
+    "0776"
+  ],
+  "training_wall_seconds": 221.32643997389823,
+  "allocator_peak_bytes": 594659328,
+  "pool_peak_reserved_bytes": 713031680
+}

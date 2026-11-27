@@ -1,26 +1,17 @@
 """Train paired local and global patch-token heads on frozen DRCT-L features on ModelArts."""
 
 import argparse
-import hashlib
 import json
 from pathlib import Path
 import time
 
 from tools.cloud_guard import ROOT, require_cloud_workspace
 from tools.experiment import (DATASET, OFFICIAL, batch_hash, create_output, div2k_dataset, environment,
-                              load_model, read_json, source_hashes, write_json)
+                              load_model, parameter_digest, read_json, source_hashes, write_json)
 
 PLAN = ROOT / "configs/stage5_03_vit_patch_adapter.json"
 BACKEND = "matmul_chunked"
 VARIANTS = ("local", "global")
-
-
-def parameter_digest(model):
-    digest = hashlib.sha256()
-    for name, parameter in model.parameters_dict().items():
-        digest.update(name.encode("utf-8") + b"\0")
-        digest.update(parameter.asnumpy().tobytes())
-    return digest.hexdigest()
 
 
 def main():
