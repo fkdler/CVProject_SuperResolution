@@ -1,0 +1,32 @@
+{
+  "dataset_manifest_sha256": "dcb9719a0395f617dcb83a08d6ffd11d8bbb6b7577ebbe1b68d1c77cff595e05",
+  "modes": {
+    "matmul": {
+      "average": {
+        "psnr": 29.579825687509025,
+        "ssim": 0.8008819660198637
+      },
+      "allocator_peak_bytes": 2439275520,
+      "pool_peak_reserved_bytes": 3464495104,
+      "inference_total_seconds": 16.049349389970303,
+      "checkpoint_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+      "report_sha256": "8d4d11548c915d0996a8c759cfe164008bcfd370bdf5e1235cb8c12a83c43d3f"
+    },
+    "matmul_chunked": {
+      "average": {
+        "psnr": 29.57982569358576,
+        "ssim": 0.8008819795767546
+      },
+      "allocator_peak_bytes": 1473143808,
+      "pool_peak_reserved_bytes": 2206203904,
+      "inference_total_seconds": 16.111694609746337,
+      "checkpoint_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+      "report_sha256": "253cefddd9d10553902019394a6f69c13e38a9d30897ee2e142542b3c9de3bdf"
+    }
+  },
+  "allocator_reduction_fraction": 0.3960732209537363,
+  "max_per_image_difference": {
+    "psnr": 4.544630286318352e-06,
+    "ssim": 2.1149316498103587e-07
+  }
+}

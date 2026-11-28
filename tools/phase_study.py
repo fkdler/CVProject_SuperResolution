@@ -37,10 +37,12 @@ def summarize(rows, group_views, modes):
     return summary
 
 
-def evaluate(run, split):
+def evaluate(run, split, *, diagnostic_all=False):
     from drct_ms.evaluation import PROTOCOLS, file_sha256, input_from_bgr, metrics, to_bgr_uint8
 
     valid = split == "div2k-valid"
+    if diagnostic_all and valid:
+        raise ValueError("The supplemental comparison is only defined on Set14")
     plan = read_json(PLAN)
     pairs, manifest_sha, read_pair = evaluation_inputs(split, None, plan)
     audited_manifest = ROOT / ("docs/verification/experiment_baseline/acceptance.json" if valid else
@@ -56,7 +58,7 @@ def evaluate(run, split):
                 "source_sha256": {**source_hashes(), "tools/phase_study.py": file_sha256(Path(__file__))}}
     selected = None
     modes = MODES
-    if not valid:
+    if not valid and not diagnostic_all:
         validation = read_json(run / "div2k-valid/summary.json")
         selected = validation["selected"]
         if validation["identity"] != identity or selected not in MODES[2:]:
@@ -70,6 +72,8 @@ def evaluate(run, split):
                "quantization": "uint8 before metrics", "interior_diagnostic": "BT.601 Y, shave 32 HR pixels",
                "timing_scope": "sum of synchronized view forwards, excluding fusion and host image I/O; shared process",
                "evaluation_order": [p["id"] for p in pairs], "rows": [], "complete": False}
+    if diagnostic_all:
+        details["diagnostic_scope"] = "all preset variants, no selection on Set14"
     write_json(output / "report.json", details)
     ms.runtime.synchronize()
     ms.runtime.reset_peak_memory_stats()
@@ -109,10 +113,12 @@ def evaluate(run, split):
                        key=lambda mode: results[mode]["mean_gain_vs_d4_db"], default=None)
     summary = {"identity": identity, "split": split, "dataset_manifest_sha256": manifest_sha,
                "required_gain_vs_d4_db": MIN_GAIN_DB, "selected": selected,
-               "accepted": selected is not None and eligible(selected), "modes": results,
+               "accepted": None if diagnostic_all else selected is not None and eligible(selected), "modes": results,
                "allocator_peak_bytes_shared_run": ms.runtime.max_memory_allocated(),
                "pool_peak_reserved_bytes_shared_run": ms.runtime.max_memory_reserved(),
                "wall_seconds": time.perf_counter() - started}
+    if diagnostic_all:
+        summary["diagnostic_scope"] = details["diagnostic_scope"]
     details["complete"] = True
     write_json(output / "report.json", details)
     write_json(output / "summary.json", summary)
@@ -123,11 +129,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run_dir", type=Path)
     parser.add_argument("--split", choices=("div2k-valid", "set14"), required=True)
+    parser.add_argument("--diagnostic-all", action="store_true",
+                        help="Compare every preset on Set14 without selecting a candidate")
     args = parser.parse_args()
     run = args.run_dir.resolve()
     if not run.is_relative_to(WORK):
         raise ValueError("Use persistent cloud work storage")
-    evaluate(run, args.split)
+    evaluate(run, args.split, diagnostic_all=args.diagnostic_all)
 
 
 if __name__ == "__main__":

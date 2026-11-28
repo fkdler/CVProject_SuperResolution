@@ -1,0 +1,638 @@
+{
+  "scope": "prespecified methods with existing weights, retrospective Set14 comparison",
+  "split": "set14",
+  "protocol": {
+    "quantization": "uint8",
+    "channel": "BT.601 Y",
+    "crop_border_hr": 4
+  },
+  "dataset_manifest_sha256": "dcb9719a0395f617dcb83a08d6ffd11d8bbb6b7577ebbe1b68d1c77cff595e05",
+  "images": 14,
+  "paired_control_checks": {
+    "historical_single": {
+      "current": "01_chunked",
+      "reference": "/home/ma-user/work/stage5_20261125_02/drct_ms/experiments/02-geometric-self-ensemble/run01/set14_single/report.json",
+      "max_per_image_difference": {
+        "psnr": 0.0,
+        "ssim": 0.0
+      }
+    },
+    "historical_d4": {
+      "current": "02_d4",
+      "reference": "/home/ma-user/work/stage5_20261125_02/drct_ms/experiments/02-geometric-self-ensemble/run01/set14_d4/report.json",
+      "max_per_image_difference": {
+        "psnr": 0.0,
+        "ssim": 0.0
+      }
+    },
+    "01_chunked": {
+      "reference": "01_matmul",
+      "max_per_image_difference": {
+        "psnr": 4.544630286318352e-06,
+        "ssim": 2.1149316498103587e-07
+      }
+    },
+    "05_single_control": {
+      "reference": "01_chunked",
+      "max_per_image_difference": {
+        "psnr": 0.0,
+        "ssim": 0.0
+      }
+    },
+    "05_d4_control": {
+      "reference": "02_d4",
+      "max_per_image_difference": {
+        "psnr": 0.0,
+        "ssim": 0.0
+      }
+    },
+    "09_d4_control": {
+      "reference": "02_d4",
+      "max_per_image_difference": {
+        "psnr": 0.0,
+        "ssim": 0.0
+      }
+    }
+  },
+  "methods": {
+    "01_matmul": {
+      "reference": "01_chunked",
+      "psnr": 29.579825687509025,
+      "ssim": 0.8008819660198637,
+      "gain_vs_reference_db": -6.0767347978948496e-09,
+      "ssim_gain_vs_reference": -1.3556890816295614e-08,
+      "gain_vs_chunked_single_db": -6.0767347978948496e-09,
+      "gain_vs_d4_db": -0.06031190969617052,
+      "improved_vs_reference": 3,
+      "median_gain_vs_reference_db": 0.0,
+      "range_vs_reference_db": [
+        -4.544630286318352e-06,
+        2.696628300213888e-06
+      ],
+      "leave_one_out_mean_range_db": [
+        -2.1397712210649354e-07,
+        3.4304276916521724e-07
+      ],
+      "inference_total_seconds": 17.7004845328629,
+      "allocator_peak_bytes": 2440118272,
+      "report": "results/01_matmul/report.json",
+      "report_sha256": "ba70d41fcfabf5e39da32273aa14d28a64d81045cb7db385ef28974097cf0000",
+      "checkpoint_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b"
+    },
+    "01_chunked": {
+      "reference": "01_matmul",
+      "psnr": 29.57982569358576,
+      "ssim": 0.8008819795767546,
+      "gain_vs_reference_db": 6.0767347978948496e-09,
+      "ssim_gain_vs_reference": 1.3556890816295614e-08,
+      "gain_vs_chunked_single_db": 0.0,
+      "gain_vs_d4_db": -0.060311903619435725,
+      "improved_vs_reference": 2,
+      "median_gain_vs_reference_db": 0.0,
+      "range_vs_reference_db": [
+        -2.696628300213888e-06,
+        4.544630286318352e-06
+      ],
+      "leave_one_out_mean_range_db": [
+        -3.4304276916521724e-07,
+        2.1397712210649354e-07
+      ],
+      "inference_total_seconds": 16.37819400243461,
+      "allocator_peak_bytes": 1473986560,
+      "report": "results/01_chunked/report.json",
+      "report_sha256": "c1840742f07714fc3f633e42aaa6bd8afa90545939e0d29ede9dcfb1f2ba77b7",
+      "checkpoint_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b"
+    },
+    "baseline_step64": {
+      "reference": "01_matmul",
+      "psnr": 29.57937565690276,
+      "ssim": 0.8009004636120772,
+      "gain_vs_reference_db": -0.00045003060626415604,
+      "ssim_gain_vs_reference": 1.8497592213498732e-05,
+      "gain_vs_chunked_single_db": -0.0004500366829989539,
+      "gain_vs_d4_db": -0.06076194030243468,
+      "improved_vs_reference": 2,
+      "median_gain_vs_reference_db": -0.00028150801623461064,
+      "range_vs_reference_db": [
+        -0.0027222226480176914,
+        0.0006166509889595773
+      ],
+      "leave_one_out_mean_range_db": [
+        -0.0005320830366659817,
+        -0.0002752466030523456
+      ],
+      "inference_total_seconds": 16.11583710834384,
+      "allocator_peak_bytes": 2439275520,
+      "report": "results/baseline_step64/report.json",
+      "report_sha256": "6e62f7e07ed42e910a962874582e00ad5b6201a22b71b79a6ce633e81d4524a2",
+      "checkpoint_sha256": "6732651e7e7a8004bf853e8407bcad27b8c8240fe21ed0261b45172998af1dd2"
+    },
+    "02_hflip": {
+      "reference": "01_chunked",
+      "psnr": 29.6184032907849,
+      "ssim": 0.8012646359156335,
+      "gain_vs_reference_db": 0.03857759719914026,
+      "ssim_gain_vs_reference": 0.00038265633887898546,
+      "gain_vs_chunked_single_db": 0.03857759719914026,
+      "gain_vs_d4_db": -0.02173430642029547,
+      "improved_vs_reference": 12,
+      "median_gain_vs_reference_db": 0.023469884233808358,
+      "range_vs_reference_db": [
+        -0.020905036155077994,
+        0.16106337813715754
+      ],
+      "leave_one_out_mean_range_db": [
+        0.029155614050062003,
+        0.043153184380233967
+      ],
+      "inference_total_seconds": 20.631380204111338,
+      "allocator_peak_bytes": 1478785024,
+      "report": "results/02_hflip/report.json",
+      "report_sha256": "3661e4548d3dae3cf272a15af607b04b87788f658d8a4426dd115e3aa000434c",
+      "checkpoint_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b"
+    },
+    "02_d4": {
+      "reference": "01_chunked",
+      "psnr": 29.640137597205197,
+      "ssim": 0.8017890995164698,
+      "gain_vs_reference_db": 0.060311903619435725,
+      "ssim_gain_vs_reference": 0.0009071199397152777,
+      "gain_vs_chunked_single_db": 0.060311903619435725,
+      "gain_vs_d4_db": 0.0,
+      "improved_vs_reference": 13,
+      "median_gain_vs_reference_db": 0.03941773589129838,
+      "range_vs_reference_db": [
+        -0.014714325079147272,
+        0.1711746496866553
+      ],
+      "leave_one_out_mean_range_db": [
+        0.05178400007580345,
+        0.06608315198086519
+      ],
+      "inference_total_seconds": 50.05745587684214,
+      "allocator_peak_bytes": 1484093952,
+      "report": "results/02_d4/report.json",
+      "report_sha256": "37a9ac8e43d98f82c5e9a872f2f7e604d673be38f28c4c88f5baa39b5e358755",
+      "checkpoint_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b"
+    },
+    "03_local": {
+      "reference": "01_chunked",
+      "psnr": 29.579587727175298,
+      "ssim": 0.8008999267253794,
+      "gain_vs_reference_db": -0.0002379664104622695,
+      "ssim_gain_vs_reference": 1.7947148624797293e-05,
+      "gain_vs_chunked_single_db": -0.0002379664104622695,
+      "gain_vs_d4_db": -0.06054987002989799,
+      "improved_vs_reference": 5,
+      "median_gain_vs_reference_db": -6.628171630396196e-05,
+      "range_vs_reference_db": [
+        -0.0014781602086273438,
+        0.000540064925374395
+      ],
+      "leave_one_out_mean_range_db": [
+        -0.00029781497475739755,
+        -0.00014256688752649455
+      ],
+      "inference_total_seconds": 25.752556761726737,
+      "allocator_peak_bytes": 1473207808,
+      "report": "results/03_local/report.json",
+      "report_sha256": "8bac971d81fead97f395103c69817a05688f00f70c7e0827e87d75bde115c600",
+      "checkpoint_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b"
+    },
+    "03_global": {
+      "reference": "01_chunked",
+      "psnr": 29.579600203873284,
+      "ssim": 0.8008982701852609,
+      "gain_vs_reference_db": -0.00022548971247588718,
+      "ssim_gain_vs_reference": 1.6290608506425957e-05,
+      "gain_vs_chunked_single_db": -0.00022548971247588718,
+      "gain_vs_d4_db": -0.06053739333191161,
+      "improved_vs_reference": 7,
+      "median_gain_vs_reference_db": -1.7409470846274644e-05,
+      "range_vs_reference_db": [
+        -0.001469367613815109,
+        0.0003288963011343071
+      ],
+      "leave_one_out_mean_range_db": [
+        -0.0002681347904459021,
+        -0.0001298067969882547
+      ],
+      "inference_total_seconds": 16.845738548785448,
+      "allocator_peak_bytes": 1473205760,
+      "report": "results/03_global/report.json",
+      "report_sha256": "0b7d4f61ae8d2a53ca2bcb6d6eb68efe90f7d371cd3b90de4ec5487f439f1b38",
+      "checkpoint_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b"
+    },
+    "04_center1": {
+      "reference": "01_chunked",
+      "psnr": 29.575080034322,
+      "ssim": 0.8007991056738576,
+      "gain_vs_reference_db": -0.004745659263758283,
+      "ssim_gain_vs_reference": -8.2873902896931e-05,
+      "gain_vs_chunked_single_db": -0.004745659263758283,
+      "gain_vs_d4_db": -0.065057562883194,
+      "improved_vs_reference": 3,
+      "median_gain_vs_reference_db": -0.00025802141936637213,
+      "range_vs_reference_db": [
+        -0.04635920395191562,
+        5.466885038885039e-05
+      ],
+      "leave_one_out_mean_range_db": [
+        -0.005114915272538831,
+        -0.0015446173646692567
+      ],
+      "inference_total_seconds": 16.465718312188983,
+      "allocator_peak_bytes": 1473986560,
+      "report": "results/04_center1/report.json",
+      "report_sha256": "90943b5cb4cfc17c5b93bdeb652249ed9f46604367f964575c6fa689f2eca711",
+      "checkpoint_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b"
+    },
+    "04_center4": {
+      "reference": "01_chunked",
+      "psnr": 29.564981341622257,
+      "ssim": 0.8005917218517017,
+      "gain_vs_reference_db": -0.014844351963503755,
+      "ssim_gain_vs_reference": -0.00029025772505283535,
+      "gain_vs_chunked_single_db": -0.014844351963503755,
+      "gain_vs_d4_db": -0.07515625558293948,
+      "improved_vs_reference": 3,
+      "median_gain_vs_reference_db": -0.0001946309578197969,
+      "range_vs_reference_db": [
+        -0.15740204796294677,
+        0.0005104402404398911
+      ],
+      "leave_one_out_mean_range_db": [
+        -0.016025489825345574,
+        -0.0038783753481619844
+      ],
+      "inference_total_seconds": 16.228394258767366,
+      "allocator_peak_bytes": 1473986560,
+      "report": "results/04_center4/report.json",
+      "report_sha256": "5858c51e6c6497b0a5ecd3cf501bd4d1b7a92d957fd5027cf57aac24deb83476",
+      "checkpoint_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b"
+    },
+    "04_interval4": {
+      "reference": "01_chunked",
+      "psnr": 29.57811874263712,
+      "ssim": 0.8008781637236001,
+      "gain_vs_reference_db": -0.0017069509486406429,
+      "ssim_gain_vs_reference": -3.815853154438236e-06,
+      "gain_vs_chunked_single_db": -0.0017069509486406429,
+      "gain_vs_d4_db": -0.06201885456807637,
+      "improved_vs_reference": 5,
+      "median_gain_vs_reference_db": -6.396295383481743e-05,
+      "range_vs_reference_db": [
+        -0.021531116005668594,
+        0.00010486429801304098
+      ],
+      "leave_one_out_mean_range_db": [
+        -0.001846321352229388,
+        -0.0001820151750231083
+      ],
+      "inference_total_seconds": 16.28741671331227,
+      "allocator_peak_bytes": 1473986560,
+      "report": "results/04_interval4/report.json",
+      "report_sha256": "bc1fc655b0fa3ebb37161f5272109c9592880b53835382c7a642fca7cde00f7a",
+      "checkpoint_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b"
+    },
+    "06_point": {
+      "reference": "01_chunked",
+      "psnr": 29.576563468713772,
+      "ssim": 0.8007545493377499,
+      "gain_vs_reference_db": -0.0032622248719878905,
+      "ssim_gain_vs_reference": -0.0001274302390045699,
+      "gain_vs_chunked_single_db": -0.0032622248719878905,
+      "gain_vs_d4_db": -0.06357412849142362,
+      "improved_vs_reference": 0,
+      "median_gain_vs_reference_db": -0.0021409860924368473,
+      "range_vs_reference_db": [
+        -0.01444625559805246,
+        0.0
+      ],
+      "leave_one_out_mean_range_db": [
+        -0.00351316524675619,
+        -0.00240191481613677
+      ],
+      "inference_total_seconds": 18.627848455682397,
+      "allocator_peak_bytes": 1473143808,
+      "report": "results/06_point/report.json",
+      "report_sha256": "23a53bccb4ecee0750f695d83e28f7d0a215a7e6ed88e56cd8e87e373734fb6e",
+      "checkpoint_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b"
+    },
+    "06_spatial": {
+      "reference": "01_chunked",
+      "psnr": 29.555096358598224,
+      "ssim": 0.8001108769771016,
+      "gain_vs_reference_db": -0.024729334987535014,
+      "ssim_gain_vs_reference": -0.0007711025996529382,
+      "gain_vs_chunked_single_db": -0.024729334987535014,
+      "gain_vs_d4_db": -0.08504123860697074,
+      "improved_vs_reference": 1,
+      "median_gain_vs_reference_db": -0.01445610102790873,
+      "range_vs_reference_db": [
+        -0.1188501628035965,
+        0.06335090305648094
+      ],
+      "leave_one_out_mean_range_db": [
+        -0.03150473791399778,
+        -0.01748927130937644
+      ],
+      "inference_total_seconds": 17.995130503550172,
+      "allocator_peak_bytes": 1473143808,
+      "report": "results/06_spatial/report.json",
+      "report_sha256": "6269dbdd8d5dd5488fac2a66c365bc6411cc60f0bd2258042990739dde8ad32b",
+      "checkpoint_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b"
+    },
+    "07_static": {
+      "reference": "01_chunked",
+      "psnr": 29.577936778727533,
+      "ssim": 0.8009603987708002,
+      "gain_vs_reference_db": -0.0018889148582259857,
+      "ssim_gain_vs_reference": 7.841919404568845e-05,
+      "gain_vs_chunked_single_db": -0.0018889148582259857,
+      "gain_vs_d4_db": -0.062200818477661714,
+      "improved_vs_reference": 1,
+      "median_gain_vs_reference_db": -0.0012977439670223134,
+      "range_vs_reference_db": [
+        -0.008056620755823474,
+        0.003318220196103283
+      ],
+      "leave_one_out_mean_range_db": [
+        -0.0022894637085590064,
+        -0.001414475943026179
+      ],
+      "inference_total_seconds": 17.362722158432007,
+      "allocator_peak_bytes": 1552808448,
+      "report": "results/07_static/report.json",
+      "report_sha256": "a2c697f1af4ff63492185a270c2f65a84108bd8746e819478aeef6dd77a0dd9b",
+      "checkpoint_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b"
+    },
+    "07_dynamic": {
+      "reference": "01_chunked",
+      "psnr": 29.57794444906936,
+      "ssim": 0.8009598624370476,
+      "gain_vs_reference_db": -0.0018812445164004185,
+      "ssim_gain_vs_reference": 7.788286029311983e-05,
+      "gain_vs_chunked_single_db": -0.0018812445164004185,
+      "gain_vs_d4_db": -0.062193148135836145,
+      "improved_vs_reference": 2,
+      "median_gain_vs_reference_db": -0.0013207663644276835,
+      "range_vs_reference_db": [
+        -0.00815560130518378,
+        0.0033274563441381133
+      ],
+      "leave_one_out_mean_range_db": [
+        -0.002281913813364921,
+        -0.0013986016864940064
+      ],
+      "inference_total_seconds": 17.084138866513968,
+      "allocator_peak_bytes": 1552808960,
+      "report": "results/07_dynamic/report.json",
+      "report_sha256": "636781779263bbb5109794c64583b1061db41933cdf95cf3487b10aa27c688c1",
+      "checkpoint_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b"
+    },
+    "08_local": {
+      "reference": "01_chunked",
+      "psnr": 29.5781300399529,
+      "ssim": 0.8009452744250938,
+      "gain_vs_reference_db": -0.001695653632858856,
+      "ssim_gain_vs_reference": 6.32948483392475e-05,
+      "gain_vs_chunked_single_db": -0.001695653632858856,
+      "gain_vs_d4_db": -0.06200755725229458,
+      "improved_vs_reference": 2,
+      "median_gain_vs_reference_db": -0.0008151971856236173,
+      "range_vs_reference_db": [
+        -0.006650451414351721,
+        0.0002679111337897666
+      ],
+      "leave_one_out_mean_range_db": [
+        -0.0018466970764472114,
+        -0.0013145153419747895
+      ],
+      "inference_total_seconds": 19.2510889749974,
+      "allocator_peak_bytes": 1473184768,
+      "report": "results/08_local/report.json",
+      "report_sha256": "82374ca6f23596c37a5f0664c804a9b4d25b02cead705b8ccdb79f19bba6c63c",
+      "checkpoint_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b"
+    },
+    "08_cross": {
+      "reference": "01_chunked",
+      "psnr": 29.578130731633237,
+      "ssim": 0.8009459682940795,
+      "gain_vs_reference_db": -0.0016949619525234993,
+      "ssim_gain_vs_reference": 6.398871732497615e-05,
+      "gain_vs_chunked_single_db": -0.0016949619525234993,
+      "gain_vs_d4_db": -0.062006865571959224,
+      "improved_vs_reference": 3,
+      "median_gain_vs_reference_db": -0.0005706102022831061,
+      "range_vs_reference_db": [
+        -0.007133908237435094,
+        0.00037105283434613057
+      ],
+      "leave_one_out_mean_range_db": [
+        -0.0018538861668980862,
+        -0.0012765814690687614
+      ],
+      "inference_total_seconds": 18.8131158426404,
+      "allocator_peak_bytes": 1473184768,
+      "report": "results/08_cross/report.json",
+      "report_sha256": "ed78ca430e42438a3288059ee02809a2834afa14a09e5f9c22a39aea5e0118a3",
+      "checkpoint_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b"
+    },
+    "05_single_control": {
+      "reference": "01_chunked",
+      "psnr": 29.57982569358576,
+      "ssim": 0.8008819795767546,
+      "gain_vs_reference_db": 0.0,
+      "ssim_gain_vs_reference": 0.0,
+      "gain_vs_chunked_single_db": 0.0,
+      "gain_vs_d4_db": -0.060311903619435725,
+      "improved_vs_reference": 0,
+      "median_gain_vs_reference_db": 0.0,
+      "range_vs_reference_db": [
+        0.0,
+        0.0
+      ],
+      "leave_one_out_mean_range_db": [
+        0.0,
+        0.0
+      ],
+      "inference_total_seconds": null,
+      "allocator_peak_bytes": null,
+      "report": "results/05_window/set14/report.json",
+      "report_sha256": "1362312bda821b9c0e041234194a296e162c3738d9614cdec8c6b1171c574c18",
+      "checkpoint_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b"
+    },
+    "05_d4_control": {
+      "reference": "01_chunked",
+      "psnr": 29.640137597205197,
+      "ssim": 0.8017890995164698,
+      "gain_vs_reference_db": 0.060311903619435725,
+      "ssim_gain_vs_reference": 0.0009071199397152777,
+      "gain_vs_chunked_single_db": 0.060311903619435725,
+      "gain_vs_d4_db": 0.0,
+      "improved_vs_reference": 13,
+      "median_gain_vs_reference_db": 0.03941773589129838,
+      "range_vs_reference_db": [
+        -0.014714325079147272,
+        0.1711746496866553
+      ],
+      "leave_one_out_mean_range_db": [
+        0.05178400007580345,
+        0.06608315198086519
+      ],
+      "inference_total_seconds": null,
+      "allocator_peak_bytes": null,
+      "report": "results/05_window/set14/report.json",
+      "report_sha256": "1362312bda821b9c0e041234194a296e162c3738d9614cdec8c6b1171c574c18",
+      "checkpoint_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b"
+    },
+    "05_phase4": {
+      "reference": "05_d4_control",
+      "psnr": 29.59454031180966,
+      "ssim": 0.8013159265982749,
+      "gain_vs_reference_db": -0.04559728539553376,
+      "ssim_gain_vs_reference": -0.0004731729181949386,
+      "gain_vs_chunked_single_db": 0.014714618223901965,
+      "gain_vs_d4_db": -0.04559728539553376,
+      "improved_vs_reference": 1,
+      "median_gain_vs_reference_db": -0.027852352143524328,
+      "range_vs_reference_db": [
+        -0.2918040714425345,
+        0.010061013747687753
+      ],
+      "leave_one_out_mean_range_db": [
+        -0.049878693021935414,
+        -0.02665830185345678
+      ],
+      "inference_total_seconds": null,
+      "allocator_peak_bytes": null,
+      "report": "results/05_window/set14/report.json",
+      "report_sha256": "1362312bda821b9c0e041234194a296e162c3738d9614cdec8c6b1171c574c18",
+      "checkpoint_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+      "sum_of_view_seconds": 33.231720335781574
+    },
+    "05_phase8": {
+      "reference": "05_d4_control",
+      "psnr": 29.623301896086218,
+      "ssim": 0.8015618519520419,
+      "gain_vs_reference_db": -0.016835701118976587,
+      "ssim_gain_vs_reference": -0.0002272475644279586,
+      "gain_vs_chunked_single_db": 0.04347620250045914,
+      "gain_vs_d4_db": -0.016835701118976587,
+      "improved_vs_reference": 2,
+      "median_gain_vs_reference_db": -0.011969314597845226,
+      "range_vs_reference_db": [
+        -0.14207380979624418,
+        0.059230112721799344
+      ],
+      "leave_one_out_mean_range_db": [
+        -0.022686917568267042,
+        -0.007202000451494465
+      ],
+      "inference_total_seconds": null,
+      "allocator_peak_bytes": null,
+      "report": "results/05_window/set14/report.json",
+      "report_sha256": "1362312bda821b9c0e041234194a296e162c3738d9614cdec8c6b1171c574c18",
+      "checkpoint_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+      "sum_of_view_seconds": 53.488920694217086
+    },
+    "05_joint16": {
+      "reference": "05_d4_control",
+      "psnr": 29.634755197753645,
+      "ssim": 0.8018882471590894,
+      "gain_vs_reference_db": -0.0053823994515490425,
+      "ssim_gain_vs_reference": 9.914764261953479e-05,
+      "gain_vs_chunked_single_db": 0.05492950416788668,
+      "gain_vs_d4_db": -0.0053823994515490425,
+      "improved_vs_reference": 9,
+      "median_gain_vs_reference_db": 0.0014077155945368958,
+      "range_vs_reference_db": [
+        -0.12132771246439944,
+        0.040812057804757274
+      ],
+      "leave_one_out_mean_range_db": [
+        -0.008935819240495682,
+        0.0035364707802086805
+      ],
+      "inference_total_seconds": null,
+      "allocator_peak_bytes": null,
+      "report": "results/05_window/set14/report.json",
+      "report_sha256": "1362312bda821b9c0e041234194a296e162c3738d9614cdec8c6b1171c574c18",
+      "checkpoint_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+      "sum_of_view_seconds": 93.83571130596101
+    },
+    "09_d4_control": {
+      "reference": "01_chunked",
+      "psnr": 29.640137597205197,
+      "ssim": 0.8017890995164698,
+      "gain_vs_reference_db": 0.060311903619435725,
+      "ssim_gain_vs_reference": 0.0009071199397152777,
+      "gain_vs_chunked_single_db": 0.060311903619435725,
+      "gain_vs_d4_db": 0.0,
+      "improved_vs_reference": 13,
+      "median_gain_vs_reference_db": 0.03941773589129838,
+      "range_vs_reference_db": [
+        -0.014714325079147272,
+        0.1711746496866553
+      ],
+      "leave_one_out_mean_range_db": [
+        0.05178400007580345,
+        0.06608315198086519
+      ],
+      "inference_total_seconds": null,
+      "allocator_peak_bytes": null,
+      "report": "results/09_weighted/report.json",
+      "report_sha256": "58512ba1b7da8a8e8d8c80d31396796140e017bd247b7e7f617d13cf0caef2f3",
+      "checkpoint_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b"
+    },
+    "09_global": {
+      "reference": "09_d4_control",
+      "psnr": 29.637137053686356,
+      "ssim": 0.8017700827375747,
+      "gain_vs_reference_db": -0.003000543518840461,
+      "ssim_gain_vs_reference": -1.9016778895153408e-05,
+      "gain_vs_chunked_single_db": 0.05731136010059527,
+      "gain_vs_d4_db": -0.003000543518840461,
+      "improved_vs_reference": 5,
+      "median_gain_vs_reference_db": -0.0011151043708039765,
+      "range_vs_reference_db": [
+        -0.028572246951608093,
+        0.004054087988755839
+      ],
+      "leave_one_out_mean_range_db": [
+        -0.003543207480963253,
+        -0.0010334894086275663
+      ],
+      "inference_total_seconds": null,
+      "allocator_peak_bytes": null,
+      "report": "results/09_weighted/report.json",
+      "report_sha256": "58512ba1b7da8a8e8d8c80d31396796140e017bd247b7e7f617d13cf0caef2f3",
+      "checkpoint_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b"
+    },
+    "09_phase": {
+      "reference": "09_d4_control",
+      "psnr": 29.640008513904405,
+      "ssim": 0.8017823892394997,
+      "gain_vs_reference_db": -0.0001290833007886302,
+      "ssim_gain_vs_reference": -6.710276970118516e-06,
+      "gain_vs_chunked_single_db": 0.06018282031864709,
+      "gain_vs_d4_db": -0.0001290833007886302,
+      "improved_vs_reference": 4,
+      "median_gain_vs_reference_db": -0.00027756992855287876,
+      "range_vs_reference_db": [
+        -0.0019852980895862515,
+        0.00404021022052703
+      ],
+      "leave_one_out_mean_range_db": [
+        -0.00044979818704368095,
+        1.3702452195802222e-05
+      ],
+      "inference_total_seconds": null,
+      "allocator_peak_bytes": null,
+      "report": "results/09_weighted/report.json",
+      "report_sha256": "58512ba1b7da8a8e8d8c80d31396796140e017bd247b7e7f617d13cf0caef2f3",
+      "checkpoint_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b"
+    }
+  }
+}

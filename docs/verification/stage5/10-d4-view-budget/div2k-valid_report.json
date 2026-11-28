@@ -1,0 +1,546 @@
+{
+  "checkpoint_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+  "environment": {
+    "mindspore": "2.7.2",
+    "python": "3.11.10",
+    "machine": "aarch64",
+    "device": "Ascend",
+    "mode": "pynative",
+    "precision": "FP32 / HF32 off",
+    "conv_backend": "matmul_chunked"
+  },
+  "source_sha256": {
+    "src/drct_ms/__init__.py": "0e834a505f961e124c5b25b0cebee59e819037fa768e7e9f34794272cd5e7c55",
+    "src/drct_ms/back_projection.py": "a0041ce69b688beb5fbafef4a10c2b5ad468efdaa82c078b76e770c2af89fcb1",
+    "src/drct_ms/checkpoint.py": "7eb3f757550bdd1fee5f4a5203c69f53f21f9e1f4e0fcf910c8f1a140786ea7f",
+    "src/drct_ms/evaluation.py": "6978b749cdd02df9e7c18fbb1626bac0ffa0c6124b23c30dc9994decc8854944",
+    "src/drct_ms/models/__init__.py": "81c3d471a5dbf0bf3ff2bf1a5f647c5389e226016a563f156aba31f44a20c125",
+    "src/drct_ms/models/convolution.py": "56ecc9b382e5c9f1b2a9b74d6e15f4f8625ba4a8639d6af72ade53b0b192f7fb",
+    "src/drct_ms/models/drct.py": "457ce93f9e243a2750fcbc4e779b77c8980eb29d6ea2dd22b93801c1fec3e4d7",
+    "src/drct_ms/models/feature_adapter.py": "4d01bebaee1043aba6ac78d9b0e48df39095e1a584af5bdbe3d0e5e58ce49ea6",
+    "src/drct_ms/models/geometry.py": "6da312794ca75c657d0d88636add860d4f2249936ca841a64c94214e1e9c13ba",
+    "src/drct_ms/models/patch_adapter.py": "0e385a3bc6be11f0457df9b5ed53d4d47d6a29d0e98ccb6fe4e20545bdf5f764",
+    "src/drct_ms/models/pointwise_retrieval.py": "101a0ceb04d431d93c97e4425bae5772669b3bde30232cf554ed4d1509a6c3d7",
+    "src/drct_ms/models/primitives.py": "81894e18f188c8111db82c91a7c21322b0164077682466d5c560d11e85550177",
+    "src/drct_ms/phase_ensemble.py": "6dcc34ff3f5d11eb22dcf3290567df0914602179402add7c2e632ab358c1c157",
+    "src/drct_ms/readout_calibration.py": "a7268eb449b8041958917be1d9a3d608ebd99971932f19f1fccbc3571ef6084d",
+    "src/drct_ms/runtime.py": "1d374a0cdf808136b1b5d271c075713fc88e3c8e6039e1fcd9336ed6a68ebae0",
+    "src/drct_ms/self_ensemble.py": "6123284e41b36727d440b18ef7d1a5acf80b3eb0c2d25dacb35b1bd0bcea1237",
+    "src/drct_ms/training.py": "c1c16c0f0a93577f27f36d47404bdfe11bc7ec976e9ca9f0eb0f3717f44e1f5c",
+    "src/drct_ms/training_data.py": "f7485a080ed745a9f9f0a6fec62232d3c8a95108925d91db80f6fa5a38b44f20",
+    "tools/experiment.py": "bfdfe31965b4a099b66c52931ba5a4d77c900bf1fe7b952587f5cf0af2c7e8c0",
+    "tools/experiment_data.py": "e09f0aa7d906038e2a0c5802211cdf627182d6fa9372fc28df348b37d54710d7",
+    "tools/study_d4_view_budget.py": "ccf9a5f2490435d61c7063387ea38fa379b5af1a62b7cbe4555bffac89304ec6"
+  },
+  "view_order": [
+    {
+      "transpose_hw": false,
+      "flip_axes_nchw": []
+    },
+    {
+      "transpose_hw": false,
+      "flip_axes_nchw": [
+        3
+      ]
+    },
+    {
+      "transpose_hw": false,
+      "flip_axes_nchw": [
+        2
+      ]
+    },
+    {
+      "transpose_hw": false,
+      "flip_axes_nchw": [
+        2,
+        3
+      ]
+    },
+    {
+      "transpose_hw": true,
+      "flip_axes_nchw": []
+    },
+    {
+      "transpose_hw": true,
+      "flip_axes_nchw": [
+        3
+      ]
+    },
+    {
+      "transpose_hw": true,
+      "flip_axes_nchw": [
+        2
+      ]
+    },
+    {
+      "transpose_hw": true,
+      "flip_axes_nchw": [
+        2,
+        3
+      ]
+    }
+  ],
+  "split": "div2k-valid",
+  "dataset_manifest_sha256": "9654b00c1381888c20736fc8bc0559588db86ef93306a6e94e971168f98c5cd8",
+  "fit_sha256": "09222f3d774f2b6163dcd6e5ded3b7adc89ccb3bea140693296b6d7e11312aba",
+  "scope": "full-image",
+  "protocol": {
+    "channel": "BT.601 Y",
+    "crop_border_hr": 4
+  },
+  "quantization": "uint8 before metrics",
+  "complete": true,
+  "timing_scope": "synchronized view forwards shared between groups, excluding fusion and host output",
+  "views_by_mode": {
+    "single": [
+      0
+    ],
+    "hflip": [
+      0,
+      1
+    ],
+    "flips4": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "rotations4": [
+      0,
+      3,
+      5,
+      6
+    ],
+    "d4": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "fit2": [
+      0,
+      6
+    ],
+    "fit4": [
+      0,
+      3,
+      4,
+      6
+    ]
+  },
+  "rows": [
+    {
+      "id": "0801",
+      "lr_sha256": "18af746fa8a2e1f7542f2ed9bb48a7ba687157407d2ed674948f47b1f5268bc9",
+      "hr_sha256": "ab5cf6a1cac2d1c2d0792dbd274fd2e53e42118ab6537771a825fd87aa28a60c",
+      "scores": {
+        "single": {
+          "psnr": 31.435403003800392,
+          "ssim": 0.8774737068457921,
+          "view_seconds": 3.1596309170126915
+        },
+        "hflip": {
+          "psnr": 31.452176477175687,
+          "ssim": 0.877755604465821,
+          "view_seconds": 6.277397468686104
+        },
+        "flips4": {
+          "psnr": 31.458773192568003,
+          "ssim": 0.8778367826436787,
+          "view_seconds": 12.583411648869514
+        },
+        "rotations4": {
+          "psnr": 31.458521062482752,
+          "ssim": 0.8778780854327598,
+          "view_seconds": 12.575962765142322
+        },
+        "d4": {
+          "psnr": 31.462751133434672,
+          "ssim": 0.8779288123970558,
+          "view_seconds": 25.12406362220645
+        },
+        "fit2": {
+          "psnr": 31.449804293622382,
+          "ssim": 0.8777272047787614,
+          "view_seconds": 6.267892831936479
+        },
+        "fit4": {
+          "psnr": 31.45774284686025,
+          "ssim": 0.8778341338751044,
+          "view_seconds": 12.593904020264745
+        }
+      }
+    },
+    {
+      "id": "0814",
+      "lr_sha256": "61fbe052053f913636127b4f60fcacf758f55c3eb095a8eaf0a80f2c4e0ad628",
+      "hr_sha256": "2fec903d11d2a79070268a4316c100f8314eaadd8f8a65cce152f14826f04876",
+      "scores": {
+        "single": {
+          "psnr": 30.99718604999012,
+          "ssim": 0.9296934898916386,
+          "view_seconds": 3.1217245906591415
+        },
+        "hflip": {
+          "psnr": 31.042501413385807,
+          "ssim": 0.9301257648815529,
+          "view_seconds": 6.242815811187029
+        },
+        "flips4": {
+          "psnr": 31.0748597678154,
+          "ssim": 0.9305197146365474,
+          "view_seconds": 12.540084043517709
+        },
+        "rotations4": {
+          "psnr": 31.095460996761453,
+          "ssim": 0.9306441237468365,
+          "view_seconds": 12.529690762981772
+        },
+        "d4": {
+          "psnr": 31.103235448382858,
+          "ssim": 0.930714248444209,
+          "view_seconds": 25.04881457053125
+        },
+        "fit2": {
+          "psnr": 31.083050992180468,
+          "ssim": 0.9305485206106632,
+          "view_seconds": 6.222098119556904
+        },
+        "fit4": {
+          "psnr": 31.097593804323587,
+          "ssim": 0.9306913456489114,
+          "view_seconds": 12.51663750782609
+        }
+      }
+    },
+    {
+      "id": "0827",
+      "lr_sha256": "de7e7c4abc158b57a74e691f585005eb5de81104658bdf29d4ffcc301b9a3af0",
+      "hr_sha256": "e8cfa94ed77a021b63da63406940de3a830fe1217e752b5929d50602a1aaa407",
+      "scores": {
+        "single": {
+          "psnr": 35.923492326377044,
+          "ssim": 0.9128389195549691,
+          "view_seconds": 3.44329084828496
+        },
+        "hflip": {
+          "psnr": 35.96994708796446,
+          "ssim": 0.9131274528975154,
+          "view_seconds": 6.845299202948809
+        },
+        "flips4": {
+          "psnr": 35.9736612281938,
+          "ssim": 0.9131835378371961,
+          "view_seconds": 13.718566223978996
+        },
+        "rotations4": {
+          "psnr": 35.97484036057423,
+          "ssim": 0.9131885388493639,
+          "view_seconds": 13.7134227193892
+        },
+        "d4": {
+          "psnr": 35.98318162105538,
+          "ssim": 0.9132703662367692,
+          "view_seconds": 27.4031182192266
+        },
+        "fit2": {
+          "psnr": 35.950235426077505,
+          "ssim": 0.9129624270260664,
+          "view_seconds": 6.831275610253215
+        },
+        "fit4": {
+          "psnr": 35.961075741934565,
+          "ssim": 0.9130387883617325,
+          "view_seconds": 13.72836921364069
+        }
+      }
+    },
+    {
+      "id": "0840",
+      "lr_sha256": "fdf4cda0e2300149963510c2f59a899bcf75f080565be64fdd90101d3c5adba4",
+      "hr_sha256": "e023c2b2628b7d897d69150baa40be6ceda9fe0e45a0d51348011c6a47b44d86",
+      "scores": {
+        "single": {
+          "psnr": 30.336204892370162,
+          "ssim": 0.8454677194630766,
+          "view_seconds": 3.110820049419999
+        },
+        "hflip": {
+          "psnr": 30.35108335284878,
+          "ssim": 0.8457967752903277,
+          "view_seconds": 6.22918376326561
+        },
+        "flips4": {
+          "psnr": 30.360607095675686,
+          "ssim": 0.8460337445012784,
+          "view_seconds": 12.524476453661919
+        },
+        "rotations4": {
+          "psnr": 30.36025213583013,
+          "ssim": 0.8460428115243712,
+          "view_seconds": 12.514341609552503
+        },
+        "d4": {
+          "psnr": 30.365652520105023,
+          "ssim": 0.8461545712140396,
+          "view_seconds": 25.019457207992673
+        },
+        "fit2": {
+          "psnr": 30.353318605591745,
+          "ssim": 0.8458890087351109,
+          "view_seconds": 6.212347278371453
+        },
+        "fit4": {
+          "psnr": 30.360735591503463,
+          "ssim": 0.8460399862088946,
+          "view_seconds": 12.502927470952272
+        }
+      }
+    },
+    {
+      "id": "0853",
+      "lr_sha256": "fd5caf1f221c73036990e50237ec5e3d72c1d741df0e195ddddb5d8b0b447c94",
+      "hr_sha256": "854189ea5c2a325324500c6cf7168e0b78d30b09606eb5a59f938a5ae69139fe",
+      "scores": {
+        "single": {
+          "psnr": 37.0430070838374,
+          "ssim": 0.9574716111673478,
+          "view_seconds": 3.108873987570405
+        },
+        "hflip": {
+          "psnr": 37.0821828792949,
+          "ssim": 0.9576770594786798,
+          "view_seconds": 6.22769165225327
+        },
+        "flips4": {
+          "psnr": 37.10661525774776,
+          "ssim": 0.9577976355208053,
+          "view_seconds": 12.53029777482152
+        },
+        "rotations4": {
+          "psnr": 37.10186428658692,
+          "ssim": 0.9578403568530441,
+          "view_seconds": 12.51711848564446
+        },
+        "d4": {
+          "psnr": 37.11268620029719,
+          "ssim": 0.9578679044615405,
+          "view_seconds": 25.033358620479703
+        },
+        "fit2": {
+          "psnr": 37.068514898777806,
+          "ssim": 0.9576960757823979,
+          "view_seconds": 6.209792647510767
+        },
+        "fit4": {
+          "psnr": 37.09760255249012,
+          "ssim": 0.9578089615025237,
+          "view_seconds": 12.506448552012444
+        }
+      }
+    },
+    {
+      "id": "0866",
+      "lr_sha256": "4aca7386938f7af2a530f6dbfc29a5ca70ec9ec3028059ad7c3ed71acbbe6470",
+      "hr_sha256": "7fc232b9294ea4e6f32bdacc26f314efc067ee0359c5ff1a7000ec61c8da8511",
+      "scores": {
+        "single": {
+          "psnr": 26.850585046362262,
+          "ssim": 0.829879036580705,
+          "view_seconds": 3.10178879275918
+        },
+        "hflip": {
+          "psnr": 26.855056036009024,
+          "ssim": 0.8300551741796474,
+          "view_seconds": 6.217371113598347
+        },
+        "flips4": {
+          "psnr": 26.858827384775793,
+          "ssim": 0.830203334260822,
+          "view_seconds": 12.49944825656712
+        },
+        "rotations4": {
+          "psnr": 26.859600885302587,
+          "ssim": 0.8301521464358976,
+          "view_seconds": 12.506018497049809
+        },
+        "d4": {
+          "psnr": 26.86039377694485,
+          "ssim": 0.8301784390747655,
+          "view_seconds": 25.015190809965134
+        },
+        "fit2": {
+          "psnr": 26.856766960971747,
+          "ssim": 0.830086058442717,
+          "view_seconds": 6.208637680858374
+        },
+        "fit4": {
+          "psnr": 26.860032386849674,
+          "ssim": 0.8302186374340963,
+          "view_seconds": 12.496584083884954
+        }
+      }
+    },
+    {
+      "id": "0879",
+      "lr_sha256": "b780839639a80e9a163ab82f8e9849b119f6d23dd971cce9383c0d870359e00f",
+      "hr_sha256": "ad5eb9637c891994c00f44358cf0a5238f642b8796b5cacaa8b59ba8bb51553a",
+      "scores": {
+        "single": {
+          "psnr": 29.59626780147235,
+          "ssim": 0.8992431291252495,
+          "view_seconds": 4.5906444024294615
+        },
+        "hflip": {
+          "psnr": 29.627813733854804,
+          "ssim": 0.8997639942024713,
+          "view_seconds": 8.82076488994062
+        },
+        "flips4": {
+          "psnr": 29.664541324433085,
+          "ssim": 0.9002199265996964,
+          "view_seconds": 17.365733297541738
+        },
+        "rotations4": {
+          "psnr": 29.676442029158544,
+          "ssim": 0.9003575803647282,
+          "view_seconds": 17.35289010591805
+        },
+        "d4": {
+          "psnr": 29.677002208063534,
+          "ssim": 0.9004034000823883,
+          "view_seconds": 34.361644852906466
+        },
+        "fit2": {
+          "psnr": 29.65133050689737,
+          "ssim": 0.900045926724903,
+          "view_seconds": 8.80096753127873
+        },
+        "fit4": {
+          "psnr": 29.67766239459824,
+          "ssim": 0.9004045029422096,
+          "view_seconds": 17.367613019421697
+        }
+      }
+    },
+    {
+      "id": "0892",
+      "lr_sha256": "e95aebc62748c232bfc5942ad506e5d2d31323b7d10cb977a10287065293ce0b",
+      "hr_sha256": "7fb05e491f00963e64b53a0f3f7a3d1af51f1434e7fd4898d4b84c479e1f66f9",
+      "scores": {
+        "single": {
+          "psnr": 34.40615475187321,
+          "ssim": 0.952727837806608,
+          "view_seconds": 3.018767077475786
+        },
+        "hflip": {
+          "psnr": 34.47984629016899,
+          "ssim": 0.953247422351683,
+          "view_seconds": 6.003290552645922
+        },
+        "flips4": {
+          "psnr": 34.560619274246,
+          "ssim": 0.9538548476920071,
+          "view_seconds": 12.032790191471577
+        },
+        "rotations4": {
+          "psnr": 34.55899047599336,
+          "ssim": 0.9538852398163797,
+          "view_seconds": 12.02818614244461
+        },
+        "d4": {
+          "psnr": 34.566152175620026,
+          "ssim": 0.9539228598041636,
+          "view_seconds": 24.04000017978251
+        },
+        "fit2": {
+          "psnr": 34.50974228814159,
+          "ssim": 0.9534512397350937,
+          "view_seconds": 5.989030407741666
+        },
+        "fit4": {
+          "psnr": 34.56214329331836,
+          "ssim": 0.9538531954307435,
+          "view_seconds": 12.04348180256784
+        }
+      }
+    }
+  ],
+  "modes": {
+    "single": {
+      "forward_count": 1,
+      "average": {
+        "psnr": 32.07353761951037,
+        "ssim": 0.9005994313044233
+      },
+      "gain_db": 0.0,
+      "improved_images": 0,
+      "sum_of_view_seconds": 26.655540665611625
+    },
+    "hflip": {
+      "forward_count": 2,
+      "average": {
+        "psnr": 32.10757590883781,
+        "ssim": 0.9009436559684623
+      },
+      "gain_db": 0.03403828932743824,
+      "improved_images": 8,
+      "sum_of_view_seconds": 52.86381445452571
+    },
+    "flips4": {
+      "forward_count": 4,
+      "average": {
+        "psnr": 32.13231306568194,
+        "ssim": 0.901206190461504
+      },
+      "gain_db": 0.058775446171573265,
+      "improved_images": 8,
+      "sum_of_view_seconds": 105.79480789043009
+    },
+    "rotations4": {
+      "forward_count": 4,
+      "average": {
+        "psnr": 32.13574652908625,
+        "ssim": 0.9012486103779227
+      },
+      "gain_db": 0.06220890957587866,
+      "improved_images": 8,
+      "sum_of_view_seconds": 105.73763108812273
+    },
+    "d4": {
+      "forward_count": 8,
+      "average": {
+        "psnr": 32.141381885487945,
+        "ssim": 0.9013050752143664
+      },
+      "gain_db": 0.06784426597757376,
+      "improved_images": 8,
+      "sum_of_view_seconds": 211.04564808309078
+    },
+    "fit2": {
+      "forward_count": 2,
+      "average": {
+        "psnr": 32.115345496532576,
+        "ssim": 0.9010508077294642
+      },
+      "gain_db": 0.04180787702220856,
+      "improved_images": 8,
+      "sum_of_view_seconds": 52.74204210750759
+    },
+    "fit4": {
+      "forward_count": 4,
+      "average": {
+        "psnr": 32.13432357648478,
+        "ssim": 0.901236193925527
+      },
+      "gain_db": 0.06078595697441447,
+      "improved_images": 8,
+      "sum_of_view_seconds": 105.75596567057073
+    }
+  },
+  "allocator_peak_bytes_shared_run": 5961388032
+}

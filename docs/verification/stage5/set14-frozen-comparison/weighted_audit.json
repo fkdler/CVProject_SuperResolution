@@ -1,0 +1,126 @@
+{
+  "split": "set14",
+  "scope": "full-image",
+  "diagnostic_scope": "archived DIV2K weights",
+  "protocol": {
+    "channel": "BT.601 Y",
+    "crop_border_hr": 4
+  },
+  "dataset_manifest_sha256": "dcb9719a0395f617dcb83a08d6ffd11d8bbb6b7577ebbe1b68d1c77cff595e05",
+  "checkpoint_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+  "pilot_sha256": "a35de945ddfb7bb86b29dd581b4b15bf0a5f45bb3bc9a749a976d5aee9399926",
+  "weights": {
+    "global": [
+      0.05517127356934209,
+      0.12373843090030837,
+      0.14161987570874118,
+      0.15890955519139743,
+      0.15162286721517965,
+      0.05984847524354917,
+      0.15974179180604803,
+      0.14934773036543403
+    ],
+    "phase_groups": [
+      {
+        "native_phases": [
+          0,
+          3,
+          12,
+          15
+        ],
+        "weights": [
+          0.22656110780170097,
+          0.23207500891150648,
+          0.27538367820055476,
+          0.26598020508623776
+        ]
+      },
+      {
+        "native_phases": [
+          1,
+          2,
+          4,
+          7,
+          8,
+          11,
+          13,
+          14
+        ],
+        "weights": [
+          0.06889002182261743,
+          0.1393472311493746,
+          0.17703681181857492,
+          0.1465837240558065,
+          0.1105048933283018,
+          0.0879427710167506,
+          0.11339236855060375,
+          0.15630217825797038
+        ]
+      },
+      {
+        "native_phases": [
+          5,
+          6,
+          9,
+          10
+        ],
+        "weights": [
+          0.2524089383475983,
+          0.31698579301886814,
+          0.23236519866819996,
+          0.1982400699653337
+        ]
+      }
+    ]
+  },
+  "source_sha256": {
+    "src/drct_ms/__init__.py": "0e834a505f961e124c5b25b0cebee59e819037fa768e7e9f34794272cd5e7c55",
+    "src/drct_ms/back_projection.py": "a0041ce69b688beb5fbafef4a10c2b5ad468efdaa82c078b76e770c2af89fcb1",
+    "src/drct_ms/checkpoint.py": "7eb3f757550bdd1fee5f4a5203c69f53f21f9e1f4e0fcf910c8f1a140786ea7f",
+    "src/drct_ms/evaluation.py": "6978b749cdd02df9e7c18fbb1626bac0ffa0c6124b23c30dc9994decc8854944",
+    "src/drct_ms/models/__init__.py": "81c3d471a5dbf0bf3ff2bf1a5f647c5389e226016a563f156aba31f44a20c125",
+    "src/drct_ms/models/convolution.py": "56ecc9b382e5c9f1b2a9b74d6e15f4f8625ba4a8639d6af72ade53b0b192f7fb",
+    "src/drct_ms/models/drct.py": "457ce93f9e243a2750fcbc4e779b77c8980eb29d6ea2dd22b93801c1fec3e4d7",
+    "src/drct_ms/models/feature_adapter.py": "4d01bebaee1043aba6ac78d9b0e48df39095e1a584af5bdbe3d0e5e58ce49ea6",
+    "src/drct_ms/models/geometry.py": "6da312794ca75c657d0d88636add860d4f2249936ca841a64c94214e1e9c13ba",
+    "src/drct_ms/models/patch_adapter.py": "0e385a3bc6be11f0457df9b5ed53d4d47d6a29d0e98ccb6fe4e20545bdf5f764",
+    "src/drct_ms/models/pointwise_retrieval.py": "101a0ceb04d431d93c97e4425bae5772669b3bde30232cf554ed4d1509a6c3d7",
+    "src/drct_ms/models/primitives.py": "81894e18f188c8111db82c91a7c21322b0164077682466d5c560d11e85550177",
+    "src/drct_ms/phase_ensemble.py": "6dcc34ff3f5d11eb22dcf3290567df0914602179402add7c2e632ab358c1c157",
+    "src/drct_ms/readout_calibration.py": "a7268eb449b8041958917be1d9a3d608ebd99971932f19f1fccbc3571ef6084d",
+    "src/drct_ms/runtime.py": "1d374a0cdf808136b1b5d271c075713fc88e3c8e6039e1fcd9336ed6a68ebae0",
+    "src/drct_ms/self_ensemble.py": "6123284e41b36727d440b18ef7d1a5acf80b3eb0c2d25dacb35b1bd0bcea1237",
+    "src/drct_ms/training.py": "c1c16c0f0a93577f27f36d47404bdfe11bc7ec976e9ca9f0eb0f3717f44e1f5c",
+    "src/drct_ms/training_data.py": "f7485a080ed745a9f9f0a6fec62232d3c8a95108925d91db80f6fa5a38b44f20",
+    "tools/experiment.py": "bfdfe31965b4a099b66c52931ba5a4d77c900bf1fe7b952587f5cf0af2c7e8c0",
+    "tools/experiment_data.py": "e09f0aa7d906038e2a0c5802211cdf627182d6fa9372fc28df348b37d54710d7",
+    "tools/evaluate_subpixel_fusion.py": "bd539e581d3a782162d4f575ebdd56b65a0c670c44fe2ee9cb92c55416f1be4a"
+  },
+  "environment": {
+    "mindspore": "2.7.2",
+    "python": "3.11.10",
+    "machine": "aarch64",
+    "device": "Ascend",
+    "mode": "pynative",
+    "precision": "FP32 / HF32 off",
+    "conv_backend": "matmul_chunked"
+  },
+  "timing_scope": "one shared eight-view pass, device fusion and FP32 output return",
+  "complete": true,
+  "modes": {
+    "d4": {
+      "psnr": 29.640137597205197,
+      "ssim": 0.8017890995164698
+    },
+    "global": {
+      "psnr": 29.637137053686356,
+      "ssim": 0.8017700827375747
+    },
+    "phase": {
+      "psnr": 29.640008513904405,
+      "ssim": 0.8017823892394997
+    }
+  },
+  "allocator_peak_bytes_shared_run": 1500024832,
+  "shared_inference_seconds": 55.25096898339689
+}

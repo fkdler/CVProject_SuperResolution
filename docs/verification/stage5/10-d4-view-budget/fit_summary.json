@@ -1,0 +1,618 @@
+{
+  "checkpoint_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+  "environment": {
+    "mindspore": "2.7.2",
+    "python": "3.11.10",
+    "machine": "aarch64",
+    "device": "Ascend",
+    "mode": "pynative",
+    "precision": "FP32 / HF32 off",
+    "conv_backend": "matmul_chunked"
+  },
+  "source_sha256": {
+    "src/drct_ms/__init__.py": "0e834a505f961e124c5b25b0cebee59e819037fa768e7e9f34794272cd5e7c55",
+    "src/drct_ms/back_projection.py": "a0041ce69b688beb5fbafef4a10c2b5ad468efdaa82c078b76e770c2af89fcb1",
+    "src/drct_ms/checkpoint.py": "7eb3f757550bdd1fee5f4a5203c69f53f21f9e1f4e0fcf910c8f1a140786ea7f",
+    "src/drct_ms/evaluation.py": "6978b749cdd02df9e7c18fbb1626bac0ffa0c6124b23c30dc9994decc8854944",
+    "src/drct_ms/models/__init__.py": "81c3d471a5dbf0bf3ff2bf1a5f647c5389e226016a563f156aba31f44a20c125",
+    "src/drct_ms/models/convolution.py": "56ecc9b382e5c9f1b2a9b74d6e15f4f8625ba4a8639d6af72ade53b0b192f7fb",
+    "src/drct_ms/models/drct.py": "457ce93f9e243a2750fcbc4e779b77c8980eb29d6ea2dd22b93801c1fec3e4d7",
+    "src/drct_ms/models/feature_adapter.py": "4d01bebaee1043aba6ac78d9b0e48df39095e1a584af5bdbe3d0e5e58ce49ea6",
+    "src/drct_ms/models/geometry.py": "6da312794ca75c657d0d88636add860d4f2249936ca841a64c94214e1e9c13ba",
+    "src/drct_ms/models/patch_adapter.py": "0e385a3bc6be11f0457df9b5ed53d4d47d6a29d0e98ccb6fe4e20545bdf5f764",
+    "src/drct_ms/models/pointwise_retrieval.py": "101a0ceb04d431d93c97e4425bae5772669b3bde30232cf554ed4d1509a6c3d7",
+    "src/drct_ms/models/primitives.py": "81894e18f188c8111db82c91a7c21322b0164077682466d5c560d11e85550177",
+    "src/drct_ms/phase_ensemble.py": "6dcc34ff3f5d11eb22dcf3290567df0914602179402add7c2e632ab358c1c157",
+    "src/drct_ms/readout_calibration.py": "a7268eb449b8041958917be1d9a3d608ebd99971932f19f1fccbc3571ef6084d",
+    "src/drct_ms/runtime.py": "1d374a0cdf808136b1b5d271c075713fc88e3c8e6039e1fcd9336ed6a68ebae0",
+    "src/drct_ms/self_ensemble.py": "6123284e41b36727d440b18ef7d1a5acf80b3eb0c2d25dacb35b1bd0bcea1237",
+    "src/drct_ms/training.py": "c1c16c0f0a93577f27f36d47404bdfe11bc7ec976e9ca9f0eb0f3717f44e1f5c",
+    "src/drct_ms/training_data.py": "f7485a080ed745a9f9f0a6fec62232d3c8a95108925d91db80f6fa5a38b44f20",
+    "tools/experiment.py": "bfdfe31965b4a099b66c52931ba5a4d77c900bf1fe7b952587f5cf0af2c7e8c0",
+    "tools/experiment_data.py": "e09f0aa7d906038e2a0c5802211cdf627182d6fa9372fc28df348b37d54710d7",
+    "tools/study_d4_view_budget.py": "ccf9a5f2490435d61c7063387ea38fa379b5af1a62b7cbe4555bffac89304ec6"
+  },
+  "view_order": [
+    {
+      "transpose_hw": false,
+      "flip_axes_nchw": []
+    },
+    {
+      "transpose_hw": false,
+      "flip_axes_nchw": [
+        3
+      ]
+    },
+    {
+      "transpose_hw": false,
+      "flip_axes_nchw": [
+        2
+      ]
+    },
+    {
+      "transpose_hw": false,
+      "flip_axes_nchw": [
+        2,
+        3
+      ]
+    },
+    {
+      "transpose_hw": true,
+      "flip_axes_nchw": []
+    },
+    {
+      "transpose_hw": true,
+      "flip_axes_nchw": [
+        3
+      ]
+    },
+    {
+      "transpose_hw": true,
+      "flip_axes_nchw": [
+        2
+      ]
+    },
+    {
+      "transpose_hw": true,
+      "flip_axes_nchw": [
+        2,
+        3
+      ]
+    }
+  ],
+  "scope": "DIV2K training crops, unclipped continuous BT.601 Y, HR shave 4, four crops pooled per image",
+  "fit_ids": [
+    "0001",
+    "0051",
+    "0101",
+    "0151",
+    "0201",
+    "0251",
+    "0301",
+    "0351",
+    "0401",
+    "0451",
+    "0501",
+    "0551",
+    "0601",
+    "0651",
+    "0701",
+    "0751"
+  ],
+  "holdout_ids": [
+    "0026",
+    "0076",
+    "0126",
+    "0176",
+    "0226",
+    "0276",
+    "0326",
+    "0376",
+    "0426",
+    "0476",
+    "0526",
+    "0576",
+    "0626",
+    "0676",
+    "0726",
+    "0776"
+  ],
+  "ranking": {
+    "2": [
+      {
+        "views": [
+          0,
+          6
+        ],
+        "fit_psnr_db": 30.80134829201544
+      },
+      {
+        "views": [
+          0,
+          3
+        ],
+        "fit_psnr_db": 30.79922034373773
+      },
+      {
+        "views": [
+          0,
+          4
+        ],
+        "fit_psnr_db": 30.798693216883727
+      },
+      {
+        "views": [
+          0,
+          5
+        ],
+        "fit_psnr_db": 30.79471448301216
+      },
+      {
+        "views": [
+          0,
+          7
+        ],
+        "fit_psnr_db": 30.79357032689805
+      },
+      {
+        "views": [
+          0,
+          1
+        ],
+        "fit_psnr_db": 30.791424631234204
+      },
+      {
+        "views": [
+          0,
+          2
+        ],
+        "fit_psnr_db": 30.7909219342776
+      }
+    ],
+    "4": [
+      {
+        "views": [
+          0,
+          3,
+          4,
+          6
+        ],
+        "fit_psnr_db": 30.817578396686958
+      },
+      {
+        "views": [
+          0,
+          3,
+          5,
+          6
+        ],
+        "fit_psnr_db": 30.816630641959
+      },
+      {
+        "views": [
+          0,
+          1,
+          3,
+          6
+        ],
+        "fit_psnr_db": 30.815484453767336
+      },
+      {
+        "views": [
+          0,
+          1,
+          4,
+          6
+        ],
+        "fit_psnr_db": 30.81529925561928
+      },
+      {
+        "views": [
+          0,
+          3,
+          6,
+          7
+        ],
+        "fit_psnr_db": 30.8151822557261
+      },
+      {
+        "views": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "fit_psnr_db": 30.814966492059636
+      },
+      {
+        "views": [
+          0,
+          3,
+          4,
+          7
+        ],
+        "fit_psnr_db": 30.814637192983604
+      },
+      {
+        "views": [
+          0,
+          2,
+          3,
+          6
+        ],
+        "fit_psnr_db": 30.81438880942045
+      },
+      {
+        "views": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "fit_psnr_db": 30.81417551857355
+      },
+      {
+        "views": [
+          0,
+          3,
+          4,
+          5
+        ],
+        "fit_psnr_db": 30.814153878713356
+      },
+      {
+        "views": [
+          0,
+          1,
+          4,
+          7
+        ],
+        "fit_psnr_db": 30.813752824411296
+      },
+      {
+        "views": [
+          0,
+          4,
+          5,
+          6
+        ],
+        "fit_psnr_db": 30.813644845062377
+      },
+      {
+        "views": [
+          0,
+          4,
+          6,
+          7
+        ],
+        "fit_psnr_db": 30.813596706912012
+      },
+      {
+        "views": [
+          0,
+          1,
+          5,
+          6
+        ],
+        "fit_psnr_db": 30.813219531366443
+      },
+      {
+        "views": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "fit_psnr_db": 30.813038947499916
+      },
+      {
+        "views": [
+          0,
+          2,
+          3,
+          4
+        ],
+        "fit_psnr_db": 30.812943269073465
+      },
+      {
+        "views": [
+          0,
+          1,
+          2,
+          6
+        ],
+        "fit_psnr_db": 30.81289779056101
+      },
+      {
+        "views": [
+          0,
+          1,
+          6,
+          7
+        ],
+        "fit_psnr_db": 30.812712325640035
+      },
+      {
+        "views": [
+          0,
+          2,
+          5,
+          6
+        ],
+        "fit_psnr_db": 30.812351128894164
+      },
+      {
+        "views": [
+          0,
+          1,
+          4,
+          5
+        ],
+        "fit_psnr_db": 30.81232944486836
+      },
+      {
+        "views": [
+          0,
+          1,
+          3,
+          7
+        ],
+        "fit_psnr_db": 30.81216048767368
+      },
+      {
+        "views": [
+          0,
+          1,
+          3,
+          5
+        ],
+        "fit_psnr_db": 30.812136038313582
+      },
+      {
+        "views": [
+          0,
+          2,
+          4,
+          7
+        ],
+        "fit_psnr_db": 30.811948367094022
+      },
+      {
+        "views": [
+          0,
+          2,
+          6,
+          7
+        ],
+        "fit_psnr_db": 30.811834084266668
+      },
+      {
+        "views": [
+          0,
+          3,
+          5,
+          7
+        ],
+        "fit_psnr_db": 30.811312543981643
+      },
+      {
+        "views": [
+          0,
+          5,
+          6,
+          7
+        ],
+        "fit_psnr_db": 30.811023508101297
+      },
+      {
+        "views": [
+          0,
+          2,
+          4,
+          5
+        ],
+        "fit_psnr_db": 30.810535446268307
+      },
+      {
+        "views": [
+          0,
+          2,
+          3,
+          7
+        ],
+        "fit_psnr_db": 30.810383809048087
+      },
+      {
+        "views": [
+          0,
+          2,
+          3,
+          5
+        ],
+        "fit_psnr_db": 30.810370186307484
+      },
+      {
+        "views": [
+          0,
+          1,
+          2,
+          7
+        ],
+        "fit_psnr_db": 30.81028632484909
+      },
+      {
+        "views": [
+          0,
+          4,
+          5,
+          7
+        ],
+        "fit_psnr_db": 30.810107737238944
+      },
+      {
+        "views": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "fit_psnr_db": 30.81007646455841
+      },
+      {
+        "views": [
+          0,
+          1,
+          2,
+          5
+        ],
+        "fit_psnr_db": 30.809333381443558
+      },
+      {
+        "views": [
+          0,
+          1,
+          5,
+          7
+        ],
+        "fit_psnr_db": 30.809297775617843
+      },
+      {
+        "views": [
+          0,
+          2,
+          5,
+          7
+        ],
+        "fit_psnr_db": 30.80774948180163
+      }
+    ]
+  },
+  "views_by_mode": {
+    "single": [
+      0
+    ],
+    "hflip": [
+      0,
+      1
+    ],
+    "flips4": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "rotations4": [
+      0,
+      3,
+      5,
+      6
+    ],
+    "d4": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "fit2": [
+      0,
+      6
+    ],
+    "fit4": [
+      0,
+      3,
+      4,
+      6
+    ]
+  },
+  "dataset_manifest_sha256": "9654b00c1381888c20736fc8bc0559588db86ef93306a6e94e971168f98c5cd8",
+  "forward_count": 1024,
+  "wall_seconds": 240.41982129588723,
+  "fit_sha256": "09222f3d774f2b6163dcd6e5ded3b7adc89ccb3bea140693296b6d7e11312aba",
+  "samples_sha256": "8e1183e400e669d54e3e27c833998f0f8f44224cb0825994d214b1c6b35c1ce7",
+  "samples_match_pilot": true,
+  "average_psnr_db": {
+    "fit": {
+      "single": 30.762097390470622,
+      "hflip": 30.791424631234204,
+      "flips4": 30.81007646455841,
+      "rotations4": 30.816630641959,
+      "d4": 30.821102242723608,
+      "fit2": 30.80134829201544,
+      "fit4": 30.817578396686958
+    },
+    "holdout": {
+      "single": 29.843006328313333,
+      "hflip": 29.853568496232427,
+      "flips4": 29.86019353782137,
+      "rotations4": 29.864163240573724,
+      "d4": 29.865712102290093,
+      "fit2": 29.858780239332813,
+      "fit4": 29.862654211836226
+    }
+  },
+  "controls": {
+    "div2k-valid": {
+      "single": {
+        "psnr": 0.0,
+        "ssim": 0.0
+      },
+      "hflip": {
+        "psnr": 0.0,
+        "ssim": 0.0
+      },
+      "d4": {
+        "psnr": 0.0,
+        "ssim": 0.0
+      }
+    },
+    "set14": {
+      "single": {
+        "psnr": 0.0,
+        "ssim": 0.0
+      },
+      "hflip": {
+        "psnr": 0.0,
+        "ssim": 0.0
+      },
+      "d4": {
+        "psnr": 0.0,
+        "ssim": 0.0
+      }
+    }
+  },
+  "selection": {
+    "thresholds": {
+      "min_gain_db": 0.05,
+      "min_d4_gain_fraction": 0.75,
+      "max_d4_view_time_fraction": 0.65
+    },
+    "checks": {
+      "flips4": {
+        "gain": true,
+        "fraction_of_d4_gain": true,
+        "ssim": true,
+        "improved_majority": true,
+        "time": true
+      },
+      "rotations4": {
+        "gain": true,
+        "fraction_of_d4_gain": true,
+        "ssim": true,
+        "improved_majority": true,
+        "time": true
+      },
+      "fit4": {
+        "gain": true,
+        "fraction_of_d4_gain": true,
+        "ssim": true,
+        "improved_majority": true,
+        "time": true
+      }
+    },
+    "selected": "rotations4"
+  }
+}

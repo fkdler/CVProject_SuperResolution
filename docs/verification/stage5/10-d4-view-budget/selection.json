@@ -1,0 +1,31 @@
+{
+  "thresholds": {
+    "min_gain_db": 0.05,
+    "min_d4_gain_fraction": 0.75,
+    "max_d4_view_time_fraction": 0.65
+  },
+  "checks": {
+    "flips4": {
+      "gain": true,
+      "fraction_of_d4_gain": true,
+      "ssim": true,
+      "improved_majority": true,
+      "time": true
+    },
+    "rotations4": {
+      "gain": true,
+      "fraction_of_d4_gain": true,
+      "ssim": true,
+      "improved_majority": true,
+      "time": true
+    },
+    "fit4": {
+      "gain": true,
+      "fraction_of_d4_gain": true,
+      "ssim": true,
+      "improved_majority": true,
+      "time": true
+    }
+  },
+  "selected": "rotations4"
+}
