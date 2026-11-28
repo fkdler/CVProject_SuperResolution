@@ -1,0 +1,137 @@
+{
+  "historical_sampler_sha256": "8e1183e400e669d54e3e27c833998f0f8f44224cb0825994d214b1c6b35c1ce7",
+  "teacher_cache_sha256": "7d523d8d7d1a82a62e3d8d5bb157016f411b0293d95a687f0ee9116b63966453",
+  "teacher_rows": 128,
+  "teacher_forwards": 1024,
+  "teacher_seconds": 253.7404050156474,
+  "historical_control_max_difference": {
+    "div2k-valid": {
+      "single": {
+        "psnr": 0.0,
+        "ssim": 0.0
+      },
+      "d4": {
+        "psnr": 0.0,
+        "ssim": 0.0
+      }
+    },
+    "set14": {
+      "single": {
+        "psnr": 0.0,
+        "ssim": 0.0
+      },
+      "d4": {
+        "psnr": 0.0,
+        "ssim": 0.0
+      }
+    }
+  },
+  "selected_by_div2k_d4": "official",
+  "training": {
+    "hr": {
+      "training": {
+        "seed": 0,
+        "mode": "pynative",
+        "lr_patch_size": 64,
+        "batch_size": 1,
+        "learning_rate": 1e-05,
+        "betas": [
+          0.9,
+          0.99
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "milestones": [
+          125000,
+          200000,
+          225000,
+          240000
+        ],
+        "gamma": 0.5,
+        "ema_decay": 0.99,
+        "hflip": true,
+        "rotation": true
+      },
+      "completed_steps": 128,
+      "finite_update_count": 128,
+      "trainable_tensors": 916,
+      "trainable_elements": 27580719,
+      "exact_ema_reload": true,
+      "first_objective": 0.007266782224178314,
+      "last_objective": 0.0315970778465271,
+      "wall_seconds": 443.6333116386086,
+      "first_update_seconds": 156.57935369573534,
+      "steady_update_median_seconds": 1.4299119748175144,
+      "allocator_peak_bytes": 6279810560,
+      "pool_peak_reserved_bytes": 6937750016
+    },
+    "distilled": {
+      "training": {
+        "seed": 0,
+        "mode": "pynative",
+        "lr_patch_size": 64,
+        "batch_size": 1,
+        "learning_rate": 1e-05,
+        "betas": [
+          0.9,
+          0.99
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0,
+        "milestones": [
+          125000,
+          200000,
+          225000,
+          240000
+        ],
+        "gamma": 0.5,
+        "ema_decay": 0.99,
+        "hflip": true,
+        "rotation": true
+      },
+      "completed_steps": 128,
+      "finite_update_count": 128,
+      "trainable_tensors": 916,
+      "trainable_elements": 27580719,
+      "exact_ema_reload": true,
+      "first_objective": 0.007378673646599054,
+      "last_objective": 0.03210302069783211,
+      "wall_seconds": 305.9734603408724,
+      "first_update_seconds": 35.333242835476995,
+      "steady_update_median_seconds": 1.4272468090057373,
+      "allocator_peak_bytes": 6280596992,
+      "pool_peak_reserved_bytes": 6929361408
+    }
+  },
+  "shared_view_seconds": {
+    "div2k-valid": {
+      "official": {
+        "single": 36.56908913515508,
+        "d4": 221.2409680020064
+      },
+      "hr": {
+        "single": 38.027891241014004,
+        "d4": 222.55672688409686
+      },
+      "distilled": {
+        "single": 36.388323375955224,
+        "d4": 220.6979318447411
+      }
+    },
+    "set14": {
+      "official": {
+        "single": 16.46093218959868,
+        "d4": 49.9963896907866
+      },
+      "hr": {
+        "single": 16.24780884385109,
+        "d4": 49.510938841849566
+      },
+      "distilled": {
+        "single": 16.48814840428531,
+        "d4": 51.984130173921585
+      }
+    }
+  },
+  "per_image_rows": 132
+}

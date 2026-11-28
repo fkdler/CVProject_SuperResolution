@@ -1,0 +1,143 @@
+{
+  "complete": true,
+  "frozen_candidate": "opposite_plus_counterclockwise3",
+  "freeze_audit_sha256": "54a957b1441bde0eef019404fcfa8c66659889977606b2b5dc6dfdff891d0aed",
+  "set14_report_sha256": "6839861814f9732d7531d4663a0a475f433b5cad18d18b257d00e2e71ec24c44",
+  "set14_controls_vs_round10": {
+    "single": {
+      "psnr": 0.0,
+      "ssim": 0.0
+    },
+    "rotations4": {
+      "psnr": 0.0,
+      "ssim": 0.0
+    }
+  },
+  "benchmark": {
+    "opposite_plus_counterclockwise3": {
+      "checkpoint_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+      "validation_sha256": "fd4f2a8f334a177426676d6c18843fc0849bb7d22ab8cca49a8e3822fc824450",
+      "freeze_audit_sha256": "54a957b1441bde0eef019404fcfa8c66659889977606b2b5dc6dfdff891d0aed",
+      "source_sha256": "4dcb823ceacbf7056635cbe3b93449017a3047236cb556c5c92fea3e224afed8",
+      "environment": {
+        "mindspore": "2.7.2",
+        "python": "3.11.10",
+        "machine": "aarch64",
+        "device": "Ascend",
+        "mode": "pynative",
+        "precision": "FP32 / HF32 off",
+        "conv_backend": "matmul_chunked"
+      },
+      "mode": "opposite_plus_counterclockwise3",
+      "views": [
+        0,
+        3,
+        6
+      ],
+      "lr_size": 256,
+      "first_ms": 13935.385017,
+      "input_sha256": "d3251f97464ea7e45ed1c1a29dd772a9a51d01b53a875a482fc8a59247f0f6da",
+      "warmup_ms": [
+        3725.937008,
+        3719.776009,
+        3711.783608,
+        3711.920301,
+        3707.119352
+      ],
+      "samples_ms": [
+        3714.369507,
+        3713.614919,
+        3702.349365,
+        3702.406566,
+        3703.819787,
+        3707.615614,
+        3710.600181,
+        3704.989615,
+        3709.764792,
+        3734.943991,
+        3736.592509,
+        3721.869336,
+        3732.604389,
+        3740.457557,
+        3727.650036,
+        3703.190854,
+        3716.497674,
+        3715.236796,
+        3705.493376,
+        3713.871495
+      ],
+      "p50_ms": 3713.743207,
+      "p95_ms": 3736.7857614000004,
+      "allocator_peak_bytes": 1881720832,
+      "pool_peak_reserved_bytes": 3279945728,
+      "timing_scope": "synchronized device forwards and FP32 fusion; independent process, no host output or metrics",
+      "report_sha256": "163df561eeed54ca7d2d7096dd966836d177a6bf446f303a1f2d9db9ac92cbc3"
+    },
+    "rotations4": {
+      "checkpoint_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+      "validation_sha256": "fd4f2a8f334a177426676d6c18843fc0849bb7d22ab8cca49a8e3822fc824450",
+      "freeze_audit_sha256": "54a957b1441bde0eef019404fcfa8c66659889977606b2b5dc6dfdff891d0aed",
+      "source_sha256": "4dcb823ceacbf7056635cbe3b93449017a3047236cb556c5c92fea3e224afed8",
+      "environment": {
+        "mindspore": "2.7.2",
+        "python": "3.11.10",
+        "machine": "aarch64",
+        "device": "Ascend",
+        "mode": "pynative",
+        "precision": "FP32 / HF32 off",
+        "conv_backend": "matmul_chunked"
+      },
+      "mode": "rotations4",
+      "views": [
+        0,
+        3,
+        5,
+        6
+      ],
+      "lr_size": 256,
+      "first_ms": 15104.641751,
+      "input_sha256": "d3251f97464ea7e45ed1c1a29dd772a9a51d01b53a875a482fc8a59247f0f6da",
+      "warmup_ms": [
+        4929.992455,
+        4943.691575,
+        4966.771919,
+        4980.03794,
+        4923.887747
+      ],
+      "samples_ms": [
+        4933.166617,
+        4943.961812,
+        4961.07009,
+        4988.786648,
+        4989.703839,
+        4990.21155,
+        5009.482018,
+        4944.791621,
+        4943.836559,
+        4934.936127,
+        4939.854439,
+        4936.217816,
+        4938.661792,
+        4933.385312,
+        4955.78861,
+        4970.708218,
+        4969.113978,
+        4980.22928,
+        4981.255722,
+        4986.306167
+      ],
+      "p50_ms": 4958.42935,
+      "p95_ms": 4991.1750734,
+      "allocator_peak_bytes": 1881720832,
+      "pool_peak_reserved_bytes": 3279945728,
+      "timing_scope": "synchronized device forwards and FP32 fusion; independent process, no host output or metrics",
+      "report_sha256": "cdc347757d5745def39ff887b4256d4c2cdc7048b5d2c92c96d81b0df610680e"
+    }
+  },
+  "fixed3_p50_reduction_fraction": 0.2510242770727388,
+  "fixed3_set14_four_gain_fraction": 0.8629292721577454,
+  "fixed3_set14_psnr_delta_vs_four_db": -0.007531439345715033,
+  "fixed3_set14_ssim_delta_vs_four": -7.732921272007864e-05,
+  "fixed3_set14_max_drop_vs_four_db": -0.036857413758163204,
+  "fixed3_set14_improved_vs_four_images": 3
+}

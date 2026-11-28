@@ -1,0 +1,83 @@
+{
+  "complete": true,
+  "validation_sha256": "fd4f2a8f334a177426676d6c18843fc0849bb7d22ab8cca49a8e3822fc824450",
+  "samples_sha256": "8e1183e400e669d54e3e27c833998f0f8f44224cb0825994d214b1c6b35c1ce7",
+  "controls_vs_round_10": {
+    "single": {
+      "psnr": 0.0,
+      "ssim": 0.0
+    },
+    "counterclockwise2": {
+      "psnr": 0.0,
+      "ssim": 0.0
+    },
+    "rotations4": {
+      "psnr": 0.0,
+      "ssim": 0.0
+    }
+  },
+  "adaptive_four_view_ids": [
+    "0814",
+    "0879",
+    "0892"
+  ],
+  "oracle_four_view_ids": [
+    "0814",
+    "0827",
+    "0879",
+    "0892"
+  ],
+  "mean_db_adaptive_vs_best_fixed3": -0.0031892925260827987,
+  "route_diagnostic": [
+    {
+      "id": "0801",
+      "score_codes": 0.8280112710268561,
+      "extra_two_view_gain_db": 0.00653824484129828
+    },
+    {
+      "id": "0814",
+      "score_codes": 1.5485034424321973,
+      "extra_two_view_gain_db": 0.045009248050906336
+    },
+    {
+      "id": "0827",
+      "score_codes": 0.7715073207871311,
+      "extra_two_view_gain_db": 0.028191942417471694
+    },
+    {
+      "id": "0840",
+      "score_codes": 1.0462174699254148,
+      "extra_two_view_gain_db": 0.008638771484935859
+    },
+    {
+      "id": "0853",
+      "score_codes": 0.6069874083644272,
+      "extra_two_view_gain_db": 0.014424924324771382
+    },
+    {
+      "id": "0866",
+      "score_codes": 0.876261619022843,
+      "extra_two_view_gain_db": 0.002411863427216332
+    },
+    {
+      "id": "0879",
+      "score_codes": 1.7202991786513773,
+      "extra_two_view_gain_db": 0.021677674707195393
+    },
+    {
+      "id": "0892",
+      "score_codes": 1.6494476694372684,
+      "extra_two_view_gain_db": 0.021417694753019134
+    }
+  ],
+  "fixed3_checks": {
+    "gain_db_at_least_0_05": true,
+    "ssim_at_least_single": true,
+    "improved_majority": true,
+    "psnr_within_0_01_db_of_four": true,
+    "ssim_within_0_00015_of_four": true,
+    "view_seconds_at_most_85_percent": true
+  },
+  "fixed3_selected": "opposite_plus_counterclockwise3",
+  "best_fixed3_improved_images_vs_single": 8
+}

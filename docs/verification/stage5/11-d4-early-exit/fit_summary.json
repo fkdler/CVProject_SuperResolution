@@ -1,0 +1,510 @@
+{
+  "checkpoint_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+  "dataset_manifest_sha256": "9654b00c1381888c20736fc8bc0559588db86ef93306a6e94e971168f98c5cd8",
+  "plan_sha256": "0cb0425812962ebc5bd5d99439363080714073ba88d42bfb740503a6e344b2d6",
+  "environment": {
+    "mindspore": "2.7.2",
+    "python": "3.11.10",
+    "machine": "aarch64",
+    "device": "Ascend",
+    "mode": "pynative",
+    "precision": "FP32 / HF32 off",
+    "conv_backend": "matmul_chunked"
+  },
+  "source_sha256": {
+    "src/drct_ms/__init__.py": "0e834a505f961e124c5b25b0cebee59e819037fa768e7e9f34794272cd5e7c55",
+    "src/drct_ms/back_projection.py": "a0041ce69b688beb5fbafef4a10c2b5ad468efdaa82c078b76e770c2af89fcb1",
+    "src/drct_ms/checkpoint.py": "7eb3f757550bdd1fee5f4a5203c69f53f21f9e1f4e0fcf910c8f1a140786ea7f",
+    "src/drct_ms/evaluation.py": "6978b749cdd02df9e7c18fbb1626bac0ffa0c6124b23c30dc9994decc8854944",
+    "src/drct_ms/models/__init__.py": "81c3d471a5dbf0bf3ff2bf1a5f647c5389e226016a563f156aba31f44a20c125",
+    "src/drct_ms/models/convolution.py": "56ecc9b382e5c9f1b2a9b74d6e15f4f8625ba4a8639d6af72ade53b0b192f7fb",
+    "src/drct_ms/models/drct.py": "457ce93f9e243a2750fcbc4e779b77c8980eb29d6ea2dd22b93801c1fec3e4d7",
+    "src/drct_ms/models/feature_adapter.py": "4d01bebaee1043aba6ac78d9b0e48df39095e1a584af5bdbe3d0e5e58ce49ea6",
+    "src/drct_ms/models/geometry.py": "6da312794ca75c657d0d88636add860d4f2249936ca841a64c94214e1e9c13ba",
+    "src/drct_ms/models/patch_adapter.py": "0e385a3bc6be11f0457df9b5ed53d4d47d6a29d0e98ccb6fe4e20545bdf5f764",
+    "src/drct_ms/models/pointwise_retrieval.py": "101a0ceb04d431d93c97e4425bae5772669b3bde30232cf554ed4d1509a6c3d7",
+    "src/drct_ms/models/primitives.py": "81894e18f188c8111db82c91a7c21322b0164077682466d5c560d11e85550177",
+    "src/drct_ms/phase_ensemble.py": "6dcc34ff3f5d11eb22dcf3290567df0914602179402add7c2e632ab358c1c157",
+    "src/drct_ms/readout_calibration.py": "a7268eb449b8041958917be1d9a3d608ebd99971932f19f1fccbc3571ef6084d",
+    "src/drct_ms/runtime.py": "1d374a0cdf808136b1b5d271c075713fc88e3c8e6039e1fcd9336ed6a68ebae0",
+    "src/drct_ms/self_ensemble.py": "6123284e41b36727d440b18ef7d1a5acf80b3eb0c2d25dacb35b1bd0bcea1237",
+    "src/drct_ms/training.py": "c1c16c0f0a93577f27f36d47404bdfe11bc7ec976e9ca9f0eb0f3717f44e1f5c",
+    "src/drct_ms/training_data.py": "f7485a080ed745a9f9f0a6fec62232d3c8a95108925d91db80f6fa5a38b44f20",
+    "tools/experiment.py": "bfdfe31965b4a099b66c52931ba5a4d77c900bf1fe7b952587f5cf0af2c7e8c0",
+    "tools/experiment_data.py": "e09f0aa7d906038e2a0c5802211cdf627182d6fa9372fc28df348b37d54710d7",
+    "tools/study_d4_early_exit.py": "9e1c66fb07e738d0ecd070a9f57a70c50067fc5456a0de2a0e769fbe65300640",
+    "tools/study_d4_view_budget.py": "ccf9a5f2490435d61c7063387ea38fa379b5af1a62b7cbe4555bffac89304ec6"
+  },
+  "view_order": [
+    {
+      "transpose_hw": false,
+      "flip_axes_nchw": []
+    },
+    {
+      "transpose_hw": false,
+      "flip_axes_nchw": [
+        3
+      ]
+    },
+    {
+      "transpose_hw": false,
+      "flip_axes_nchw": [
+        2
+      ]
+    },
+    {
+      "transpose_hw": false,
+      "flip_axes_nchw": [
+        2,
+        3
+      ]
+    },
+    {
+      "transpose_hw": true,
+      "flip_axes_nchw": []
+    },
+    {
+      "transpose_hw": true,
+      "flip_axes_nchw": [
+        3
+      ]
+    },
+    {
+      "transpose_hw": true,
+      "flip_axes_nchw": [
+        2
+      ]
+    },
+    {
+      "transpose_hw": true,
+      "flip_axes_nchw": [
+        2,
+        3
+      ]
+    }
+  ],
+  "threshold_codes": 1.1898132680994764,
+  "threshold_trials": 64,
+  "eligible_threshold_trials": 33,
+  "fit_ids": [
+    "0001",
+    "0051",
+    "0101",
+    "0151",
+    "0201",
+    "0251",
+    "0301",
+    "0351",
+    "0401",
+    "0451",
+    "0501",
+    "0551",
+    "0601",
+    "0651",
+    "0701",
+    "0751"
+  ],
+  "holdout_ids": [
+    "0026",
+    "0076",
+    "0126",
+    "0176",
+    "0226",
+    "0276",
+    "0326",
+    "0376",
+    "0426",
+    "0476",
+    "0526",
+    "0576",
+    "0626",
+    "0676",
+    "0726",
+    "0776"
+  ],
+  "fit": {
+    "mean_forward_count": 3,
+    "mean_psnr_db": {
+      "single": 30.762097803159914,
+      "opposite2": 30.799220795426724,
+      "counterclockwise2": 30.801348746500715,
+      "opposite_plus_clockwise3": 30.808713035869314,
+      "opposite_plus_counterclockwise3": 30.813568922297197,
+      "quarter_pair3": 30.8094021853519,
+      "rotations4": 30.81663108416344,
+      "adaptive": 30.812227811564817
+    },
+    "per_image": [
+      {
+        "id": "0001",
+        "single": 31.408301835631512,
+        "opposite2": 31.451771165379277,
+        "counterclockwise2": 31.46464760124251,
+        "opposite_plus_clockwise3": 31.47023934867383,
+        "opposite_plus_counterclockwise3": 31.474574247541604,
+        "quarter_pair3": 31.47834800803912,
+        "rotations4": 31.48230748357772,
+        "adaptive": 31.48230748357772
+      },
+      {
+        "id": "0051",
+        "single": 28.61975909701973,
+        "opposite2": 28.62854046144165,
+        "counterclockwise2": 28.63789401159508,
+        "opposite_plus_clockwise3": 28.636873037613988,
+        "opposite_plus_counterclockwise3": 28.637919059872207,
+        "quarter_pair3": 28.643170092110143,
+        "rotations4": 28.641864511915927,
+        "adaptive": 28.6359828206798
+      },
+      {
+        "id": "0101",
+        "single": 24.172240832213895,
+        "opposite2": 24.20288184514039,
+        "counterclockwise2": 24.17974952052816,
+        "opposite_plus_clockwise3": 24.206774040142328,
+        "opposite_plus_counterclockwise3": 24.197796761870173,
+        "quarter_pair3": 24.190266611986257,
+        "rotations4": 24.20165507039512,
+        "adaptive": 24.203220871353714
+      },
+      {
+        "id": "0151",
+        "single": 23.99156558250325,
+        "opposite2": 24.029781128199012,
+        "counterclockwise2": 24.041837639546195,
+        "opposite_plus_clockwise3": 24.04325763966545,
+        "opposite_plus_counterclockwise3": 24.051090649787884,
+        "quarter_pair3": 24.05101579368994,
+        "rotations4": 24.055778395041738,
+        "adaptive": 24.055778395041738
+      },
+      {
+        "id": "0201",
+        "single": 25.997152473966025,
+        "opposite2": 26.00493532544079,
+        "counterclockwise2": 26.006458814951987,
+        "opposite_plus_clockwise3": 26.007977694775878,
+        "opposite_plus_counterclockwise3": 26.00866399948454,
+        "quarter_pair3": 26.00881288019744,
+        "rotations4": 26.009958297864806,
+        "adaptive": 26.00890957472285
+      },
+      {
+        "id": "0251",
+        "single": 42.61823916066501,
+        "opposite2": 42.63619937699687,
+        "counterclockwise2": 42.629627723175965,
+        "opposite_plus_clockwise3": 42.63205843932191,
+        "opposite_plus_counterclockwise3": 42.63859823606261,
+        "quarter_pair3": 42.626283071255145,
+        "rotations4": 42.63428913623848,
+        "adaptive": 42.63619937699687
+      },
+      {
+        "id": "0301",
+        "single": 45.02727759454318,
+        "opposite2": 45.06342895353142,
+        "counterclockwise2": 45.06092118323888,
+        "opposite_plus_clockwise3": 45.07383958607234,
+        "opposite_plus_counterclockwise3": 45.07175184017179,
+        "quarter_pair3": 45.07119219761322,
+        "rotations4": 45.07678969283951,
+        "adaptive": 45.06342895353142
+      },
+      {
+        "id": "0351",
+        "single": 28.605126936601046,
+        "opposite2": 28.647112719231195,
+        "counterclockwise2": 28.63847490114889,
+        "opposite_plus_clockwise3": 28.654681856455298,
+        "opposite_plus_counterclockwise3": 28.6597621863966,
+        "quarter_pair3": 28.647751771126103,
+        "rotations4": 28.66149281608542,
+        "adaptive": 28.665798517748513
+      },
+      {
+        "id": "0401",
+        "single": 30.493319520834945,
+        "opposite2": 30.543869948786757,
+        "counterclockwise2": 30.548552402803516,
+        "opposite_plus_clockwise3": 30.543035792434875,
+        "opposite_plus_counterclockwise3": 30.56347718028725,
+        "quarter_pair3": 30.54352001058742,
+        "rotations4": 30.556509600082144,
+        "adaptive": 30.555482941994903
+      },
+      {
+        "id": "0451",
+        "single": 30.772022558062048,
+        "opposite2": 30.785047992259432,
+        "counterclockwise2": 30.784636789364725,
+        "opposite_plus_clockwise3": 30.789116618398108,
+        "opposite_plus_counterclockwise3": 30.78914146312611,
+        "quarter_pair3": 30.78867037323294,
+        "rotations4": 30.790995708686474,
+        "adaptive": 30.785047992259432
+      },
+      {
+        "id": "0501",
+        "single": 23.383661931303287,
+        "opposite2": 23.41685613490831,
+        "counterclockwise2": 23.418733345654232,
+        "opposite_plus_clockwise3": 23.423543592466366,
+        "opposite_plus_counterclockwise3": 23.429407393100362,
+        "quarter_pair3": 23.424596480598513,
+        "rotations4": 23.430964310540823,
+        "adaptive": 23.430964310540823
+      },
+      {
+        "id": "0551",
+        "single": 33.60935596271263,
+        "opposite2": 33.65498524216597,
+        "counterclockwise2": 33.65355604453614,
+        "opposite_plus_clockwise3": 33.67064647331397,
+        "opposite_plus_counterclockwise3": 33.67193762441542,
+        "quarter_pair3": 33.67006035703137,
+        "rotations4": 33.67947421282005,
+        "adaptive": 33.66699233258093
+      },
+      {
+        "id": "0601",
+        "single": 33.806926437203465,
+        "opposite2": 33.828588903456904,
+        "counterclockwise2": 33.84624680862035,
+        "opposite_plus_clockwise3": 33.832223003946346,
+        "opposite_plus_counterclockwise3": 33.849314001047155,
+        "quarter_pair3": 33.842882410378785,
+        "rotations4": 33.8464319728784,
+        "adaptive": 33.82881361448098
+      },
+      {
+        "id": "0651",
+        "single": 36.978769769074525,
+        "opposite2": 37.10220237993481,
+        "counterclockwise2": 37.11059306163919,
+        "opposite_plus_clockwise3": 37.13921776171572,
+        "opposite_plus_counterclockwise3": 37.1486509884667,
+        "quarter_pair3": 37.14454301397536,
+        "rotations4": 37.16366305353848,
+        "adaptive": 37.141049114960396
+      },
+      {
+        "id": "0701",
+        "single": 24.874021652153083,
+        "opposite2": 24.905739757030688,
+        "counterclockwise2": 24.914840540200153,
+        "opposite_plus_clockwise3": 24.914877356135612,
+        "opposite_plus_counterclockwise3": 24.92268361170957,
+        "quarter_pair3": 24.920778653755384,
+        "rotations4": 24.925230663618944,
+        "adaptive": 24.925230663618944
+      },
+      {
+        "id": "0751",
+        "single": 27.835823506071023,
+        "opposite2": 27.88559139292408,
+        "counterclockwise2": 27.884809555765475,
+        "opposite_plus_clockwise3": 27.901046332777018,
+        "opposite_plus_counterclockwise3": 27.902333513415158,
+        "quarter_pair3": 27.898543240053254,
+        "rotations4": 27.908692420491008,
+        "adaptive": 27.91043802094805
+      }
+    ]
+  },
+  "holdout": {
+    "mean_forward_count": 2.75,
+    "mean_psnr_db": {
+      "single": 29.843006766447957,
+      "opposite2": 29.855349203638994,
+      "counterclockwise2": 29.85878065323267,
+      "opposite_plus_clockwise3": 29.86070901668533,
+      "opposite_plus_counterclockwise3": 29.861949974684492,
+      "quarter_pair3": 29.86262935608533,
+      "rotations4": 29.864163690499282,
+      "adaptive": 29.86102479810639
+    },
+    "per_image": [
+      {
+        "id": "0026",
+        "single": 23.057511508286783,
+        "opposite2": 23.06775923458816,
+        "counterclockwise2": 23.06770824582155,
+        "opposite_plus_clockwise3": 23.071811851150038,
+        "opposite_plus_counterclockwise3": 23.071212218152528,
+        "quarter_pair3": 23.07177562172681,
+        "rotations4": 23.073263705862534,
+        "adaptive": 23.073263705862534
+      },
+      {
+        "id": "0076",
+        "single": 29.28374648976348,
+        "opposite2": 29.299114782118536,
+        "counterclockwise2": 29.295684281914554,
+        "opposite_plus_clockwise3": 29.304753717544276,
+        "opposite_plus_counterclockwise3": 29.302138220530765,
+        "quarter_pair3": 29.301795520049836,
+        "rotations4": 29.305315636546286,
+        "adaptive": 29.30222362189223
+      },
+      {
+        "id": "0126",
+        "single": 36.394691527475864,
+        "opposite2": 36.40860147065604,
+        "counterclockwise2": 36.426828297432294,
+        "opposite_plus_clockwise3": 36.41396668407215,
+        "opposite_plus_counterclockwise3": 36.42545230210337,
+        "quarter_pair3": 36.42559385349217,
+        "rotations4": 36.425257340011186,
+        "adaptive": 36.40860147065604
+      },
+      {
+        "id": "0176",
+        "single": 26.825934767668347,
+        "opposite2": 26.828910782195358,
+        "counterclockwise2": 26.824727666954683,
+        "opposite_plus_clockwise3": 26.834506141126386,
+        "opposite_plus_counterclockwise3": 26.827165921798798,
+        "quarter_pair3": 26.831089019945455,
+        "rotations4": 26.831658654595362,
+        "adaptive": 26.832134906547296
+      },
+      {
+        "id": "0226",
+        "single": 31.307427356341346,
+        "opposite2": 31.306039736887072,
+        "counterclockwise2": 31.31901910267365,
+        "opposite_plus_clockwise3": 31.31025879009435,
+        "opposite_plus_counterclockwise3": 31.314552007464656,
+        "quarter_pair3": 31.318767479501915,
+        "rotations4": 31.315545013274104,
+        "adaptive": 31.306039736887072
+      },
+      {
+        "id": "0276",
+        "single": 28.4009144240747,
+        "opposite2": 28.413052027347945,
+        "counterclockwise2": 28.41423417126063,
+        "opposite_plus_clockwise3": 28.42269016883961,
+        "opposite_plus_counterclockwise3": 28.418853971614716,
+        "quarter_pair3": 28.421977402077957,
+        "rotations4": 28.423869744291224,
+        "adaptive": 28.423482169444597
+      },
+      {
+        "id": "0326",
+        "single": 32.58722709650418,
+        "opposite2": 32.64331012321703,
+        "counterclockwise2": 32.63459888484229,
+        "opposite_plus_clockwise3": 32.66155893683968,
+        "opposite_plus_counterclockwise3": 32.656262118289376,
+        "quarter_pair3": 32.65624394807722,
+        "rotations4": 32.66632717524026,
+        "adaptive": 32.66464807443445
+      },
+      {
+        "id": "0376",
+        "single": 45.405910905079814,
+        "opposite2": 45.416179820701714,
+        "counterclockwise2": 45.42300592835254,
+        "opposite_plus_clockwise3": 45.42176359078272,
+        "opposite_plus_counterclockwise3": 45.42463583860821,
+        "quarter_pair3": 45.426065627811745,
+        "rotations4": 45.426555777025975,
+        "adaptive": 45.416179820701714
+      },
+      {
+        "id": "0426",
+        "single": 24.24774020242731,
+        "opposite2": 24.252554618823932,
+        "counterclockwise2": 24.254785071180898,
+        "opposite_plus_clockwise3": 24.25603135930494,
+        "opposite_plus_counterclockwise3": 24.255638664907643,
+        "quarter_pair3": 24.257349347088546,
+        "rotations4": 24.25744282270523,
+        "adaptive": 24.257418012673142
+      },
+      {
+        "id": "0476",
+        "single": 23.661780871847412,
+        "opposite2": 23.711919763457907,
+        "counterclockwise2": 23.720288197980462,
+        "opposite_plus_clockwise3": 23.71387550008697,
+        "opposite_plus_counterclockwise3": 23.733465087865238,
+        "quarter_pair3": 23.717821642238498,
+        "rotations4": 23.729404110704717,
+        "adaptive": 23.72917874244386
+      },
+      {
+        "id": "0526",
+        "single": 21.848012002198782,
+        "opposite2": 21.852972393377705,
+        "counterclockwise2": 21.861359994611114,
+        "opposite_plus_clockwise3": 21.858621868528108,
+        "opposite_plus_counterclockwise3": 21.86031816077586,
+        "quarter_pair3": 21.863998409346724,
+        "rotations4": 21.86259338182061,
+        "adaptive": 21.86259338182061
+      },
+      {
+        "id": "0576",
+        "single": 36.86598533119018,
+        "opposite2": 36.87072783767101,
+        "counterclockwise2": 36.86504972679606,
+        "opposite_plus_clockwise3": 36.86707189519519,
+        "opposite_plus_counterclockwise3": 36.86885464864904,
+        "quarter_pair3": 36.86338269170746,
+        "rotations4": 36.86679043981296,
+        "adaptive": 36.87072783767101
+      },
+      {
+        "id": "0626",
+        "single": 29.724078425462565,
+        "opposite2": 29.726767366498716,
+        "counterclockwise2": 29.72645347870905,
+        "opposite_plus_clockwise3": 29.72811758450076,
+        "opposite_plus_counterclockwise3": 29.727682170543357,
+        "quarter_pair3": 29.727736438329355,
+        "rotations4": 29.728394413470983,
+        "adaptive": 29.725813606043214
+      },
+      {
+        "id": "0676",
+        "single": 23.7655545632447,
+        "opposite2": 23.78135853780004,
+        "counterclockwise2": 23.78847836234119,
+        "opposite_plus_clockwise3": 23.786725773346966,
+        "opposite_plus_counterclockwise3": 23.79158684435398,
+        "quarter_pair3": 23.791115991556513,
+        "rotations4": 23.792780580828996,
+        "adaptive": 23.792780300180304
+      },
+      {
+        "id": "0726",
+        "single": 32.32553319004956,
+        "opposite2": 32.32910872412204,
+        "counterclockwise2": 32.33174382419618,
+        "opposite_plus_clockwise3": 32.331326114801804,
+        "opposite_plus_counterclockwise3": 32.33212175782479,
+        "quarter_pair3": 32.33276626797041,
+        "rotations4": 32.33286818703467,
+        "adaptive": 32.32910872412204
+      },
+      {
+        "id": "0776",
+        "single": 31.786059601552257,
+        "opposite2": 31.777210038760696,
+        "counterclockwise2": 31.786525216655587,
+        "opposite_plus_clockwise3": 31.788264290751343,
+        "opposite_plus_counterclockwise3": 31.78125966146952,
+        "quarter_pair3": 31.794590436444665,
+        "rotations4": 31.788552064763437,
+        "adaptive": 31.782202658322078
+      }
+    ]
+  },
+  "scope": "continuous BT.601 Y, HR shave 4, MSE pooled over four crops per image",
+  "forward_count": 512,
+  "wall_seconds": 157.70339971082285
+}

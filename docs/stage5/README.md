@@ -1,6 +1,6 @@
 # Stage5 改进与消融总览
 
-截至 2026-11-27，已完成原版短训基线、01–10 轮实验及原有 21 个固定条件的 Set14 补测。**八视角等权 D4 的 Set14 平均 PSNR 最高，达到 29.64014 dB**。第 10 轮的**四旋转**达到 **29.63477 dB**，用四次前向保留约 **91%** 的 D4 PSNR 增益。**按行分块卷积通过推理验收**，最大实测尺寸的 MindSpore 张量分配峰值降低 **73.04%**。 [Set14 补测](set14-frozen-comparison.md) · [四视角实验](10-d4-view-budget.md)
+截至 2026-11-28，已完成原版短训基线、01–13 轮实验及原有 21 个固定条件的 Set14 补测。当前优先提高测试集上的绝对画质。第 13 轮的**官方内区渐变在 Set14 达到 29.65057 dB / 0.80192885**，PSNR 最高。双权重渐变达到 **29.64665 dB / 0.80199302**，SSIM 最高。两组均由 DIV2K 分别按目标指标选定后冻结测试。 [Set14 补测](set14-frozen-comparison.md) · [内区窗口融合](13-region-fusion.md)
 
 ## 方法与证据索引
 
@@ -17,6 +17,9 @@
 | [08 · 逐位置纹理检索](08-pointwise-texture-retrieval.md) | 局部与跨窗检索均完成短训和全图评测，均未达门槛 | [验收 JSON](../verification/stage5/08-pointwise-texture-retrieval/div2k-valid_acceptance.json) |
 | [09 · 亚像素相位加权 D4](09-subpixel-phase-fusion.md) | 全局权重和相位权重完成留出裁剪预实验，结束于全图验证前 | [预实验汇总](../verification/stage5/09-subpixel-phase-fusion/pilot_summary.json) |
 | [10 · 等权 D4 的两视角与四视角子集](10-d4-view-budget.md) | 四旋转通过 DIV2K 验证并冻结到 Set14，用四次前向保留约 91% 的 D4 增益 | [DIV2K](../verification/stage5/10-d4-view-budget/div2k-valid_report.json) · [Set14](../verification/stage5/10-d4-view-budget/set14_report.json) |
+| [11 · 预测分歧与两至四视角切换](11-d4-early-exit.md) | 自适应未达门槛，固定 0°、180°、逆时针 90° 通过 DIV2K 验证并完成 Set14 冻结测试和独立稳态测速 | [DIV2K](../verification/stage5/11-d4-early-exit/validation.json) · [Set14](../verification/stage5/11-d4-early-exit/set14_report.json) · [测速](../verification/stage5/11-d4-early-exit/followup_audit.json) |
+| [12 · D4 教师蒸馏的整网微调对照](12-d4-distillation.md) | 两组 128 步配对微调及冻结测试完成。官方 D4 保持最高 PSNR，HR 微调加 D4 提高 SSIM | [DIV2K](../verification/stage5/12-d4-distillation/div2k-valid.json) · [Set14](../verification/stage5/12-d4-distillation/set14.json) |
+| [13 · 内区窗口融合与双权重预测融合](13-region-fusion.md) | 官方渐变刷新 Set14 PSNR，双权重渐变刷新 SSIM，两组分别通过 DIV2K 冻结 | [DIV2K](../verification/stage5/13-region-fusion/div2k-valid.json) · [Set14](../verification/stage5/13-region-fusion/set14.json) |
 | [Set14 已有方案补测](set14-frozen-comparison.md) | 21 个固定条件均完成 14 张全图评测，历史单视角与 D4 逐图一致 | [汇总 JSON](../verification/stage5/set14-frozen-comparison/summary.json) · [逐图 CSV](../verification/stage5/set14-frozen-comparison/per_image.csv) |
 
 ## 共用基线与评测口径
@@ -123,6 +126,42 @@ D4 在两套数据上均达到平均 PSNR 至少提高 0.05 dB、平均 SSIM 持
 | 等权 D4 | 8 | 32.14138 | +0.06784 | 29.64014 | +0.06031 |
 
 四旋转在 DIV2K 的 8/8 图和 Set14 的 13/14 图上提高 PSNR。Set14 的 SSIM 为 0.80173349，共享流程内的视角前向耗时为 30.11 秒，D4 为 49.16 秒。LR 256×256 的独立稳态 p50 为 4.93 秒，D4 为 9.86 秒。 [第 10 轮记录](10-d4-view-budget.md)
+
+## 11 · 固定三视角与按分歧追加视角
+
+| 方案 | DIV2K 平均前向 | DIV2K PSNR（dB） | Set14 PSNR（dB） |
+|---|---:|---:|---:|
+| 单视角 | 1.00 | 32.07354 | 29.57983 |
+| 0°、180° | 2.00 | 32.11721 | — |
+| 0°、逆时针 90° | 2.00 | 32.11535 | — |
+| 0°、180°、顺时针 90° | 3.00 | 32.12860 | — |
+| 0°、180°、逆时针 90° | 3.00 | 32.13141 | 29.62724 |
+| 0°、顺时针 90°、逆时针 90° | 3.00 | 32.12596 | — |
+| 四旋转 | 4.00 | 32.13575 | 29.63477 |
+| 预测分歧自适应 | 2.75 | 32.12822 | — |
+
+平均三次前向的理想分配只比最强固定三视角高 0.00033 dB。固定三视角在 Set14 的 13/14 图上提高 PSNR，平均增量为 0.04741 dB。LR 256×256 稳态 p50 为 3.71 秒，较同轮四旋转的 4.96 秒低 25.10%。 [第 11 轮记录](11-d4-early-exit.md)
+
+## 12 · 整网 HR 微调与 D4 教师蒸馏
+
+| 权重 | DIV2K 单视角 PSNR（dB） | DIV2K D4 PSNR（dB） | Set14 单视角 PSNR（dB） | Set14 D4 PSNR（dB） | Set14 D4 SSIM |
+|---|---:|---:|---:|---:|---:|
+| 官方 EMA | 32.07354 | 32.14138 | 29.57983 | 29.64014 | 0.80178910 |
+| HR 微调 | 32.07253 | 32.14119 | 29.57577 | 29.63758 | 0.80198607 |
+| D4 教师蒸馏 | 32.07123 | 32.13338 | 29.57876 | 29.63582 | 0.80168955 |
+
+固定同样本、同可训练层和同步数。Set14 蒸馏单视角比 HR 微调高 0.00299 dB，比官方单视角低 0.00106 dB。加 D4 后蒸馏比官方低 0.00432 dB。 [第 12 轮记录](12-d4-distillation.md)
+
+## 13 · 内区窗口融合
+
+| Set14 配置 | PSNR（dB） | SSIM | 相对官方 D4（dB） |
+|---|---:|---:|---:|
+| 官方 D4 | 29.64014 | 0.80178910 | — |
+| HR 微调 D4 | 29.63758 | 0.80198607 | −0.00256 |
+| 官方内区渐变 | 29.65057 | 0.80192885 | +0.01043 |
+| 双权重内区渐变 | 29.64665 | 0.80199302 | +0.00652 |
+
+两个渐变方案均在 11/14 图上提高 PSNR。增益来自使用已有权重的融合。 [第 13 轮记录](13-region-fusion.md)
 
 ## 记录与复跑
 

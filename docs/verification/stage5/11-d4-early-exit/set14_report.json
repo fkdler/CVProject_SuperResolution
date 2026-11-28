@@ -1,0 +1,385 @@
+{
+  "checkpoint_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+  "validation_sha256": "fd4f2a8f334a177426676d6c18843fc0849bb7d22ab8cca49a8e3822fc824450",
+  "freeze_audit_sha256": "54a957b1441bde0eef019404fcfa8c66659889977606b2b5dc6dfdff891d0aed",
+  "source_sha256": "4dcb823ceacbf7056635cbe3b93449017a3047236cb556c5c92fea3e224afed8",
+  "environment": {
+    "mindspore": "2.7.2",
+    "python": "3.11.10",
+    "machine": "aarch64",
+    "device": "Ascend",
+    "mode": "pynative",
+    "precision": "FP32 / HF32 off",
+    "conv_backend": "matmul_chunked"
+  },
+  "split": "set14",
+  "dataset_manifest_sha256": "dcb9719a0395f617dcb83a08d6ffd11d8bbb6b7577ebbe1b68d1c77cff595e05",
+  "frozen_candidate": "opposite_plus_counterclockwise3",
+  "scope": "full-image",
+  "protocol": {
+    "channel": "BT.601 Y",
+    "crop_border_hr": 4
+  },
+  "quantization": "uint8 before metrics",
+  "complete": true,
+  "timing_scope": "synchronized view forwards shared between groups, excluding fusion and host output",
+  "views_by_mode": {
+    "single": [
+      0
+    ],
+    "opposite_plus_counterclockwise3": [
+      0,
+      3,
+      6
+    ],
+    "rotations4": [
+      0,
+      3,
+      5,
+      6
+    ]
+  },
+  "rows": [
+    {
+      "id": "img_001",
+      "lr_sha256": "443210ded3c07cacf06b5e146bc67dc1133e90bee3ff610ec05d233dbd33789a",
+      "hr_sha256": "457712bbc26ecc5cf27a05676bfa87ffc961072e1528bd91d5d682114d48da0d",
+      "scores": {
+        "single": {
+          "psnr": 23.285171551734027,
+          "ssim": 0.5588437727980433,
+          "view_seconds": 11.40111640188843
+        },
+        "opposite_plus_counterclockwise3": {
+          "psnr": 23.30164840699834,
+          "ssim": 0.559941090572749,
+          "view_seconds": 12.105355827137828
+        },
+        "rotations4": {
+          "psnr": 23.300458915833676,
+          "ssim": 0.559699516143474,
+          "view_seconds": 12.453769266139716
+        }
+      }
+    },
+    {
+      "id": "img_002",
+      "lr_sha256": "8cbedfcdddc1f74e51e0a55d1e1ba69d4f8330f5fbe6f043cf9ed9a4cba3b4fd",
+      "hr_sha256": "40a708d97eaa92dc50c2f6f75f311be9e19ab929461326b09ab762932d55ff44",
+      "scores": {
+        "single": {
+          "psnr": 27.136652832850196,
+          "ssim": 0.7908441534518997,
+          "view_seconds": 0.6211942597292364
+        },
+        "opposite_plus_counterclockwise3": {
+          "psnr": 27.174561730686154,
+          "ssim": 0.7923158437247333,
+          "view_seconds": 1.5910343928262591
+        },
+        "rotations4": {
+          "psnr": 27.171543810195097,
+          "ssim": 0.7921476164800162,
+          "view_seconds": 2.123009457718581
+        }
+      }
+    },
+    {
+      "id": "img_003",
+      "lr_sha256": "c1c3d0d55244256b5f6e6b22dde2c3f22f4bc1147cefc753f49d8dda4d95c7e9",
+      "hr_sha256": "43c69e440a72615c1950247be2d328b61e3e26416e73279b74a93392c6e7c689",
+      "scores": {
+        "single": {
+          "psnr": 25.73800504358755,
+          "ssim": 0.6573740541691057,
+          "view_seconds": 0.33454803517088294
+        },
+        "opposite_plus_counterclockwise3": {
+          "psnr": 25.763217941884516,
+          "ssim": 0.6582561483813092,
+          "view_seconds": 1.0139996004290879
+        },
+        "rotations4": {
+          "psnr": 25.763292366907642,
+          "ssim": 0.6582623816908144,
+          "view_seconds": 1.3576174713671207
+        }
+      }
+    },
+    {
+      "id": "img_004",
+      "lr_sha256": "f769ea1974eca6df9d8dbddfc25c313d0fb58e574cbabdb6fb1194df254d134e",
+      "hr_sha256": "4cfc2896b758d7003df528bd844791e2a65b97b21fa22609831b291e91d53986",
+      "scores": {
+        "single": {
+          "psnr": 26.81977050263862,
+          "ssim": 0.5915680039416584,
+          "view_seconds": 0.4506441578269005
+        },
+        "opposite_plus_counterclockwise3": {
+          "psnr": 26.806038253908866,
+          "ssim": 0.5910335186454896,
+          "view_seconds": 1.0185621152631938
+        },
+        "rotations4": {
+          "psnr": 26.805630049385208,
+          "ssim": 0.5909707477191406,
+          "view_seconds": 1.3630794063210487
+        }
+      }
+    },
+    {
+      "id": "img_005",
+      "lr_sha256": "234e8535710f5b3f3ab28ceb4e2f1f87b69a11eb527b864953383d07cc42aed4",
+      "hr_sha256": "5bf09299d1aa23249ae02e6537753f55185332c66f2fcbe93bcc0980de568c94",
+      "scores": {
+        "single": {
+          "psnr": 24.194780310556254,
+          "ssim": 0.7686392185506025,
+          "view_seconds": 0.44752163672819734
+        },
+        "opposite_plus_counterclockwise3": {
+          "psnr": 24.23696188798655,
+          "ssim": 0.7698841741070426,
+          "view_seconds": 1.0021155518479645
+        },
+        "rotations4": {
+          "psnr": 24.25376640798982,
+          "ssim": 0.7703743867246757,
+          "view_seconds": 1.3383109546266496
+        }
+      }
+    },
+    {
+      "id": "img_006",
+      "lr_sha256": "6034ae7e797fdeef6df3d6f205ba8a3a4d3bb9790e64987b8ba5cfdde55eb13f",
+      "hr_sha256": "3e5dfb51996f2f40549c91250572c41534a7f2e1b6d7bd2c2f340ff217f7b8d6",
+      "scores": {
+        "single": {
+          "psnr": 33.17802358599084,
+          "ssim": 0.8025546515852674,
+          "view_seconds": 0.4457081761211157
+        },
+        "opposite_plus_counterclockwise3": {
+          "psnr": 33.2051814159731,
+          "ssim": 0.8031610388858864,
+          "view_seconds": 1.0076813288033009
+        },
+        "rotations4": {
+          "psnr": 33.211309148540956,
+          "ssim": 0.8032578329713919,
+          "view_seconds": 1.2844438487663865
+        }
+      }
+    },
+    {
+      "id": "img_007",
+      "lr_sha256": "fe3207f4376bbdf32c276a9ed525b24cccc8bcd3e59f93e6a728f04b488cf6bf",
+      "hr_sha256": "40860b285980c1496bc4d5895d31f6fdab3fe437978b241d4d00571e0222b5b4",
+      "scores": {
+        "single": {
+          "psnr": 29.363608274225438,
+          "ssim": 0.8445996176613116,
+          "view_seconds": 0.4966657171025872
+        },
+        "opposite_plus_counterclockwise3": {
+          "psnr": 29.429020896941704,
+          "ssim": 0.846319517873352,
+          "view_seconds": 1.1581538771279156
+        },
+        "rotations4": {
+          "psnr": 29.439625468168646,
+          "ssim": 0.846582622145468,
+          "view_seconds": 1.5664567789062858
+        }
+      }
+    },
+    {
+      "id": "img_008",
+      "lr_sha256": "b07e5b0eff060cbf3887d27fb1d12946f5115e00a531ed3f60772a769ffbb863",
+      "hr_sha256": "d5e2489c2f0255cb37c331da240b46e7bca03b4c1de26347e4d5c648a90f04bc",
+      "scores": {
+        "single": {
+          "psnr": 34.67093061202279,
+          "ssim": 0.9376329236148911,
+          "view_seconds": 0.27105415193364024
+        },
+        "opposite_plus_counterclockwise3": {
+          "psnr": 34.831774505327125,
+          "ssim": 0.9383533897276864,
+          "view_seconds": 0.8328231694176793
+        },
+        "rotations4": {
+          "psnr": 34.83438897489171,
+          "ssim": 0.9383469620174867,
+          "view_seconds": 1.1141634634695947
+        }
+      }
+    },
+    {
+      "id": "img_009",
+      "lr_sha256": "9bcb3b3fb82d7b280f6b95fff8f1f233532a103ea30addf00958e9a7a840148f",
+      "hr_sha256": "3125a99a492f32b2463b2f13f70c59ebf471cba795985a3cf5758a14f8253f1e",
+      "scores": {
+        "single": {
+          "psnr": 33.39837305965697,
+          "ssim": 0.8757684741357815,
+          "view_seconds": 0.3313085432164371
+        },
+        "opposite_plus_counterclockwise3": {
+          "psnr": 33.41103125428802,
+          "ssim": 0.8760502109333451,
+          "view_seconds": 1.0165691692382097
+        },
+        "rotations4": {
+          "psnr": 33.411899221108236,
+          "ssim": 0.8760907946833233,
+          "view_seconds": 1.3545689336024225
+        }
+      }
+    },
+    {
+      "id": "img_010",
+      "lr_sha256": "0af6f38b24c42f368780f91f9507af4cc586117900926896b5073560f54510ae",
+      "hr_sha256": "d677c11654040dc29148d2b89ccb5d583e32a059ecd52e64d4c4d67ce81476ba",
+      "scores": {
+        "single": {
+          "psnr": 27.70998441933481,
+          "ssim": 0.7613792975000518,
+          "view_seconds": 0.3417334780097008
+        },
+        "opposite_plus_counterclockwise3": {
+          "psnr": 27.74222754485899,
+          "ssim": 0.7622107488931401,
+          "view_seconds": 1.0326430518180132
+        },
+        "rotations4": {
+          "psnr": 27.743041872287606,
+          "ssim": 0.7623576548796135,
+          "view_seconds": 1.3693076148629189
+        }
+      }
+    },
+    {
+      "id": "img_011",
+      "lr_sha256": "17f997a05453b562429ab081debfd1e9bef4aa9d1bde834d9bb218536ec39d04",
+      "hr_sha256": "3bc8541d0ce9699f2770fe02702862959d62374d484d661aa4911c1c2a1a70ef",
+      "scores": {
+        "single": {
+          "psnr": 34.95768899832144,
+          "ssim": 0.9562979713841414,
+          "view_seconds": 0.5699561228975654
+        },
+        "opposite_plus_counterclockwise3": {
+          "psnr": 35.06642724065956,
+          "ssim": 0.9567587326016246,
+          "view_seconds": 1.476172179915011
+        },
+        "rotations4": {
+          "psnr": 35.08672222743134,
+          "ssim": 0.9568103881913956,
+          "view_seconds": 1.9611587030813098
+        }
+      }
+    },
+    {
+      "id": "img_012",
+      "lr_sha256": "a7bc5c41d8982eab729266de71244f528b7befc94b65add6e72d1421b13e4cf8",
+      "hr_sha256": "c40805a5ba47d0da5f480858faa078eb8ba28c4e704ce9f6c3f32338a7fb5b63",
+      "scores": {
+        "single": {
+          "psnr": 34.86111096068329,
+          "ssim": 0.8862212028309631,
+          "view_seconds": 0.35454604774713516
+        },
+        "opposite_plus_counterclockwise3": {
+          "psnr": 34.89665412820856,
+          "ssim": 0.8865581386963126,
+          "view_seconds": 1.077535216230899
+        },
+        "rotations4": {
+          "psnr": 34.90047370666645,
+          "ssim": 0.8866340138439501,
+          "view_seconds": 1.4445077641867101
+        }
+      }
+    },
+    {
+      "id": "img_013",
+      "lr_sha256": "82cd44aefdd05d6b82b9e57c2544fd5b958e86c2fa6fe45d8fce0aedec639db0",
+      "hr_sha256": "550a70ae67b871aabb9538ee832f2a2c59b5d39745670859556542ce62c8c042",
+      "scores": {
+        "single": {
+          "psnr": 29.98816041223158,
+          "ssim": 0.977385179993656,
+          "view_seconds": 0.594237461220473
+        },
+        "opposite_plus_counterclockwise3": {
+          "psnr": 30.02206402952233,
+          "ssim": 0.9781621271955359,
+          "view_seconds": 1.5113823842257261
+        },
+        "rotations4": {
+          "psnr": 30.058921443280493,
+          "ssim": 0.9785123579074907,
+          "view_seconds": 2.0155701613985
+        }
+      }
+    },
+    {
+      "id": "img_014",
+      "lr_sha256": "77046fe97858add23277b2b4b591c9d0d770da577028dd927c4937319396d4f0",
+      "hr_sha256": "501f3e84fd699fc0fb47a425b19e7b5e0207107fe242d03627d4781cd8a26282",
+      "scores": {
+        "single": {
+          "psnr": 28.81529914636683,
+          "ssim": 0.8032391924571897,
+          "view_seconds": 0.5253469250164926
+        },
+        "opposite_plus_counterclockwise3": {
+          "psnr": 28.89454933105644,
+          "ssim": 0.8041815785265028,
+          "view_seconds": 1.2634084331803024
+        },
+        "rotations4": {
+          "psnr": 28.905725106453385,
+          "ssim": 0.80422159234455,
+          "view_seconds": 1.6879581208340824
+        }
+      }
+    }
+  ],
+  "modes": {
+    "single": {
+      "forward_count": 1,
+      "average": {
+        "psnr": 29.57982569358576,
+        "ssim": 0.8008819795767546
+      },
+      "gain_db": 0.0,
+      "improved_images": 0,
+      "sum_of_view_seconds": 17.185581114608794
+    },
+    "opposite_plus_counterclockwise3": {
+      "forward_count": 3,
+      "average": {
+        "psnr": 29.627239897735734,
+        "ssim": 0.8016561613403363
+      },
+      "gain_db": 0.047414204149973216,
+      "improved_images": 13,
+      "sum_of_view_seconds": 27.10743629746139
+    },
+    "rotations4": {
+      "forward_count": 4,
+      "average": {
+        "psnr": 29.634771337081446,
+        "ssim": 0.8017334905530564
+      },
+      "gain_db": 0.05494564349568825,
+      "improved_images": 13,
+      "sum_of_view_seconds": 32.43392194528133
+    }
+  },
+  "allocator_peak_bytes_shared_run": 1497858048
+}

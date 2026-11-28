@@ -1,0 +1,28 @@
+{
+  "controls_vs_round12": {
+    "div2k-valid": {
+      "official_d4": {
+        "psnr": 0.0,
+        "ssim": 0.0
+      },
+      "hr_d4": {
+        "psnr": 0.0,
+        "ssim": 0.0
+      }
+    },
+    "set14": {
+      "official_d4": {
+        "psnr": 0.0,
+        "ssim": 0.0
+      },
+      "hr_d4": {
+        "psnr": 0.0,
+        "ssim": 0.0
+      }
+    }
+  },
+  "frozen_winners": {
+    "psnr": "taper_16_48",
+    "ssim": "midpoint_taper_16_48"
+  }
+}

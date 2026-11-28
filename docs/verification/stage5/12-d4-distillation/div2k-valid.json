@@ -1,0 +1,151 @@
+{
+  "identity": {
+    "pretrained_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+    "dataset_manifest_sha256": "9654b00c1381888c20736fc8bc0559588db86ef93306a6e94e971168f98c5cd8",
+    "plan_sha256": "32d1dda3cfb481d1353433004b9a93cb44040c682032af6c86542bad5f99054d",
+    "source_sha256": {
+      "src/drct_ms/__init__.py": "0e834a505f961e124c5b25b0cebee59e819037fa768e7e9f34794272cd5e7c55",
+      "src/drct_ms/back_projection.py": "a0041ce69b688beb5fbafef4a10c2b5ad468efdaa82c078b76e770c2af89fcb1",
+      "src/drct_ms/checkpoint.py": "7eb3f757550bdd1fee5f4a5203c69f53f21f9e1f4e0fcf910c8f1a140786ea7f",
+      "src/drct_ms/evaluation.py": "6978b749cdd02df9e7c18fbb1626bac0ffa0c6124b23c30dc9994decc8854944",
+      "src/drct_ms/models/__init__.py": "81c3d471a5dbf0bf3ff2bf1a5f647c5389e226016a563f156aba31f44a20c125",
+      "src/drct_ms/models/convolution.py": "56ecc9b382e5c9f1b2a9b74d6e15f4f8625ba4a8639d6af72ade53b0b192f7fb",
+      "src/drct_ms/models/drct.py": "457ce93f9e243a2750fcbc4e779b77c8980eb29d6ea2dd22b93801c1fec3e4d7",
+      "src/drct_ms/models/feature_adapter.py": "4d01bebaee1043aba6ac78d9b0e48df39095e1a584af5bdbe3d0e5e58ce49ea6",
+      "src/drct_ms/models/geometry.py": "6da312794ca75c657d0d88636add860d4f2249936ca841a64c94214e1e9c13ba",
+      "src/drct_ms/models/patch_adapter.py": "0e385a3bc6be11f0457df9b5ed53d4d47d6a29d0e98ccb6fe4e20545bdf5f764",
+      "src/drct_ms/models/pointwise_retrieval.py": "101a0ceb04d431d93c97e4425bae5772669b3bde30232cf554ed4d1509a6c3d7",
+      "src/drct_ms/models/primitives.py": "81894e18f188c8111db82c91a7c21322b0164077682466d5c560d11e85550177",
+      "src/drct_ms/phase_ensemble.py": "6dcc34ff3f5d11eb22dcf3290567df0914602179402add7c2e632ab358c1c157",
+      "src/drct_ms/readout_calibration.py": "a7268eb449b8041958917be1d9a3d608ebd99971932f19f1fccbc3571ef6084d",
+      "src/drct_ms/runtime.py": "1d374a0cdf808136b1b5d271c075713fc88e3c8e6039e1fcd9336ed6a68ebae0",
+      "src/drct_ms/self_ensemble.py": "6123284e41b36727d440b18ef7d1a5acf80b3eb0c2d25dacb35b1bd0bcea1237",
+      "src/drct_ms/training.py": "c1c16c0f0a93577f27f36d47404bdfe11bc7ec976e9ca9f0eb0f3717f44e1f5c",
+      "src/drct_ms/training_data.py": "f7485a080ed745a9f9f0a6fec62232d3c8a95108925d91db80f6fa5a38b44f20",
+      "tools/experiment.py": "bfdfe31965b4a099b66c52931ba5a4d77c900bf1fe7b952587f5cf0af2c7e8c0",
+      "tools/experiment_data.py": "e09f0aa7d906038e2a0c5802211cdf627182d6fa9372fc28df348b37d54710d7",
+      "tools/study_d4_distillation.py": "23b99204a195f0111100191203c909f5365b9bf5965642b6e2d5ded95a48b746",
+      "tools/study_d4_view_budget.py": "ccf9a5f2490435d61c7063387ea38fa379b5af1a62b7cbe4555bffac89304ec6"
+    }
+  },
+  "split": "div2k-valid",
+  "protocol": {
+    "channel": "BT.601 Y",
+    "crop_border_hr": 4
+  },
+  "images": 8,
+  "evaluation_manifest_sha256": "9654b00c1381888c20736fc8bc0559588db86ef93306a6e94e971168f98c5cd8",
+  "checkpoints": {
+    "official": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+    "hr": "de7d98b7b9807cebed05b65297739c63a34061ff15ce17bcd86a75ecfd112c6c",
+    "distilled": "cab4e217a95c699071f53e176dfb851cf0086aab748df719f833ee7173d72f03"
+  },
+  "report_sha256": {
+    "official": "e18b1383a791b7234fd2e0668927312861def4e08801f3889b25bf5db99d6bc4",
+    "hr": "a23f658f1ca57a07bab66923827953631c47fbeb4a5cc34f2e647e8dd7561e09",
+    "distilled": "c41220e8381bd39b76e24ca806c6aa2127952c475dc32ffa9a1a49f48878795a"
+  },
+  "averages": {
+    "official": {
+      "single": {
+        "psnr": 32.07353761951037,
+        "ssim": 0.9005994313044233
+      },
+      "d4": {
+        "psnr": 32.141381885487945,
+        "ssim": 0.9013050752143664
+      }
+    },
+    "hr": {
+      "single": {
+        "psnr": 32.07253150449197,
+        "ssim": 0.900706805139715
+      },
+      "d4": {
+        "psnr": 32.14118717338094,
+        "ssim": 0.9014246532558383
+      }
+    },
+    "distilled": {
+      "single": {
+        "psnr": 32.071230575363835,
+        "ssim": 0.9005431065330528
+      },
+      "d4": {
+        "psnr": 32.13337903737109,
+        "ssim": 0.9011922352527832
+      }
+    }
+  },
+  "paired": {
+    "single": {
+      "hr_vs_official": {
+        "psnr_delta_db": -0.0010061150183950929,
+        "ssim_delta": 0.00010737383529171862,
+        "psnr_improved_images": 2,
+        "range_db": [
+          -0.004878698949404736,
+          0.00884419968531347
+        ]
+      },
+      "distilled_vs_hr": {
+        "psnr_delta_db": -0.0013009291281367297,
+        "ssim_delta": -0.00016369860666221037,
+        "psnr_improved_images": 4,
+        "range_db": [
+          -0.013897641390116178,
+          0.0045021091134920255
+        ]
+      },
+      "distilled_vs_official": {
+        "psnr_delta_db": -0.0023070441465318225,
+        "ssim_delta": -5.6324771370491744e-05,
+        "psnr_improved_images": 2,
+        "range_db": [
+          -0.01222497163492875,
+          0.006368321736154314
+        ]
+      }
+    },
+    "d4": {
+      "hr_vs_official": {
+        "psnr_delta_db": -0.00019471210700094943,
+        "ssim_delta": 0.00011957804147194606,
+        "psnr_improved_images": 2,
+        "range_db": [
+          -0.006735594788764843,
+          0.0127338435450568
+        ]
+      },
+      "distilled_vs_hr": {
+        "psnr_delta_db": -0.007808136009848976,
+        "ssim_delta": -0.00023241800305516536,
+        "psnr_improved_images": 2,
+        "range_db": [
+          -0.033190598341256816,
+          0.0017657310070617882
+        ]
+      },
+      "distilled_vs_official": {
+        "psnr_delta_db": -0.008002848116849925,
+        "ssim_delta": -0.0001128399615832193,
+        "psnr_improved_images": 0,
+        "range_db": [
+          -0.020456754796200016,
+          -0.0005703454283612075
+        ]
+      }
+    }
+  },
+  "same_sampler": true,
+  "finite_update_count": {
+    "hr": 128,
+    "distilled": 128
+  },
+  "train_wall_seconds": {
+    "hr": 443.6333116386086,
+    "distilled": 305.9734603408724
+  },
+  "teacher_forward_count": 1024,
+  "teacher_wall_seconds": 253.7404050156474
+}
