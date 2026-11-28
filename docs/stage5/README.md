@@ -1,6 +1,6 @@
 # Stage5 改进与消融总览
 
-截至 2026-11-28，已完成原版短训基线、01–13 轮实验及原有 21 个固定条件的 Set14 补测。当前优先提高测试集上的绝对画质。第 13 轮的**官方内区渐变在 Set14 达到 29.65057 dB / 0.80192885**，PSNR 最高。双权重渐变达到 **29.64665 dB / 0.80199302**，SSIM 最高。两组均由 DIV2K 分别按目标指标选定后冻结测试。 [Set14 补测](set14-frozen-comparison.md) · [内区窗口融合](13-region-fusion.md)
+已完成原版短训基线、01–15 轮实验及原有 21 个固定条件的 Set14 补测。当前优先提高测试集上的绝对画质。第 14 轮四起点归一化在 Set14 达到 **29.65427 dB / 0.80201529**，PSNR 最高。双权重四起点归一化达到 **29.65050 dB / 0.80206552**，SSIM 最高。两组均在 DIV2K 按对应指标选定后冻结测试。 [Set14 补测](set14-frozen-comparison.md) · [正交窗口起点](14-multi-origin-fusion.md)
 
 ## 方法与证据索引
 
@@ -20,11 +20,15 @@
 | [11 · 预测分歧与两至四视角切换](11-d4-early-exit.md) | 自适应未达门槛，固定 0°、180°、逆时针 90° 通过 DIV2K 验证并完成 Set14 冻结测试和独立稳态测速 | [DIV2K](../verification/stage5/11-d4-early-exit/validation.json) · [Set14](../verification/stage5/11-d4-early-exit/set14_report.json) · [测速](../verification/stage5/11-d4-early-exit/followup_audit.json) |
 | [12 · D4 教师蒸馏的整网微调对照](12-d4-distillation.md) | 两组 128 步配对微调及冻结测试完成。官方 D4 保持最高 PSNR，HR 微调加 D4 提高 SSIM | [DIV2K](../verification/stage5/12-d4-distillation/div2k-valid.json) · [Set14](../verification/stage5/12-d4-distillation/set14.json) |
 | [13 · 内区窗口融合与双权重预测融合](13-region-fusion.md) | 官方渐变刷新 Set14 PSNR，双权重渐变刷新 SSIM，两组分别通过 DIV2K 冻结 | [DIV2K](../verification/stage5/13-region-fusion/div2k-valid.json) · [Set14](../verification/stage5/13-region-fusion/set14.json) |
+| [14 · 正交窗口起点与按轴渐变](14-multi-origin-fusion.md) | 九个新配置及四个对照完成 DIV2K 评测。冻结的四起点归一化和双权重归一化分别刷新 Set14 PSNR 和 SSIM | [DIV2K](../verification/stage5/14-multi-origin-fusion/div2k-valid.json) · [Set14](../verification/stage5/14-multi-origin-fusion/set14.json) |
+| [15 · 亮度重建损失短训对照](15-luminance-objective.md) | 128 步配对训练及冻结测试完成。Set14 PSNR 高于同预算 RGB L1 对照，低于官方 EMA | [训练](../verification/stage5/15-luminance-objective/training.json) · [DIV2K](../verification/stage5/15-luminance-objective/div2k-valid.json) · [Set14](../verification/stage5/15-luminance-objective/set14.json) |
 | [Set14 已有方案补测](set14-frozen-comparison.md) | 21 个固定条件均完成 14 张全图评测，历史单视角与 D4 逐图一致 | [汇总 JSON](../verification/stage5/set14-frozen-comparison/summary.json) · [逐图 CSV](../verification/stage5/set14-frozen-comparison/per_image.csv) |
 
 ## 共用基线与评测口径
 
 整网结果来自 ModelArts 上的 Ascend 910B4、MindSpore 2.7.2、CANN 8.5.2，采用 PYNATIVE FP32 并关闭 HF32。各轮以官方 `params_ema` 转换权重为起点。全图画质采用 uint8 量化、BT.601 Y、HR 每边裁 4 像素，按图等权平均。DIV2K 固定 32 张训练图和 8 张验证图，Set14 用于固定方案的测试和补测。各轮增量以同轮对照为参照。第 09 轮的原始预实验采用训练拆分的裁剪和连续亮度指标。 [数据选取](../../configs/div2k_baseline_selection.json) · [Stage3 基线](../verification/stage3.md)
+
+表中约 32 dB 的全图 PSNR 对应 DIV2K 八图均值，约 29.6 dB 对应 Set14 十四图均值。比较增量时使用同一数据集和评测协议。
 
 | 原版短训对照（DIV2K 验证 8 图） | 平均 PSNR（dB） | 平均 SSIM |
 |---|---:|---:|
@@ -154,14 +158,49 @@ D4 在两套数据上均达到平均 PSNR 至少提高 0.05 dB、平均 SSIM 持
 
 ## 13 · 内区窗口融合
 
-| Set14 配置 | PSNR（dB） | SSIM | 相对官方 D4（dB） |
-|---|---:|---:|---:|
-| 官方 D4 | 29.64014 | 0.80178910 | — |
-| HR 微调 D4 | 29.63758 | 0.80198607 | −0.00256 |
-| 官方内区渐变 | 29.65057 | 0.80192885 | +0.01043 |
-| 双权重内区渐变 | 29.64665 | 0.80199302 | +0.00652 |
+| 配置 | DIV2K PSNR（dB） | DIV2K SSIM | Set14 PSNR（dB） | Set14 SSIM |
+|---|---:|---:|---:|---:|
+| 官方 D4 | 32.14138 | 0.90130508 | 29.64014 | 0.80178910 |
+| HR 微调 D4 | 32.14119 | 0.90142465 | 29.63758 | 0.80198607 |
+| 双权重均值 | 32.14183 | 0.90136914 | — | — |
+| 双起点等权 | 32.14957 | 0.90137646 | — | — |
+| 官方渐变 16／48 | **32.14994** | 0.90140420 | **29.65057** | 0.80192885 |
+| 双权重渐变 16／48 | 32.14876 | **0.90144591** | 29.64665 | **0.80199302** |
+| 官方渐变 32／64 | 32.14970 | 0.90140328 | — | — |
+| 双权重渐变 32／64 | 32.14854 | 0.90144458 | — | — |
 
-两个渐变方案均在 11/14 图上提高 PSNR。增益来自使用已有权重的融合。 [第 13 轮记录](13-region-fusion.md)
+破折号对应留在 DIV2K 的配置。两个冻结方案在 Set14 均有 11/14 图超过官方 D4 的 PSNR，平均分别提高 0.01043 dB 和 0.00652 dB。 [第 13 轮记录](13-region-fusion.md)
+
+## 14 · 正交窗口起点与按轴渐变
+
+| 新配置 | 每图前向 | DIV2K PSNR（dB） | DIV2K SSIM | Set14 PSNR（dB） | Set14 SSIM |
+|---|---:|---:|---:|---:|---:|
+| 水平半窗渐变 | 16 | 32.15130 | 0.90138739 | — | — |
+| 垂直半窗渐变 | 16 | 32.15046 | 0.90140837 | — | — |
+| 四起点等权 | 32 | 32.15516 | 0.90142439 | — | — |
+| 四起点统一渐变 | 32 | 32.15509 | 0.90145005 | — | — |
+| 四起点按轴渐变 | 32 | 32.15554 | 0.90145124 | — | — |
+| 四起点按轴归一化 | 32 | **32.15570** | 0.90144883 | **29.65427** | 0.80201529 |
+| 双权重四起点统一渐变 | 40 | 32.15279 | 0.90148323 | — | — |
+| 双权重四起点按轴渐变 | 40 | 32.15307 | 0.90148460 | — | — |
+| 双权重四起点按轴归一化 | 40 | 32.15329 | **0.90148470** | 29.65050 | **0.80206552** |
+
+破折号对应留在 DIV2K 的配置。冻结测试同时复跑了上节四个对照，逐图指标完全一致。相对第 13 轮各自的最高值，新方案使 Set14 PSNR 提高 0.00370 dB、SSIM 提高 0.00007250，对应 10/14 和 13/14 张图提高。 [第 14 轮记录](14-multi-origin-fusion.md) · [对照审计](../verification/stage5/14-multi-origin-fusion/audit.json)
+
+## 15 · 亮度重建损失短训对照
+
+| 权重与推理配置 | DIV2K PSNR（dB） | DIV2K SSIM | Set14 PSNR（dB） | Set14 SSIM |
+|---|---:|---:|---:|---:|
+| 官方 EMA，单视角 | 32.07354 | 0.90059943 | 29.57983 | 0.80088198 |
+| 官方 EMA，D4 | 32.14138 | 0.90130508 | 29.64014 | 0.80178910 |
+| 第 12 轮 RGB L1，单视角 | 32.07253 | 0.90070681 | 29.57577 | 0.80106669 |
+| 第 12 轮 RGB L1，D4 | 32.14119 | 0.90142465 | 29.63758 | 0.80198607 |
+| RGB L1 + 亮度项，单视角 | 32.07258 | 0.90066849 | 29.57758 | 0.80101057 |
+| RGB L1 + 亮度项，D4 | 32.14033 | 0.90137722 | 29.63846 | 0.80192870 |
+
+Set14 上亮度项的单视角和 D4 PSNR 比 RGB L1 微调分别高 0.00181 dB 和 0.00088 dB，比官方低 0.00225 dB 和 0.00167 dB。两项 Set14 最高值仍来自第 14 轮的四起点方案。 [第 15 轮记录](15-luminance-objective.md)
+
+另在 32 个 DIV2K 验证裁剪上用官方 EMA 比较三种输入。只输入中心 LR64、LR96 加反射邻域、LR96 加真实邻域的中心 PSNR 分别为 34.61907、34.50724、34.70239 dB。真实邻域相对同尺寸反射在 31/32 个裁剪提高。下一轮优先用等尺寸和相同中心监督，配对验证真实邻域能否带来整图收益。 [裁剪上下文预诊断](15-luminance-objective.md#裁剪上下文预诊断)
 
 ## 记录与复跑
 
