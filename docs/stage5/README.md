@@ -1,6 +1,6 @@
 # Stage5 改进与消融总览
 
-已完成原版短训基线、01–16 轮实验及原有 21 个固定条件的 Set14 补测。当前优先提高测试集上的绝对画质。第 14 轮四起点归一化在 Set14 达到 **29.65427 dB / 0.80201529**，PSNR 最高。双权重四起点归一化达到 **29.65050 dB / 0.80206552**，SSIM 最高。两组均在 DIV2K 按对应指标选定后冻结测试。 [Set14 补测](set14-frozen-comparison.md) · [正交窗口起点](14-multi-origin-fusion.md)
+已完成原版短训基线、01–17 轮实验及原有 21 个固定条件的 Set14 补测。当前优先提高测试集上的绝对画质。第 14 轮官方四起点在 Set14 达到 **29.65427 dB / 0.80201529**，PSNR 最高。第 17 轮真实邻域双权重融合达到 **29.65079 dB / 0.80209489**，SSIM 最高。两组均先在 DIV2K 验证，再冻结到 Set14。 [Set14 补测](set14-frozen-comparison.md) · [四起点归一化](14-multi-origin-fusion.md) · [等预算融合替换](17-neighborhood-fusion.md)
 
 ## 方法与证据索引
 
@@ -23,6 +23,7 @@
 | [14 · 正交窗口起点与按轴渐变](14-multi-origin-fusion.md) | 九个新配置及四个对照完成 DIV2K 评测。冻结的四起点归一化和双权重归一化分别刷新 Set14 PSNR 和 SSIM | [DIV2K](../verification/stage5/14-multi-origin-fusion/div2k-valid.json) · [Set14](../verification/stage5/14-multi-origin-fusion/set14.json) |
 | [15 · 亮度重建损失短训对照](15-luminance-objective.md) | 128 步配对训练及冻结测试完成。Set14 PSNR 高于同预算 RGB L1 对照，低于官方 EMA | [训练](../verification/stage5/15-luminance-objective/training.json) · [DIV2K](../verification/stage5/15-luminance-objective/div2k-valid.json) · [Set14](../verification/stage5/15-luminance-objective/set14.json) |
 | [16 · 真实邻域训练对照](16-real-neighborhood.md) | 固定 LR96 与中心 HR256 的两组 128 步训练完成。真实邻域 D4 提高 Set14 SSIM，PSNR 低于官方 D4 | [DIV2K](../verification/stage5/16-real-neighborhood/div2k-valid.json) · [Set14](../verification/stage5/16-real-neighborhood/set14.json) |
+| [17 · 等预算的邻域权重融合替换](17-neighborhood-fusion.md) | 新旧融合均为每图 40 次前向。真实邻域融合刷新 Set14 SSIM，14/14 图高于同预算旧融合 | [DIV2K](../verification/stage5/17-neighborhood-fusion/div2k-valid.json) · [Set14](../verification/stage5/17-neighborhood-fusion/set14.json) |
 | [Set14 已有方案补测](set14-frozen-comparison.md) | 21 个固定条件均完成 14 张全图评测，历史单视角与 D4 逐图一致 | [汇总 JSON](../verification/stage5/set14-frozen-comparison/summary.json) · [逐图 CSV](../verification/stage5/set14-frozen-comparison/per_image.csv) |
 
 ## 共用基线与评测口径
@@ -214,7 +215,17 @@ Set14 上亮度项的单视角和 D4 PSNR 比 RGB L1 微调分别高 0.00181 dB 
 | 真实邻域，单视角 | 32.07192 | 0.90073720 | 29.57509514 | 0.80110470 |
 | 真实邻域，D4 | 32.14110 | 0.90146076 | 29.63789 | **0.80204000** |
 
-两组训练的 128 对中心样本和目标逐项一致。Set14 上，真实邻域 D4 相对反射组提高 0.00270 dB 和 0.00051705 SSIM。相对官方 D4，SSIM 提高 0.00025090，PSNR 低 0.00225 dB。第 14 轮的两项绝对最高值仍保留。 [第 16 轮记录](16-real-neighborhood.md)
+两组训练的 128 对中心样本和目标逐项一致。Set14 上，真实邻域 D4 相对反射组提高 0.00270 dB 和 0.00051705 SSIM。相对官方 D4，SSIM 提高 0.00025090，PSNR 低 0.00225 dB。该轮两项指标均低于第 14 轮的最高值。 [第 16 轮记录](16-real-neighborhood.md)
+
+## 17 · 等预算的邻域权重融合替换
+
+| 预测配置 | 每图前向次数 | DIV2K PSNR（dB） | DIV2K SSIM | Set14 PSNR（dB） | Set14 SSIM |
+|---|---:|---:|---:|---:|---:|
+| 官方四起点 | 32 | **32.15570** | 0.90144883 | **29.65427** | 0.80201529 |
+| 官方四起点 + 普通 HR EMA D4 | 40 | 32.15329 | 0.90148470 | 29.65050 | 0.80206552 |
+| 官方四起点 + 真实邻域 EMA D4 | 40 | 32.15337 | **0.90150293** | 29.65079 | **0.80209489** |
+
+新融合相对同预算旧融合在 DIV2K 和 Set14 的 SSIM 分别提高 0.00001823 和 0.00002937，分别有 8/8 和 14/14 图提高。Set14 PSNR 平均提高 0.00029978 dB，官方四起点保持最高 PSNR。两套数据上的五个历史对照均逐图精确复现。 [第 17 轮记录](17-neighborhood-fusion.md)
 
 ## 记录与复跑
 
