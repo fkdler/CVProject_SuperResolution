@@ -1,0 +1,295 @@
+{
+  "matched_batches": 1000,
+  "matched_sample_hashes": 4000,
+  "batch_trace_sha256": "837862b7d93279ab6554ae2c7e999f422f0b9709b20dcfe2531e180adf59243e",
+  "train_image_count": 800,
+  "validation_image_count": 8,
+  "training_started": "2026-11-30T19:39:52+08:00",
+  "evaluation_finished": "2026-11-30T20:38:01+08:00",
+  "training": {
+    "baseline": {
+      "identity": {
+        "dataset_manifest_sha256": "d1992c960188f3ee0f9d6552438d1b8a51b9be6b26c22047c96cdee5f9c04642",
+        "pretrained_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+        "model_config": {
+          "upscale": 4,
+          "in_chans": 3,
+          "img_size": 64,
+          "patch_size": 1,
+          "window_size": 16,
+          "img_range": 1.0,
+          "depths": [
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+          ],
+          "embed_dim": 180,
+          "num_heads": [
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+          ],
+          "gc": 32,
+          "mlp_ratio": 2,
+          "qkv_bias": true,
+          "drop_rate": 0.0,
+          "attn_drop_rate": 0.0,
+          "drop_path_rate": 0.1,
+          "ape": false,
+          "patch_norm": true,
+          "upsampler": "pixelshuffle",
+          "resi_connection": "1conv"
+        },
+        "conv_backend": "matmul",
+        "total_steps": 1000,
+        "source_sha256": {
+          "src/drct_ms/__init__.py": "0e834a505f961e124c5b25b0cebee59e819037fa768e7e9f34794272cd5e7c55",
+          "src/drct_ms/back_projection.py": "a0041ce69b688beb5fbafef4a10c2b5ad468efdaa82c078b76e770c2af89fcb1",
+          "src/drct_ms/checkpoint.py": "7eb3f757550bdd1fee5f4a5203c69f53f21f9e1f4e0fcf910c8f1a140786ea7f",
+          "src/drct_ms/evaluation.py": "6978b749cdd02df9e7c18fbb1626bac0ffa0c6124b23c30dc9994decc8854944",
+          "src/drct_ms/models/__init__.py": "81c3d471a5dbf0bf3ff2bf1a5f647c5389e226016a563f156aba31f44a20c125",
+          "src/drct_ms/models/convolution.py": "56ecc9b382e5c9f1b2a9b74d6e15f4f8625ba4a8639d6af72ade53b0b192f7fb",
+          "src/drct_ms/models/drct.py": "816ad97a50b5223900faf79539de529bd8c763a107b9271b5ea9c8540ef1b12e",
+          "src/drct_ms/models/feature_adapter.py": "4d01bebaee1043aba6ac78d9b0e48df39095e1a584af5bdbe3d0e5e58ce49ea6",
+          "src/drct_ms/models/geometry.py": "6da312794ca75c657d0d88636add860d4f2249936ca841a64c94214e1e9c13ba",
+          "src/drct_ms/models/patch_adapter.py": "0e385a3bc6be11f0457df9b5ed53d4d47d6a29d0e98ccb6fe4e20545bdf5f764",
+          "src/drct_ms/models/pointwise_retrieval.py": "101a0ceb04d431d93c97e4425bae5772669b3bde30232cf554ed4d1509a6c3d7",
+          "src/drct_ms/models/primitives.py": "81894e18f188c8111db82c91a7c21322b0164077682466d5c560d11e85550177",
+          "src/drct_ms/phase_ensemble.py": "6dcc34ff3f5d11eb22dcf3290567df0914602179402add7c2e632ab358c1c157",
+          "src/drct_ms/readout_calibration.py": "a7268eb449b8041958917be1d9a3d608ebd99971932f19f1fccbc3571ef6084d",
+          "src/drct_ms/runtime.py": "1d374a0cdf808136b1b5d271c075713fc88e3c8e6039e1fcd9336ed6a68ebae0",
+          "src/drct_ms/self_ensemble.py": "6123284e41b36727d440b18ef7d1a5acf80b3eb0c2d25dacb35b1bd0bcea1237",
+          "src/drct_ms/training.py": "c1c16c0f0a93577f27f36d47404bdfe11bc7ec976e9ca9f0eb0f3717f44e1f5c",
+          "src/drct_ms/training_data.py": "f7485a080ed745a9f9f0a6fec62232d3c8a95108925d91db80f6fa5a38b44f20",
+          "tools/experiment.py": "2d49d415357df3a472211f2cb6aaf15ead0476d9f36a7f6e925d5946c4eb3916",
+          "tools/experiment_data.py": "e09f0aa7d906038e2a0c5802211cdf627182d6fa9372fc28df348b37d54710d7"
+        }
+      },
+      "optimizer_updates": 1000,
+      "crops_seen": 4000,
+      "all_gradients_finite": true,
+      "resumed_state_tensors": 3667,
+      "training_loop_seconds": 2975.3093465289985,
+      "mean_steady_step_seconds": 2.77976211639477,
+      "training_peak_allocated_bytes": 22545141760,
+      "training_peak_reserved_bytes": 24989663232,
+      "ema_sha256": "a7130778b0cf9b0d68769538aa36aa75e2df058c29bf5a6775c1115e2c1a551e"
+    },
+    "candidate": {
+      "identity": {
+        "dataset_manifest_sha256": "d1992c960188f3ee0f9d6552438d1b8a51b9be6b26c22047c96cdee5f9c04642",
+        "pretrained_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+        "model_config": {
+          "upscale": 4,
+          "in_chans": 3,
+          "img_size": 64,
+          "patch_size": 1,
+          "window_size": 16,
+          "img_range": 1.0,
+          "depths": [
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+          ],
+          "embed_dim": 180,
+          "num_heads": [
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+          ],
+          "gc": 32,
+          "mlp_ratio": 2,
+          "qkv_bias": true,
+          "drop_rate": 0.0,
+          "attn_drop_rate": 0.0,
+          "drop_path_rate": 0.1,
+          "ape": false,
+          "patch_norm": true,
+          "upsampler": "pixelshuffle",
+          "resi_connection": "1conv",
+          "head_origins": "half_shift"
+        },
+        "conv_backend": "matmul",
+        "total_steps": 1000,
+        "source_sha256": {
+          "src/drct_ms/__init__.py": "0e834a505f961e124c5b25b0cebee59e819037fa768e7e9f34794272cd5e7c55",
+          "src/drct_ms/back_projection.py": "a0041ce69b688beb5fbafef4a10c2b5ad468efdaa82c078b76e770c2af89fcb1",
+          "src/drct_ms/checkpoint.py": "7eb3f757550bdd1fee5f4a5203c69f53f21f9e1f4e0fcf910c8f1a140786ea7f",
+          "src/drct_ms/evaluation.py": "6978b749cdd02df9e7c18fbb1626bac0ffa0c6124b23c30dc9994decc8854944",
+          "src/drct_ms/models/__init__.py": "81c3d471a5dbf0bf3ff2bf1a5f647c5389e226016a563f156aba31f44a20c125",
+          "src/drct_ms/models/convolution.py": "56ecc9b382e5c9f1b2a9b74d6e15f4f8625ba4a8639d6af72ade53b0b192f7fb",
+          "src/drct_ms/models/drct.py": "816ad97a50b5223900faf79539de529bd8c763a107b9271b5ea9c8540ef1b12e",
+          "src/drct_ms/models/feature_adapter.py": "4d01bebaee1043aba6ac78d9b0e48df39095e1a584af5bdbe3d0e5e58ce49ea6",
+          "src/drct_ms/models/geometry.py": "6da312794ca75c657d0d88636add860d4f2249936ca841a64c94214e1e9c13ba",
+          "src/drct_ms/models/patch_adapter.py": "0e385a3bc6be11f0457df9b5ed53d4d47d6a29d0e98ccb6fe4e20545bdf5f764",
+          "src/drct_ms/models/pointwise_retrieval.py": "101a0ceb04d431d93c97e4425bae5772669b3bde30232cf554ed4d1509a6c3d7",
+          "src/drct_ms/models/primitives.py": "81894e18f188c8111db82c91a7c21322b0164077682466d5c560d11e85550177",
+          "src/drct_ms/phase_ensemble.py": "6dcc34ff3f5d11eb22dcf3290567df0914602179402add7c2e632ab358c1c157",
+          "src/drct_ms/readout_calibration.py": "a7268eb449b8041958917be1d9a3d608ebd99971932f19f1fccbc3571ef6084d",
+          "src/drct_ms/runtime.py": "1d374a0cdf808136b1b5d271c075713fc88e3c8e6039e1fcd9336ed6a68ebae0",
+          "src/drct_ms/self_ensemble.py": "6123284e41b36727d440b18ef7d1a5acf80b3eb0c2d25dacb35b1bd0bcea1237",
+          "src/drct_ms/training.py": "c1c16c0f0a93577f27f36d47404bdfe11bc7ec976e9ca9f0eb0f3717f44e1f5c",
+          "src/drct_ms/training_data.py": "f7485a080ed745a9f9f0a6fec62232d3c8a95108925d91db80f6fa5a38b44f20",
+          "tools/experiment.py": "2d49d415357df3a472211f2cb6aaf15ead0476d9f36a7f6e925d5946c4eb3916",
+          "tools/experiment_data.py": "e09f0aa7d906038e2a0c5802211cdf627182d6fa9372fc28df348b37d54710d7"
+        }
+      },
+      "optimizer_updates": 1000,
+      "crops_seen": 4000,
+      "all_gradients_finite": true,
+      "resumed_state_tensors": 3667,
+      "training_loop_seconds": 3197.616977501999,
+      "mean_steady_step_seconds": 2.9948610370380915,
+      "training_peak_allocated_bytes": 22545266688,
+      "training_peak_reserved_bytes": 25560088576,
+      "ema_sha256": "b15ab4a3fc327f3a7934812006dcb124f5b5b57cc7932d5aa2ec7c495f676a6e"
+    }
+  },
+  "scores": {
+    "baseline": {
+      "psnr": 32.07249145779403,
+      "ssim": 0.9007063425238274
+    },
+    "candidate": {
+      "psnr": 31.921835569725605,
+      "ssim": 0.8987623762166458
+    },
+    "official": {
+      "psnr": 32.07353761951037,
+      "ssim": 0.9005994313044233
+    }
+  },
+  "candidate_minus": {
+    "official": {
+      "mean_psnr_db": -0.1517020497847641,
+      "mean_ssim": -0.001837055087777581,
+      "improved_images": 0,
+      "per_image": [
+        {
+          "id": "0801",
+          "psnr_db": -0.06754625484776611,
+          "ssim": -0.0011314534624149442
+        },
+        {
+          "id": "0814",
+          "psnr_db": -0.11055533361278691,
+          "ssim": -0.0014155874323588113
+        },
+        {
+          "id": "0827",
+          "psnr_db": -0.29732363732687617,
+          "ssim": -0.0026595998755603034
+        },
+        {
+          "id": "0840",
+          "psnr_db": -0.09080925353659453,
+          "ssim": -0.0021727463438857564
+        },
+        {
+          "id": "0853",
+          "psnr_db": -0.10753241111854805,
+          "ssim": -0.0004861908060654896
+        },
+        {
+          "id": "0866",
+          "psnr_db": -0.02733996340280953,
+          "ssim": -0.0007218038406402449
+        },
+        {
+          "id": "0879",
+          "psnr_db": -0.19053091181958592,
+          "ssim": -0.0035237039863368347
+        },
+        {
+          "id": "0892",
+          "psnr_db": -0.3219786326131455,
+          "ssim": -0.0025853549549582633
+        }
+      ]
+    },
+    "baseline": {
+      "mean_psnr_db": -0.15065588806842412,
+      "mean_ssim": -0.0019439663071816604,
+      "improved_images": 0,
+      "per_image": [
+        {
+          "id": "0801",
+          "psnr_db": -0.06095938698459591,
+          "ssim": -0.0010881492739940324
+        },
+        {
+          "id": "0814",
+          "psnr_db": -0.09632849465937099,
+          "ssim": -0.0015878087625108561
+        },
+        {
+          "id": "0827",
+          "psnr_db": -0.2920825468242043,
+          "ssim": -0.0025053360718321205
+        },
+        {
+          "id": "0840",
+          "psnr_db": -0.09168221293096224,
+          "ssim": -0.00233122137035513
+        },
+        {
+          "id": "0853",
+          "psnr_db": -0.11451541082426786,
+          "ssim": -0.0004795203149587923
+        },
+        {
+          "id": "0866",
+          "psnr_db": -0.026727374715129315,
+          "ssim": -0.001069196370875436
+        },
+        {
+          "id": "0879",
+          "psnr_db": -0.18710148397304138,
+          "ssim": -0.0037756894141084407
+        },
+        {
+          "id": "0892",
+          "psnr_db": -0.3358501936358209,
+          "ssim": -0.0027148088788184754
+        }
+      ]
+    }
+  },
+  "advancement_criterion_passed": false
+}

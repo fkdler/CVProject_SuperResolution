@@ -1,0 +1,34 @@
+{
+  "method": "Official ZIP central directory only; selected PNG uncompressed sizes",
+  "archives": [
+    {
+      "url": "https://data.vision.ee.ethz.ch/cvl/DIV2K/DIV2K_train_HR.zip",
+      "etag": "\"d270bcc1-5487e5c18d636\"",
+      "bytes": 3530603713,
+      "pngs": 800,
+      "extracted_bytes": 3533759878
+    },
+    {
+      "url": "https://data.vision.ee.ethz.ch/cvl/DIV2K/DIV2K_train_LR_bicubic_X4.zip",
+      "etag": "\"eb79bf7-5487e5dc0dd36\"",
+      "bytes": 246914039,
+      "pngs": 800,
+      "extracted_bytes": 246853544
+    },
+    {
+      "url": "https://data.vision.ee.ethz.ch/cvl/DIV2K/DIV2K_valid_HR.zip",
+      "etag": "\"1ac31a65-65d51e72ef657\"",
+      "bytes": 448993893,
+      "pngs": 8,
+      "extracted_bytes": 34521299
+    },
+    {
+      "url": "https://data.vision.ee.ethz.ch/cvl/DIV2K/DIV2K_valid_LR_bicubic_X4.zip",
+      "etag": "\"1e0bdd9-5487e62c853d9\"",
+      "bytes": 31505881,
+      "pngs": 8,
+      "extracted_bytes": 2544809
+    }
+  ],
+  "dataset_bytes": 3817679530
+}

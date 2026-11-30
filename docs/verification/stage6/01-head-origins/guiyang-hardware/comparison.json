@@ -1,0 +1,122 @@
+{
+  "paired_batches_per_configuration": 18,
+  "cross_node_source_data_and_batches_match": true,
+  "single_910b3": {
+    "reference_yuan_per_hour": 29.552,
+    "pair_wall_seconds": 768.2933742525056,
+    "short_test_yuan": 6.3068349433083455,
+    "groups": {
+      "baseline": {
+        "warm_step_mean_seconds": 2.4677881339564918,
+        "warm_step_median_seconds": 2.4845798201858997,
+        "warm_update_median_seconds": 1.7223364356905222,
+        "first_update_seconds": 158.2335283961147,
+        "restore_seconds": 4.517047330737114,
+        "save_seconds": 2.3385966196656227,
+        "ema_export_seconds": 0.5621281638741493,
+        "training_peak_allocated_bytes": 6279979520,
+        "training_peak_reserved_bytes": 6879029760,
+        "validation_wall_seconds": 44.8093639370054,
+        "validation_peak_reserved_bytes": 8363442176,
+        "resumed_overhead_seconds": 99.16017466317862,
+        "validation_process_seconds": 80.84386784490198,
+        "training_peak_allocated_gib": 5.848686695098877,
+        "training_peak_reserved_gib": 6.406595706939697,
+        "validation_peak_reserved_gib": 7.7890625
+      },
+      "candidate": {
+        "warm_step_mean_seconds": 2.7346382254113752,
+        "warm_step_median_seconds": 2.7118941992521286,
+        "warm_update_median_seconds": 2.0349273988977075,
+        "first_update_seconds": 42.94493146054447,
+        "restore_seconds": 4.480016224086285,
+        "save_seconds": 2.5478111654520035,
+        "ema_export_seconds": 0.544368427246809,
+        "training_peak_allocated_bytes": 6280104448,
+        "training_peak_reserved_bytes": 6853863936,
+        "validation_wall_seconds": 47.73675466608256,
+        "validation_peak_reserved_bytes": 12012486656,
+        "resumed_overhead_seconds": 99.0233934186399,
+        "validation_process_seconds": 86.00994085054845,
+        "training_peak_allocated_gib": 5.8488030433654785,
+        "training_peak_reserved_gib": 6.383158206939697,
+        "validation_peak_reserved_gib": 11.1875
+      }
+    },
+    "planning_estimates": {
+      "1000": {
+        "pair_hours": 1.54651770448476,
+        "compute_yuan": 45.70269120293363
+      },
+      "2000": {
+        "pair_hours": 3.09303540896952,
+        "compute_yuan": 91.40538240586726
+      },
+      "5000": {
+        "pair_hours": 7.7325885224238,
+        "compute_yuan": 228.51345601466812
+      }
+    }
+  },
+  "dual_910b4": {
+    "reference_yuan_per_hour": 37.364,
+    "pair_wall_seconds": 437.95176148300015,
+    "short_test_yuan": 4.545452671125227,
+    "groups": {
+      "baseline": {
+        "warm_step_mean_seconds": 2.4408424887323537,
+        "warm_step_median_seconds": 2.3746996279987798,
+        "warm_update_median_seconds": 1.7129776000001584,
+        "first_update_seconds": 140.0946860769982,
+        "restore_seconds": 4.378272586000094,
+        "save_seconds": 2.10065442099949,
+        "ema_export_seconds": 0.5227575579992845,
+        "training_peak_allocated_bytes": 6279979520,
+        "training_peak_reserved_bytes": 6879029760,
+        "validation_wall_seconds": 52.849243792999914,
+        "validation_peak_reserved_bytes": 8220835840,
+        "resumed_overhead_seconds": 93.45370994601399,
+        "validation_process_seconds": 86.94037045300138,
+        "training_peak_allocated_gib": 5.848686695098877,
+        "training_peak_reserved_gib": 6.406595706939697,
+        "validation_peak_reserved_gib": 7.65625
+      },
+      "candidate": {
+        "warm_step_mean_seconds": 2.695006275732885,
+        "warm_step_median_seconds": 2.6673548629987636,
+        "warm_update_median_seconds": 1.9633856030013703,
+        "first_update_seconds": 139.9387074510014,
+        "restore_seconds": 4.1383391820018005,
+        "save_seconds": 2.1504505929988227,
+        "ema_export_seconds": 0.5225430959981168,
+        "training_peak_allocated_bytes": 6280104448,
+        "training_peak_reserved_bytes": 6728034304,
+        "validation_wall_seconds": 57.56635641899993,
+        "validation_peak_reserved_bytes": 12012486656,
+        "resumed_overhead_seconds": 94.6640415350048,
+        "validation_process_seconds": 92.90632941999866,
+        "training_peak_allocated_gib": 5.8488030433654785,
+        "training_peak_reserved_gib": 6.265970230102539,
+        "validation_peak_reserved_gib": 11.1875
+      }
+    },
+    "planning_estimates": {
+      "1000": {
+        "pair_hours": 0.8007157351910802,
+        "compute_yuan": 29.917942729679517
+      },
+      "2000": {
+        "pair_hours": 1.6014314703821604,
+        "compute_yuan": 59.835885459359034
+      },
+      "5000": {
+        "pair_hours": 4.003578675955401,
+        "compute_yuan": 149.5897136483976
+      }
+    }
+  },
+  "single_card_speed_ratio_dual_card_samples_per_second_to_910b3": {
+    "baseline": 1.011039485484429,
+    "candidate": 1.0147056984747511
+  }
+}

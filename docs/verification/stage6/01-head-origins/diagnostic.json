@@ -1,0 +1,29 @@
+{
+  "initial_run": "alignment",
+  "initial_report_sha256": "4928871bc12262b9647a74e0ff32621ba1d5fb29a7b15c201a810dca0c9f66be",
+  "initial_failures": [
+    "same_parameters",
+    "half_shift_parameters"
+  ],
+  "diagnostic_run": "alignment02",
+  "diagnostic_report_sha256": "59fde4caaf892753b0498999fe142c6eece436f239a6ea62a04bf8ddd1bf2dd9",
+  "diagnostic_failures": [
+    "baseline_after_backward"
+  ],
+  "same_parameters": {
+    "tensors": 916,
+    "elements": 27580719,
+    "different_names_or_values": [],
+    "passed": true
+  },
+  "half_shift_parameters": {
+    "tensors": 916,
+    "elements": 27580719,
+    "different_names_or_values": [],
+    "passed": true
+  },
+  "baseline_after_backward": {
+    "passed": false
+  },
+  "initial_gradient_name_example": "grad/0.swin5.norm1.gamma"
+}

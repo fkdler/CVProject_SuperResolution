@@ -1,0 +1,214 @@
+{
+  "paired_batch_count": 64,
+  "dataset_manifest_sha256": "9654b00c1381888c20736fc8bc0559588db86ef93306a6e94e971168f98c5cd8",
+  "training": {
+    "b": {
+      "warm_updates": 62,
+      "mean_warm_step_seconds": 2.311010243810503,
+      "samples_per_second": 0.4327111931581717,
+      "first_update_seconds": [
+        159.9833482449758,
+        35.811321847024374
+      ],
+      "process_seconds": [
+        289.319,
+        163.18
+      ],
+      "median_warm_step_seconds": 2.2455896314932033,
+      "median_warm_update_seconds": 1.5667716535099316,
+      "peak_bytes": 6279979520,
+      "reserved_bytes": 6879029760,
+      "save_seconds": [
+        2.4768578250077553,
+        2.177531985042151
+      ],
+      "ema_export_seconds": [
+        0.5274406900280155,
+        0.5265557960374281
+      ],
+      "restore_seconds": 3.957931638986338,
+      "checkpoint_bytes": 441530270,
+      "ema_bytes": 110372002,
+      "resumed_segment_overhead_seconds": 88.68465259386693
+    },
+    "c": {
+      "warm_updates": 62,
+      "mean_warm_step_seconds": 2.716345826083148,
+      "samples_per_second": 0.3681416373415002,
+      "first_update_seconds": [
+        34.68623936997028,
+        40.7939366120263
+      ],
+      "process_seconds": [
+        169.051,
+        175.066
+      ],
+      "median_warm_step_seconds": 2.5998970159853343,
+      "median_warm_update_seconds": 1.956574866984738,
+      "peak_bytes": 6280104448,
+      "reserved_bytes": 6694295040,
+      "save_seconds": [
+        2.549487341020722,
+        2.0636328239925206
+      ],
+      "ema_export_seconds": [
+        0.5474080229760148,
+        0.5031717559904791
+      ],
+      "restore_seconds": 4.359780657978263,
+      "checkpoint_bytes": 441530270,
+      "ema_bytes": 110372002,
+      "resumed_segment_overhead_seconds": 93.9860275449548
+    }
+  },
+  "evaluations": {
+    "a": {
+      "psnr": 32.07353761951037,
+      "ssim": 0.9005994313044233,
+      "loop_seconds": 51.908941532019526,
+      "process_seconds": 83.985,
+      "peak_bytes": 5745044992,
+      "reserved_bytes": 8220835840
+    },
+    "b32": {
+      "psnr": 32.07354790925653,
+      "ssim": 0.9006047379244276,
+      "loop_seconds": 51.50798807601677,
+      "process_seconds": 86.051,
+      "peak_bytes": 5745044992,
+      "reserved_bytes": 8220835840
+    },
+    "c32": {
+      "psnr": 31.91802210982205,
+      "ssim": 0.8986483125053242,
+      "loop_seconds": 57.86681406403659,
+      "process_seconds": 91.835,
+      "peak_bytes": 4689548288,
+      "reserved_bytes": 12012486656
+    },
+    "b64": {
+      "psnr": 32.0735301683245,
+      "ssim": 0.9006131858929911,
+      "loop_seconds": 51.23860107100336,
+      "process_seconds": 85.057,
+      "peak_bytes": 5745044992,
+      "reserved_bytes": 8220835840
+    },
+    "c64": {
+      "psnr": 31.917959400764428,
+      "ssim": 0.8986532020134339,
+      "loop_seconds": 56.99428869900294,
+      "process_seconds": 90.111,
+      "peak_bytes": 4689548288,
+      "reserved_bytes": 12012486656
+    }
+  },
+  "psnr_deltas": {
+    "c32-b32": {
+      "mean_psnr_db": -0.1555257994344812,
+      "improved_images": 0,
+      "mean_ssim": -0.0019564254191034164
+    },
+    "c32-a": {
+      "mean_psnr_db": -0.15551550968831807,
+      "improved_images": 0,
+      "mean_ssim": -0.0019511187990991496
+    },
+    "c64-b64": {
+      "mean_psnr_db": -0.1555707675600715,
+      "improved_images": 0,
+      "mean_ssim": -0.001959983879557231
+    },
+    "c64-a": {
+      "mean_psnr_db": -0.15557821874593936,
+      "improved_images": 0,
+      "mean_ssim": -0.0019462292909894624
+    }
+  },
+  "benchmarks": {
+    "b_bench_64": {
+      "p50_ms": 261.038386,
+      "p95_ms": 289.27937195000004,
+      "allocator_peak_bytes": 569897984,
+      "pool_peak_reserved_bytes": 687865856,
+      "input_sha256": "927d462bf3d08a7da4aea7ce810e3864eff10a867eae38e8f18af7eb33515eec"
+    },
+    "b_bench_256": {
+      "p50_ms": 1235.089776,
+      "p95_ms": 1245.2084137499999,
+      "allocator_peak_bytes": 1855767040,
+      "pool_peak_reserved_bytes": 3279945728,
+      "input_sha256": "d3251f97464ea7e45ed1c1a29dd772a9a51d01b53a875a482fc8a59247f0f6da"
+    },
+    "c_bench_64": {
+      "p50_ms": 400.959978,
+      "p95_ms": 461.46693975,
+      "allocator_peak_bytes": 569900032,
+      "pool_peak_reserved_bytes": 780140544,
+      "input_sha256": "927d462bf3d08a7da4aea7ce810e3864eff10a867eae38e8f18af7eb33515eec"
+    },
+    "c_bench_256": {
+      "p50_ms": 1418.0893004999998,
+      "p95_ms": 1428.1041835499998,
+      "allocator_peak_bytes": 1855767040,
+      "pool_peak_reserved_bytes": 4076863488,
+      "input_sha256": "d3251f97464ea7e45ed1c1a29dd772a9a51d01b53a875a482fc8a59247f0f6da"
+    }
+  },
+  "capacity_estimates": {
+    "5000x2x1": {
+      "card_hours": 7.502766319489545,
+      "compute_yuan_at_historical_rate": 156.26761690232826,
+      "checkpoint_gib": 2.672747801989317
+    },
+    "5000x2x2": {
+      "card_hours": 14.982203472312424,
+      "compute_yuan_at_historical_rate": 312.0493339213232,
+      "checkpoint_gib": 5.345495603978634
+    },
+    "10000x2x1": {
+      "card_hours": 14.982203472312424,
+      "compute_yuan_at_historical_rate": 312.0493339213232,
+      "checkpoint_gib": 3.7006671726703644
+    },
+    "10000x2x2": {
+      "card_hours": 29.94107777795818,
+      "compute_yuan_at_historical_rate": 623.612767959313,
+      "checkpoint_gib": 7.401334345340729
+    },
+    "20000x2x1": {
+      "card_hours": 29.94107777795818,
+      "compute_yuan_at_historical_rate": 623.612767959313,
+      "checkpoint_gib": 5.756505914032459
+    },
+    "20000x2x2": {
+      "card_hours": 59.85882638924969,
+      "compute_yuan_at_historical_rate": 1246.7396360352925,
+      "checkpoint_gib": 11.513011828064919
+    }
+  },
+  "backend_parity": {
+    "a": {
+      "max_abs_psnr": 1.1555647439820405e-05,
+      "max_abs_ssim": 1.0905375891212543e-07
+    },
+    "b32": {
+      "max_abs_psnr": 7.1109922785694835e-06,
+      "max_abs_ssim": 2.2526105458720025e-07
+    }
+  },
+  "matmul_c32_eval": {
+    "complete": false,
+    "images_scored": 0,
+    "process_seconds": 50.075
+  },
+  "historical_yuan_per_card_hour": 20.828,
+  "capacity_assumptions": {
+    "interval": 1000,
+    "training_state_files_per_run": 2,
+    "keep_all_validation_ema": true,
+    "ema_per_interval": 1,
+    "include_one_official_eval": true
+  },
+  "measured_process_seconds_total": 1717.9830000000004
+}

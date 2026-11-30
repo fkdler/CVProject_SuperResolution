@@ -1,0 +1,6 @@
+baseline initial, NPU 0, PID 53465
+candidate initial, NPU 1, PID 53466
+baseline resumed, NPU 0, PID 70975
+candidate resumed, NPU 1, PID 71118
+baseline validation, NPU 0, PID 91409
+candidate validation, NPU 1, PID 92144

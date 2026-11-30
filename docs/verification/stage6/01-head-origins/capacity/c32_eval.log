@@ -1,0 +1,36 @@
+[WARNING] CORE(75770,ffff89478020,python):2026-11-30-00:56:20.115.670 [mindspore/core/utils/ms_context.cc:533] GetJitLevel] Set jit level to O2 for rank table startup method.
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+[WARNING] ME(75770:281472984907808,MainProcess):2026-11-30-00:56:27.360.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(75770:281472984907808,MainProcess):2026-11-30-00:56:27.361.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(75770:281472984907808,MainProcess):2026-11-30-00:56:28.361.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(75770:281472984907808,MainProcess):2026-11-30-00:56:29.361.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+[WARNING] ME(75770:281472984907808,MainProcess):2026-11-30-00:56:33.101.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(75770:281472984907808,MainProcess):2026-11-30-00:56:33.102.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(75770:281472984907808,MainProcess):2026-11-30-00:56:34.102.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(75770:281472984907808,MainProcess):2026-11-30-00:56:35.102.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ma-user/work/stage6_01_20261130/tools/experiment.py", line 583, in <module>
+    main()
+  File "/home/ma-user/work/stage6_01_20261130/tools/experiment.py", line 579, in main
+    args.run(args)
+  File "/home/ma-user/work/stage6_01_20261130/tools/experiment.py", line 352, in evaluate
+    sr = prediction.asnumpy()
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/mindspore/common/tensor.py", line 978, in asnumpy
+    return TensorPy_.asnumpy(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Allocate output memory failed, alloc node:Default/Stack-op0 alloc size:9059696640B
+
+----------------------------------------------------
+- C++ Call Stack: (For framework developers)
+----------------------------------------------------
+mindspore/ccsrc/runtime/pynative/op_runner.cc:358 MallocForKernelOutput

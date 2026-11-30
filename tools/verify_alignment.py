@@ -40,8 +40,9 @@ def trace_network(net, x):
         features.append(block.pe(adjusted))
     tokens = features[0] + 0.2 * features[5]
     trace["rdg0"] = tokens.asnumpy()
-    for layer in net.layers[1:]:
-        tokens = layer(tokens, size)
+    # Slicing a MindSpore CellList reparents shared cells and renames their parameters.
+    for index in range(1, len(net.layers)):
+        tokens = net.layers[index](tokens, size)
     trace["rdg11"] = tokens.asnumpy()
     tokens = net.norm(tokens)
     trace["norm"] = tokens.asnumpy()

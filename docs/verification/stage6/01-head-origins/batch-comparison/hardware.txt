@@ -1,0 +1,5 @@
+	NPU ID                         Chip ID                        Chip Logic ID                  Chip Name
+	5                              0                              0                              Ascend 910B4
+	5                              1                              -                              Mcu
+	6                              0                              1                              Ascend 910B4
+	6                              1                              -                              Mcu

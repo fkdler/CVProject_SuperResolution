@@ -123,6 +123,20 @@ DF2K `PairedImageDataset` 则直接读现有配对 LR，不在线重新 bicubic�
 测试数据目录名为 GTmod4 / LRbicx4，但仓库未提供一套完整可核验的数据生成清单；
 后续必须固定测试集来源及哈希，不能只凭目录名断言降采样完全一致。
 
+### 作者团队的卡数与软件记录
+
+CVPRW 的 NTIRE 2024 ×4 官方报告 §4.6 记载，DRCT 作者所在的成大 ACVLAB 参赛方案使用
+PyTorch 1.13.1 和两张 NVIDIA GeForce RTX 3090。报告描述了 12 个 RDG、LSDIR 与 DIV2K、
+HR256 裁剪、第一阶段 L1（batch 16）及第二阶段 MSE，以及测试时的旋转、翻转和 HAT/DRCT
+融合。报告的两卡记录对应这套参赛方案。论文 v5 Table 1 的经典基准 DRCT-L ×4 权重
+没有可核验的 GPU 型号、实际卡数、训练耗时或精度运行日志。[NTIRE 官方报告 §4.6](https://openaccess.thecvf.com/content/CVPR2024W/NTIRE/papers/Chen_NTIRE_2024_Challenge_on_Image_Super-Resolution_x4_Methods_and_Results_CVPRW_2024_paper.pdf) · [论文 v5 §6](https://arxiv.org/html/2404.00722v5#S6)
+
+官方 README 给出单机 8 进程的 PyTorch 分布式训练示例，示例配置为 DRCT ×2 从零训练。
+固定版 BasicSR 在分布式路径中为每个 rank 构造数据加载器并包裹 DDP。若 DRCT-L 使用
+发布 YAML 的每卡 batch 4 和 8 个数据并行进程，全局 batch 为 32，与论文所列 batch 一致。
+这是按公开配置计算的可行组合。训练 YAML 使用 `num_gpu: auto`，README 的 DRCT-L ×4
+条目未附训练日志，公开的 ImageNet 训练日志链接对应 DRCT-XL。[官方 README](https://github.com/ming053l/DRCT/blob/c0a8b51e69241cf7f8ae598053235ff498517935/README.md#how-to-train) · [BasicSR 数据加载](../reference/BasicSR/basicsr/data/__init__.py) · [BasicSR DDP 路径](../reference/BasicSR/basicsr/models/base_model.py)
+
 ## 7. 评测协议：发布配置优先，论文文本另列
 
 | 项目 | 发布 BasicSR 测试路径 | 论文 v5 §6.3 文本 |
@@ -151,6 +165,11 @@ DF2K `PairedImageDataset` 则直接读现有配对 LR，不在线重新 bicubic�
 standalone `inference.py` 使用拼接 flip 的 padding，且已整除仍多补一个窗口，
 与 `DRCTModel.pre_process` 的 reflect **不等价**。项目采用发布 YAML 对应的包装器作为
 主评测依据，任何替代 padding、tile 或 TTA 都应单独标注，不能静默混用。
+
+发布测试 YAML 指定单卡 GPU（也可设为 0 用 CPU），验证加载器逐图读取，整图流程走
+一次 `eval()` 与 `torch.no_grad()` 的前向。仓库另提供 `inference_fp16.py`，将模型和输入
+转为 FP16，并加载 `params` 分支，适合作为部署参考。NTIRE 比赛方案的测试时增强和模型融合
+以比赛报告为准。[发布测试 YAML](../reference/DRCT/options/test/DRCT-L_SRx4_ImageNet-pretrain.yml) · [整图前向](../reference/DRCT/drct/models/drct_model.py) · [FP16 脚本](../reference/DRCT/inference_fp16.py)
 
 ## 8. 本阶段验证范围
 

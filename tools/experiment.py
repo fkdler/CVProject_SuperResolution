@@ -46,15 +46,16 @@ def source_hashes():
     return {p.relative_to(ROOT).as_posix(): file_sha256(p) for p in paths}
 
 
-def checkpoint_info(path, network):
+def checkpoint_info(path, network, *, experiment_config=None):
     from drct_ms.evaluation import file_sha256
 
     info = read_json(path.with_suffix(".json"))
     official_source = read_json(ROOT / "reference/manifest.json")["checkpoint"]["sha256"]
-    if (info["checkpoint_sha256"] != file_sha256(path) or info["config"] != network
+    kind = info.get("kind", "official_conversion")
+    expected = experiment_config if kind == "experiment_ema" and experiment_config is not None else network
+    if (info["checkpoint_sha256"] != file_sha256(path) or info["config"] != expected
             or info["branch"] != "params_ema" or info["source_checkpoint_sha256"] != official_source):
         raise ValueError("Checkpoint identity, architecture, source or EMA branch mismatch")
-    kind = info.get("kind", "official_conversion")
     if kind == "experiment_ema":
         if (info["step"] < 1 or not info["training_checkpoint_sha256"]
                 or not info["identity"]["dataset_manifest_sha256"]):
@@ -66,16 +67,20 @@ def checkpoint_info(path, network):
     return {**info, "kind": kind}
 
 
-def load_model(path, mode, seed, conv_backend="matmul"):
+def load_model(path, mode, seed, conv_backend="matmul", head_origins="official"):
     from drct_ms.runtime import configure_ascend
 
     network = read_json(NETWORK)["network_g"]
-    info = checkpoint_info(path, network)
+    model_config = dict(network)
+    if head_origins != "official":
+        model_config["head_origins"] = head_origins
+    info = checkpoint_info(path, network, experiment_config=model_config)
+    info = {**info, "config": model_config}
     ms = configure_ascend(mode, seed)
     from drct_ms.checkpoint import load_checkpoint_strict
     from drct_ms.models.drct import DRCT
 
-    model = DRCT(**network, conv_backend=conv_backend)
+    model = DRCT(**model_config, conv_backend=conv_backend)
     load_checkpoint_strict(model, path)
     model.set_train(False)
     return ms, model, info
@@ -142,7 +147,8 @@ def train(args):
     if patch < window or patch % window or config["batch_size"] < 1 or config["seed"] < 0:
         raise ValueError("Training requires a positive batch, nonnegative seed and a window-aligned patch")
     dataset = div2k_dataset(args.dataset, plan)
-    ms, model, info = load_model(args.pretrained, config["mode"], config["seed"])
+    ms, model, info = load_model(args.pretrained, config["mode"], config["seed"],
+                                 head_origins=plan.get("head_origins", "official"))
     if info["kind"] != "official_conversion":
         raise ValueError("Initialize the original baseline from the official EMA; use --resume to continue")
     from drct_ms.training import Trainer
@@ -156,7 +162,9 @@ def train(args):
         "source_sha256": source_hashes(),
     }
     trainer = Trainer(model, config)
+    restore_started = time.perf_counter()
     restored = trainer.restore(args.resume, identity) if args.resume else None
+    restore_seconds = time.perf_counter() - restore_started if restored is not None else None
     if trainer.step >= target:
         raise ValueError("Target step must be after the restored step")
     output = create_output(args.output)
@@ -169,6 +177,7 @@ def train(args):
         "train_ids": dataset.train_ids,
         "valid_ids": [p["id"] for p in dataset.valid_pairs],
         "resume": restored,
+        "restore_seconds": restore_seconds,
         "initial_step": initial_step,
         "initial_batch_sha256": batch_hash(first_batch),
         "parameter_elements": sum(p.size for p in model.trainable_params()),
@@ -178,9 +187,13 @@ def train(args):
     elapsed_steps = []
     with (output / "train.jsonl").open("w", encoding="utf-8") as log:
         while trainer.step < target:
+            step_started = time.perf_counter()
             lr, hr, samples = first_batch if trainer.step == initial_step else dataset.batch(trainer.step, config)
             row = trainer.update(lr, hr)
             row["samples"] = samples
+            row["batch_sha256"] = batch_hash((lr, hr))
+            row["sample_sha256"] = [batch_hash(pair) for pair in zip(lr, hr, strict=True)]
+            row["step_wall_seconds"] = time.perf_counter() - step_started
             elapsed_steps.append(row["audited_update_seconds"])
             log.write(json.dumps(row, allow_nan=False) + "\n")
             log.flush()
@@ -191,9 +204,17 @@ def train(args):
     report["warm_update_count"] = len(elapsed_steps) - 1
     report["training_allocator_peak_bytes"] = ms.runtime.max_memory_allocated()
     report["training_pool_peak_reserved_bytes"] = ms.runtime.max_memory_reserved()
-    saved = trainer.save(output / f"step_{trainer.step:06d}.ckpt", identity)
+    checkpoint = output / f"step_{trainer.step:06d}.ckpt"
+    ema_path = output / "ema.ckpt"
+    save_started = time.perf_counter()
+    saved = trainer.save(checkpoint, identity)
+    report["save_seconds"] = time.perf_counter() - save_started
     report["saved_checkpoint"] = saved
-    report["ema"] = export_ema(ms, trainer, output / "ema.ckpt", saved, info, identity)
+    report["checkpoint_bytes"] = checkpoint.stat().st_size
+    export_started = time.perf_counter()
+    report["ema"] = export_ema(ms, trainer, ema_path, saved, info, identity)
+    report["ema_export_seconds"] = time.perf_counter() - export_started
+    report["ema_bytes"] = ema_path.stat().st_size
     report["next_batch_sha256"] = batch_hash(dataset.batch(trainer.step, config))
     write_json(output / "report.json", report)
 
@@ -237,7 +258,8 @@ def evaluate(args):
     plan = read_json(args.plan)
     execution_pairs, manifest_hash, read_pair = evaluation_inputs(args.split, args.dataset, plan)
     config = plan["training"]
-    ms, model, info = load_model(args.checkpoint, config["mode"], config["seed"], args.conv_backend)
+    ms, model, info = load_model(args.checkpoint, config["mode"], config["seed"], args.conv_backend,
+                                 plan.get("head_origins", "official"))
     from drct_ms.self_ensemble import ENSEMBLE_VIEWS, ensemble_forward
 
     sources = source_hashes()
@@ -315,6 +337,7 @@ def evaluate(args):
     write_json(output / "report.json", report)
     ms.runtime.synchronize()
     ms.runtime.reset_peak_memory_stats()
+    evaluation_started = time.perf_counter()
     for pair in execution_pairs:
         image_id = pair["id"]
         lr, hr, trim = read_pair(image_id)
@@ -350,6 +373,7 @@ def evaluate(args):
         rows.append(row)
         write_json(output / "report.json", report)
         print(json.dumps(row, allow_nan=False), flush=True)
+    report["evaluation_wall_seconds"] = time.perf_counter() - evaluation_started
     rows.sort(key=lambda row: row["id"])
     report["average"] = {key: statistics.mean(row[key] for row in rows) for key in ("psnr", "ssim")}
     report["allocator_peak_bytes"] = ms.runtime.max_memory_allocated()
@@ -367,11 +391,13 @@ def evaluate(args):
 
 
 def benchmark(args):
-    config = read_json(args.plan)["benchmark"]
+    plan = read_json(args.plan)
+    config = plan["benchmark"]
     height, width = args.shape
     if list(args.shape) not in config["shapes_lr"] or config["warmup"] < 1 or config["repeats"] < 2:
         raise ValueError("Use a predeclared shape, at least one warmup and at least two repetitions")
-    ms, model, info = load_model(args.checkpoint, config["mode"], config["seed"], args.conv_backend)
+    ms, model, info = load_model(args.checkpoint, config["mode"], config["seed"], args.conv_backend,
+                                 plan.get("head_origins", "official"))
     window = info["config"]["window_size"]
     if min(height, width) < window or height % window or width % window:
         raise ValueError("Benchmark dimensions must be positive multiples of the model window")

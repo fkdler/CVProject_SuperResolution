@@ -76,25 +76,30 @@ class WindowAttention(nn.Cell):
         b, n, c = x.shape
         qkv = self.qkv(x).reshape((b, n, 3, self.num_heads, c // self.num_heads))
         qkv = ops.transpose(qkv, (2, 0, 3, 1, 4))
+        x = self.attend(qkv, self.relative_position_bias_table, mask)
+        return self.proj_drop(self.proj(x))
+
+    def attend(self, qkv, bias_table, mask):
+        _, b, heads, n, head_dim = qkv.shape
         q, k, v = qkv[0], qkv[1], qkv[2]
         attention = ops.matmul(q * self.scale, ops.transpose(k, (0, 1, 3, 2)))
-        bias = ops.gather(self.relative_position_bias_table, self.relative_position_index.reshape((-1,)), 0)
-        bias = ops.transpose(bias.reshape((n, n, self.num_heads)), (2, 0, 1))
+        bias = ops.gather(bias_table, self.relative_position_index.reshape((-1,)), 0)
+        bias = ops.transpose(bias.reshape((n, n, heads)), (2, 0, 1))
         attention = attention + ops.expand_dims(bias, 0)
         if mask is not None:
             nw = mask.shape[0]
-            attention = attention.reshape((b // nw, nw, self.num_heads, n, n))
+            attention = attention.reshape((b // nw, nw, heads, n, n))
             attention = attention + mask.reshape((1, nw, 1, n, n))
-            attention = attention.reshape((b, self.num_heads, n, n))
+            attention = attention.reshape((b, heads, n, n))
         attention = self.attn_drop(self.softmax(attention))
-        x = ops.transpose(ops.matmul(attention, v), (0, 2, 1, 3)).reshape((b, n, c))
-        return self.proj_drop(self.proj(x))
+        x = ops.transpose(ops.matmul(attention, v), (0, 2, 1, 3)).reshape((b, n, heads * head_dim))
+        return x
 
 
 class SwinTransformerBlock(nn.Cell):
     def __init__(self, dim, input_resolution, num_heads, window_size=16, shift_size=0,
                  mlp_ratio=2.0, qkv_bias=True, qk_scale=None, drop=0.0,
-                 attn_drop=0.0, drop_path=0.0):
+                 attn_drop=0.0, drop_path=0.0, head_origins="official"):
         super().__init__()
         self.dim = dim
         self.input_resolution = tuple(input_resolution)
@@ -107,6 +112,14 @@ class SwinTransformerBlock(nn.Cell):
             self.shift_size = 0
         if not 0 <= self.shift_size < self.window_size:
             raise ValueError("shift must be in [0, window_size)")
+        if head_origins not in ("official", "same", "half_shift"):
+            raise ValueError("Unknown head origin configuration")
+        if head_origins != "official" and (num_heads % 2 or self.window_size % 2):
+            raise ValueError("Grouped origins require even head count and window size")
+        self.head_origins = head_origins
+        self.second_shift = self.shift_size
+        if head_origins == "half_shift":
+            self.second_shift = (self.shift_size + self.window_size // 2) % self.window_size
         self.norm1 = nn.LayerNorm((dim,), epsilon=1e-5)
         self.attn = WindowAttention(dim, self.window_size, num_heads, qkv_bias, qk_scale, attn_drop, drop)
         self.drop_path = DropPath(drop_path)
@@ -116,10 +129,12 @@ class SwinTransformerBlock(nn.Cell):
         if self.shift_size:
             self.attn_mask = Tensor(shifted_window_mask(*self.input_resolution, self.window_size, self.shift_size))
 
-    def calculate_mask(self, x_size):
+    def calculate_mask(self, x_size, shift=None):
         """Device tensor geometry supports changed static shapes without NumPy in construct."""
         h, w = x_size
-        ws, shift = self.window_size, self.shift_size
+        ws = self.window_size
+        if shift is None:
+            shift = self.shift_size
         if shift == 0:
             return ops.zeros(((h // ws) * (w // ws), ws * ws, ws * ws), ms.float32)
         rows = ops.arange(0, h, 1, dtype=ms.int32)
@@ -131,11 +146,31 @@ class SwinTransformerBlock(nn.Cell):
         delta = ops.expand_dims(windows, 1) - ops.expand_dims(windows, 2)
         return ops.cast(delta != 0, ms.float32) * -100.0
 
-    def construct(self, x, x_size):
-        h, w = x_size
-        b, _, c = x.shape
-        shortcut = x
-        x = self.norm1(x).reshape((b, h, w, c))
+    def group_attention(self, qkv, first, last, shift, mask):
+        b, h, w, _, _, d = qkv.shape
+        ws = self.window_size
+        group = qkv[:, :, :, :, first:last, :].reshape((b, h, w, 3 * (last - first) * d))
+        group = cyclic_shift_bhwc(group, -shift, -shift)
+        windows = window_partition(group, ws).reshape((-1, ws * ws, 3, last - first, d))
+        packed = ops.transpose(windows, (2, 0, 3, 1, 4))
+        context = self.attn.attend(packed, self.attn.relative_position_bias_table[:, first:last], mask)
+        spatial = window_reverse(context.reshape((-1, ws, ws, (last - first) * d)), ws, h, w)
+        return cyclic_shift_bhwc(spatial, shift, shift)
+
+    def grouped_attention(self, x, x_size):
+        b, h, w, c = x.shape
+        heads = self.num_heads
+        qkv = self.attn.qkv(x).reshape((b, h, w, 3, heads, c // heads))
+        mask = self.attn_mask if x_size == self.input_resolution else self.calculate_mask(x_size)
+        other_mask = mask
+        if self.second_shift != self.shift_size:
+            other_mask = self.calculate_mask(x_size, self.second_shift) if self.second_shift else None
+        left = self.group_attention(qkv, 0, heads // 2, self.shift_size, mask)
+        right = self.group_attention(qkv, heads // 2, heads, self.second_shift, other_mask)
+        return self.attn.proj_drop(self.attn.proj(ops.concat((left, right), axis=-1)))
+
+    def original_attention(self, x, x_size):
+        _, h, w, c = x.shape
         if self.shift_size:
             x = cyclic_shift_bhwc(x, -self.shift_size, -self.shift_size)
         windows = window_partition(x, self.window_size).reshape((-1, self.window_size ** 2, c))
@@ -147,6 +182,17 @@ class SwinTransformerBlock(nn.Cell):
         x = window_reverse(windows, self.window_size, h, w)
         if self.shift_size:
             x = cyclic_shift_bhwc(x, self.shift_size, self.shift_size)
+        return x
+
+    def construct(self, x, x_size):
+        h, w = x_size
+        b, _, c = x.shape
+        shortcut = x
+        x = self.norm1(x).reshape((b, h, w, c))
+        if self.head_origins == "official":
+            x = self.original_attention(x, x_size)
+        else:
+            x = self.grouped_attention(x, x_size)
         x = shortcut + self.drop_path(x.reshape((b, h * w, c)))
         return x + self.drop_path(self.mlp(self.norm2(x)))
 
@@ -154,7 +200,7 @@ class SwinTransformerBlock(nn.Cell):
 class RDG(nn.Cell):
     def __init__(self, dim, input_resolution, num_heads, window_size=16, mlp_ratio=2.0,
                  qkv_bias=True, qk_scale=None, drop=0.0, attn_drop=0.0, drop_path=0.0, gc=32,
-                 conv_backend="matmul"):
+                 conv_backend="matmul", head_origins="official"):
         super().__init__()
         # Keep original names for strict checkpoint name/shape auditing.
         for i in range(5):
@@ -162,7 +208,7 @@ class RDG(nn.Cell):
             heads = num_heads if i == 0 else num_heads - channels % num_heads
             block = SwinTransformerBlock(
                 channels, input_resolution, heads, window_size, 0 if i % 2 == 0 else window_size // 2,
-                mlp_ratio if i < 3 else 1, qkv_bias, qk_scale, drop, attn_drop, drop_path)
+                mlp_ratio if i < 3 else 1, qkv_bias, qk_scale, drop, attn_drop, drop_path, head_origins)
             setattr(self, f"swin{i + 1}", block)
             setattr(self, f"adjust{i + 1}", conv2d(channels, gc if i < 4 else dim, 1, conv_backend))
         self.lrelu = nn.LeakyReLU(alpha=0.2)
@@ -204,7 +250,7 @@ class DRCT(nn.Cell):
                  attn_drop_rate=0.0, drop_path_rate=0.1, ape=False, patch_norm=True,
                  upscale=4, img_range=1.0, upsampler="pixelshuffle", resi_connection="1conv",
                  compress_ratio=3, squeeze_factor=30, conv_scale=0.01, overlap_ratio=0.5,
-                 conv_backend="matmul"):
+                 conv_backend="matmul", head_origins="official"):
         super().__init__()
         if patch_size != 1 or ape:
             raise ValueError("Official DRCT-L baseline requires patch_size=1 and ape=False")
@@ -235,7 +281,7 @@ class DRCT(nn.Cell):
         layers, offset = [], 0
         for depth, heads in zip(depths, num_heads):
             layers.append(RDG(embed_dim, self.img_size, heads, window_size, mlp_ratio, qkv_bias,
-                              qk_scale, drop_rate, attn_drop_rate, float(rates[offset]), gc, conv_backend))
+                              qk_scale, drop_rate, attn_drop_rate, float(rates[offset]), gc, conv_backend, head_origins))
             offset += depth
         self.layers = nn.CellList(layers)
         self.norm = nn.LayerNorm((embed_dim,), epsilon=1e-5)

@@ -1,0 +1,119 @@
+{
+  "crops_per_group": 64,
+  "exact_sample_sha256_match_across_batches_and_models": true,
+  "displayed_reference_yuan_per_hour": 37.364,
+  "short_test_pair_wall_seconds": {
+    "batch1": 429.08403710999846,
+    "batch4": 423.4814350680026
+  },
+  "groups": {
+    "baseline": {
+      "batch1": {
+        "steady_steps": 55,
+        "seconds_per_update": 2.2155071818546275,
+        "crops_per_second": 0.4513639171157586,
+        "allocated_peak_gib": 5.848686695098877,
+        "reserved_peak_gib": 6.406595706939697,
+        "restore_seconds": 4.12487967099878,
+        "save_seconds": 2.238793443000759,
+        "validation_process_seconds": 87.8990767830037
+      },
+      "batch4": {
+        "steady_steps": 13,
+        "seconds_per_update": 2.7301921503083295,
+        "crops_per_second": 1.465098344652506,
+        "allocated_peak_gib": 20.99679946899414,
+        "reserved_peak_gib": 23.2734375,
+        "restore_seconds": 4.10368503400241,
+        "save_seconds": 2.0607812510061194,
+        "validation_process_seconds": 88.97310009300418
+      },
+      "throughput_ratio": 3.245935904700954,
+      "relative_step_time": 1.2323102234418637
+    },
+    "candidate": {
+      "batch1": {
+        "steady_steps": 55,
+        "seconds_per_update": 2.557720572836644,
+        "crops_per_second": 0.39097312295179626,
+        "allocated_peak_gib": 5.8488030433654785,
+        "reserved_peak_gib": 6.226735591888428,
+        "restore_seconds": 4.113235846001771,
+        "save_seconds": 2.043148928001756,
+        "validation_process_seconds": 91.86946233700291
+      },
+      "batch4": {
+        "steady_steps": 13,
+        "seconds_per_update": 2.9239679020762335,
+        "crops_per_second": 1.3680040732183496,
+        "allocated_peak_gib": 20.996915817260742,
+        "reserved_peak_gib": 23.78125,
+        "restore_seconds": 3.810046077996958,
+        "save_seconds": 2.1317734769982053,
+        "validation_process_seconds": 88.86808298700635
+      },
+      "throughput_ratio": 3.4989721617948994,
+      "relative_step_time": 1.143192862085557
+    }
+  },
+  "planning_by_optimizer_updates": {
+    "batch1": {
+      "1000": {
+        "pair_minutes": 45.666990161043906,
+        "compute_yuan": 28.438357006287404
+      },
+      "2000": {
+        "pair_minutes": 91.33398032208781,
+        "compute_yuan": 56.87671401257481
+      },
+      "5000": {
+        "pair_minutes": 228.33495080521953,
+        "compute_yuan": 142.19178503143704
+      }
+    },
+    "batch4": {
+      "1000": {
+        "pair_minutes": 51.71639507802089,
+        "compute_yuan": 32.205523094919535
+      },
+      "2000": {
+        "pair_minutes": 103.43279015604178,
+        "compute_yuan": 64.41104618983907
+      },
+      "5000": {
+        "pair_minutes": 258.58197539010445,
+        "compute_yuan": 161.0276154745977
+      }
+    }
+  },
+  "planning_by_crops": {
+    "batch1": {
+      "1000": {
+        "pair_minutes": 45.666990161043906,
+        "compute_yuan": 28.438357006287404
+      },
+      "2000": {
+        "pair_minutes": 91.33398032208781,
+        "compute_yuan": 56.87671401257481
+      },
+      "5000": {
+        "pair_minutes": 228.33495080521953,
+        "compute_yuan": 142.19178503143704
+      }
+    },
+    "batch4": {
+      "1000": {
+        "pair_minutes": 15.166796302067963,
+        "compute_yuan": 9.444869617174456
+      },
+      "2000": {
+        "pair_minutes": 30.333592604135927,
+        "compute_yuan": 18.889739234348912
+      },
+      "5000": {
+        "pair_minutes": 75.83398151033983,
+        "compute_yuan": 47.224348085872286
+      }
+    }
+  }
+}
