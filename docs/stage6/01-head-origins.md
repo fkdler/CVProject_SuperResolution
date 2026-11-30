@@ -189,3 +189,26 @@ EMA 初始化，使用完整 800 张 DIV2K 官方 bicubic ×4 训练图和已冻
 候选相对原版继续训练组低 0.15066 dB，相对官方 EMA 低 0.15170 dB。两个对照均为 0/8 图改善，未达到本轮晋级判据。当前结论适用于这套 1,000 步继续训练条件。Set14 留作冻结后的测试。[官方逐图](../verification/stage6/01-head-origins/formal-1000/official/validation/per_image.csv) · [原版逐图](../verification/stage6/01-head-origins/formal-1000/baseline/validation/per_image.csv) · [候选逐图](../verification/stage6/01-head-origins/formal-1000/candidate/validation/per_image.csv)
 
 第 500 步和第 1,000 步的完整训练状态与 EMA 均在云端 `/home/ma-user/work/stage6_01_formal_20261130/{baseline,candidate}/step{500,1000}/`。本地详细日志和完整清单归档位于项目忽略目录 `experiments/stage6-formal-records.tar.gz`。设备结束快照显示两卡计算进程均已退出。[结束快照](../verification/stage6/01-head-origins/formal-1000/after_npu.log)
+
+### 第 0 步官方 EMA 迁移诊断（2026-11-30）
+
+在 `notebook-7d4f` 的一张 Ascend 910B4 上，原版与 `half_shift` 均严格加载同一份已审计的官方
+`params_ema`，训练更新为 0。复用正式配对的 8 张 DIV2K 验证图，两组逐图核对 LR/HR 哈希，
+用 FP32 PYNATIVE、`matmul_chunked` 单次整图前向和 uint8 Y/裁 4 协议评测。
+原版 8 张图的 PSNR 与 SSIM 均精确复现上轮官方基线。评测及审计用时 3 分 43 秒。
+
+| 模型与权重 | 平均 PSNR（dB） | 平均 SSIM |
+|---|---:|---:|
+| 原版，官方 EMA | 32.07354 | 0.90059943 |
+| 分组移窗，第 0 步 | 31.91802 | 0.89864461 |
+| 分组移窗，第 1,000 步 EMA | 31.92184 | 0.89876238 |
+
+直接切换窗口划分后，8/8 图的 PSNR 与 SSIM 均降低，平均 PSNR 下降 **0.15552 dB**。
+第 1,000 步候选 EMA 比其第 0 步平均回升 **0.00382 dB**，7/8 图的 PSNR 回升，均值仍比
+官方原版低 0.15170 dB。这表明本轮差距在移植官方权重时已经出现，现有 1,000 步配方只
+弥补了很小一部分。建议结束当前全 60 层分组移窗方案的续训。这一结果对应本轮初始化和训练配方。
+结束快照确认两张 NPU 上均无计算进程。
+[对照汇总](../verification/stage6/01-head-origins/step0/comparison.json) ·
+[逐图差值](../verification/stage6/01-head-origins/step0/comparison.csv) ·
+[运行入口](../verification/stage6/01-head-origins/step0/run.sh) ·
+[结束快照](../verification/stage6/01-head-origins/step0/after-npu.log)
