@@ -51,3 +51,45 @@ SimFlowSR 项目页报告 DRCT 高频捕获的局限。局部卷积分支已有�
 [普通配置](../../configs/stage6_02_plain.json) ·
 [高频配置](../../configs/stage6_02_highpass.json) ·
 [云端运行脚本](../verification/stage6/02-high-frequency-residual/run.sh)
+
+## 256 步短测结果（2026-11-30）
+
+三组均从官方 EMA 起步并完成 256 次更新。256 个批次与 1,024 个增强裁块的摘要逐项一致，
+各步全部 916 或 918 个梯度张量有限。三个第 256 步 EMA 均完成同一批 8 图整图评测。
+训练、评测及审计共用时 **31 分 48 秒**。原版、普通和高频的稳定更新中位数分别为
+1.798、1.796 和 1.790 秒，张量分配峰值均约 21.0 GiB。
+
+| 模型 | 平均 Y-PSNR（dB） | 平均 SSIM |
+|---|---:|---:|
+| 官方 EMA | 32.073538 | 0.90059943 |
+| 原版续训 | 32.074563 | 0.90064495 |
+| 普通残差 | 32.074454 | 0.90064521 |
+| 高频残差 | 32.074324 | 0.90064434 |
+
+高频 EMA 比原版续训低 **0.000238 dB**，比普通残差低 **0.000129 dB**，相对两组
+各只有 3/8 图改善，未达晋级门槛。高频 EMA 相对未续训的官方 EMA 高 0.000787 dB，
+其中 0892 单张提高 0.010674 dB，其余 7 张合计下降。结束当前高频支路的续训。
+权重与完整检查点留在云端。原始训练日志另备份于项目忽略目录
+`experiments/stage6-02-launch/training-logs.tar.gz`。结束时两张 NPU 均空闲。
+[三组汇总](../verification/stage6/02-high-frequency-residual/comparison.json) ·
+[逐图对照](../verification/stage6/02-high-frequency-residual/comparison.csv) ·
+[设备状态](../verification/stage6/02-high-frequency-residual/after-npu.log)
+
+### 实时权重对照
+
+用第 256 步训练检查点中的 `model.*` 参数严格回读，使用与 EMA 相同的 8 图、后端和评测协议。
+原版和高频实时权重分别为 32.06351 和 32.06348 dB，高频比原版低 0.000028 dB，5/8 图
+略高。EMA 与实时权重下均未观察到平均 PSNR 收益。
+[实时权重汇总](../verification/stage6/02-high-frequency-residual/live-diagnostic/comparison.json) ·
+[逐图对照](../verification/stage6/02-high-frequency-residual/live-diagnostic/comparison.csv)
+
+### 窗口边界推理诊断
+
+复用官方 EMA，对每张图分别作原相位、水平偏移 4 LR 像素、垂直偏移 4 LR 像素的单次前向，
+裁回同一图像坐标。排除图边 16 LR 像素，在两种相位中比较同一位置距候选窗边界
+1 LR 像素内和至少 3 LR 像素的 BT.601 Y 平方误差。两轴都汇总了两种相位各自靠边的样点。
+靠边时水平轴的平均 MSE 高 0.475%，垂直轴高 0.579%，两轴各有 8/8 图同方向。差异稳定但幅度小，
+可把重叠跨窗注意力作为下个单次前向候选。先测靠后单处、零初始化支路与同窗对照，再根据整图
+PSNR 判断是否值得扩大。这个推理诊断量化窗口相位敏感性，重叠注意力的收益需要另测。
+[窗口逐图诊断](../verification/stage6/02-high-frequency-residual/window-diagnostic.json) ·
+[HAT 论文](https://arxiv.org/abs/2205.04437)

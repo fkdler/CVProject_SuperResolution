@@ -1,0 +1,23 @@
+{
+  "averages": {
+    "baseline_ema": {
+      "psnr": 32.07456270155663,
+      "ssim": 0.9006449545882516
+    },
+    "highpass_ema": {
+      "psnr": 32.074324267907166,
+      "ssim": 0.9006443433967466
+    },
+    "baseline_live": {
+      "psnr": 32.06350992580209,
+      "ssim": 0.900724023841572
+    },
+    "highpass_live": {
+      "psnr": 32.063482160556944,
+      "ssim": 0.900716335975472
+    }
+  },
+  "highpass_minus_baseline_ema_psnr": -0.00023843364946429801,
+  "highpass_minus_baseline_live_psnr": -2.7765245143029915e-05,
+  "highpass_live_improved_images": 5
+}
