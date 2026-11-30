@@ -100,15 +100,21 @@ def load_bundle(net, bundle):
     return report
 
 
-def load_checkpoint_strict(net, checkpoint):
-    """Reject absent/extra/different-dtype parameters before MindSpore loading."""
+def load_checkpoint_strict(net, checkpoint, *, initialized_names=()):
+    """Load exactly the target parameters other than an explicit set of new ones."""
     state = ms.load_checkpoint(str(checkpoint))
     target = net.parameters_dict()
-    if set(state) != set(target):
-        raise ValueError(f"Checkpoint name mismatch: missing={set(target)-set(state)}, extra={set(state)-set(target)}")
-    for name, parameter in target.items():
+    initialized = set(initialized_names)
+    if not initialized <= target.keys():
+        raise ValueError(f"Unknown initialized names: {initialized - target.keys()}")
+    expected = target.keys() - initialized
+    if state.keys() != expected:
+        raise ValueError(f"Checkpoint name mismatch: missing={expected-state.keys()}, extra={state.keys()-expected}")
+    for name in expected:
+        parameter = target[name]
         if state[name].shape != parameter.shape or state[name].dtype != parameter.dtype:
             raise ValueError(f"Checkpoint shape/dtype mismatch: {name}")
+    state.update({name: target[name] for name in initialized})
     missing_net, missing_ckpt = ms.load_param_into_net(net, state, strict_load=True)
     if missing_net or missing_ckpt:
         raise ValueError(f"Strict load failed: {missing_net}, {missing_ckpt}")

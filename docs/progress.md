@@ -16,6 +16,8 @@
 
 - 第 2 轮高频残差已固定三组对照、零初始化验证和 256 步短测门槛。[实验计划](stage6/02-high-frequency-residual.md)
 
+- 高频残差零步验证通过。两条支路对合成非方形与 DIV2K 真实整图均逐字节复现原版输出，投影梯度有限且非零。7d4f 已开始 256 步短测。[第 2 轮验证](stage6/02-high-frequency-residual.md#第-0-步-ascend-验证结果2026-11-30)
+
 Stage5 当前优先提高论文测试集上的绝对 PSNR、SSIM。
 
 ## Stage5 第 17 轮等预算融合替换

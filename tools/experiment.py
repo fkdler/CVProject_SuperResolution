@@ -67,13 +67,15 @@ def checkpoint_info(path, network, *, experiment_config=None):
     return {**info, "kind": kind}
 
 
-def load_model(path, mode, seed, conv_backend="matmul", head_origins="official"):
+def load_model(path, mode, seed, conv_backend="matmul", head_origins="official", detail_residual="none"):
     from drct_ms.runtime import configure_ascend
 
     network = read_json(NETWORK)["network_g"]
     model_config = dict(network)
     if head_origins != "official":
         model_config["head_origins"] = head_origins
+    if detail_residual != "none":
+        model_config["detail_residual"] = detail_residual
     info = checkpoint_info(path, network, experiment_config=model_config)
     info = {**info, "config": model_config}
     ms = configure_ascend(mode, seed)
@@ -81,7 +83,10 @@ def load_model(path, mode, seed, conv_backend="matmul", head_origins="official")
     from drct_ms.models.drct import DRCT
 
     model = DRCT(**model_config, conv_backend=conv_backend)
-    load_checkpoint_strict(model, path)
+    initialized = ()
+    if detail_residual != "none" and info["kind"] == "official_conversion":
+        initialized = ("detail_residual.depthwise", "detail_residual.projection")
+    load_checkpoint_strict(model, path, initialized_names=initialized)
     model.set_train(False)
     return ms, model, info
 
@@ -148,7 +153,8 @@ def train(args):
         raise ValueError("Training requires a positive batch, nonnegative seed and a window-aligned patch")
     dataset = div2k_dataset(args.dataset, plan)
     ms, model, info = load_model(args.pretrained, config["mode"], config["seed"],
-                                 head_origins=plan.get("head_origins", "official"))
+                                 head_origins=plan.get("head_origins", "official"),
+                                 detail_residual=plan.get("detail_residual", "none"))
     if info["kind"] != "official_conversion":
         raise ValueError("Initialize the original baseline from the official EMA; use --resume to continue")
     from drct_ms.training import Trainer
@@ -259,7 +265,7 @@ def evaluate(args):
     execution_pairs, manifest_hash, read_pair = evaluation_inputs(args.split, args.dataset, plan)
     config = plan["training"]
     ms, model, info = load_model(args.checkpoint, config["mode"], config["seed"], args.conv_backend,
-                                 plan.get("head_origins", "official"))
+                                 plan.get("head_origins", "official"), plan.get("detail_residual", "none"))
     from drct_ms.self_ensemble import ENSEMBLE_VIEWS, ensemble_forward
 
     sources = source_hashes()
@@ -397,7 +403,7 @@ def benchmark(args):
     if list(args.shape) not in config["shapes_lr"] or config["warmup"] < 1 or config["repeats"] < 2:
         raise ValueError("Use a predeclared shape, at least one warmup and at least two repetitions")
     ms, model, info = load_model(args.checkpoint, config["mode"], config["seed"], args.conv_backend,
-                                 plan.get("head_origins", "official"))
+                                 plan.get("head_origins", "official"), plan.get("detail_residual", "none"))
     window = info["config"]["window_size"]
     if min(height, width) < window or height % window or width % window:
         raise ValueError("Benchmark dimensions must be positive multiples of the model window")

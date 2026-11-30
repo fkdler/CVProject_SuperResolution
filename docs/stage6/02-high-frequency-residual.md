@@ -34,3 +34,20 @@ SimFlowSR 项目页报告 DRCT 高频捕获的局限。局部卷积分支已有�
 3. 对三组第 256 步 EMA 用相同的 FP32、单次整图前向和 uint8 Y/裁 4 协议在 8 张留出图评测。
    H 的平均 PSNR 须同时超过 B、P，且相对于两组各至少改善 5/8 图，才考虑延长至
    1,000 步。Set14 留作结构和权重冻结后的测试。
+
+## 第 0 步 Ascend 验证结果（2026-11-30）
+
+在 `notebook-7d4f` 的 Ascend 910B4、MindSpore 2.7.2、CANN 8.5.2 上验证。合成
+29×41 输入和 DIV2K 0801 原图经反射补齐后，普通和高频支路的未量化 FP32 输出 SHA-256
+均与原版相同。原版为 916 个参数张量，普通和高频各为 918 个，新增的 34,020 个参数
+初值逐字节一致。高频输入与独立 FP64 参考的最大绝对误差为 1.19e−7，3×3 深度卷积、
+反射边界及常量响应检查通过。普通和高频投影的最大初始梯度绝对值分别为 0.00372505
+和 0.00118071，零投影使深度卷积在第 0 步的梯度按预期为零。
+
+北京时间 22:27:23 开始 256 步短测。逻辑设备 0 串行运行原版、普通残差，设备 1
+运行高频残差。运行目录为 `/home/ma-user/work/stage6_02_detail_20261130`。
+[对齐报告](../verification/stage6/02-high-frequency-residual/parity.json) ·
+[原版配置](../../configs/stage6_02_baseline.json) ·
+[普通配置](../../configs/stage6_02_plain.json) ·
+[高频配置](../../configs/stage6_02_highpass.json) ·
+[云端运行脚本](../verification/stage6/02-high-frequency-residual/run.sh)
