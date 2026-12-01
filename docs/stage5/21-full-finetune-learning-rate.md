@@ -18,4 +18,6 @@
 
 方案已固定。单卡驱动按两个共同边界执行，完整检查点存入持久工作盘。实时与 EMA 全图评测使用同一入口，并核对两份权重来自同一步训练。归档与汇总分别由云端驱动和配对审计生成。[对照配置](../../configs/stage5_21_lr_control.json) · [低学习率配置](../../configs/stage5_21_lr_lower.json) · [云端驱动](../verification/stage5/21-full-finetune-learning-rate/run.sh) · [配对审计](../../tools/audit_learning_rate.py)
 
-2026-12-01，现有 `notebook-2604` 实测为单张 32 GiB Ascend 910B4，预置 Python 3.11.10、MindSpore 2.7.2 和 CANN 8.5.2。两组在已有 DIV2K 32/8 拆分上各完成两步，2 个批次和 8 个增强样本指纹逐一相同，每步 916 个梯度张量有限。对照组的第 2 步实时权重严格回读并通过全部 8 图评测。这些记录用于确认两条训练路径和实时权重评测入口。正式训练等待完整 DIV2K 800/8 拆分的逐图校验。[短验收](../verification/stage5/21-full-finetune-learning-rate/pilot.json)
+2026-12-01，现有 `notebook-2604` 实测为单张 32 GiB Ascend 910B4，预置 Python 3.11.10、MindSpore 2.7.2 和 CANN 8.5.2。两组在已有 DIV2K 32/8 拆分上各完成两步，2 个批次和 8 个增强样本指纹逐一相同，每步 916 个梯度张量有限。对照组的第 2 步实时权重严格回读并通过全部 8 图评测。这些记录用于确认两条训练路径和实时权重评测入口。[短验收](../verification/stage5/21-full-finetune-learning-rate/pilot.json)
+
+正式数据恢复后，将 808 张 HR 与 808 张 LR 逐文件对照已有清单，两类均通过 SHA-256 校验。Notebook 重启后发现启动脚本写入了无效的数据就绪标记，上一轮正式训练未运行。重新核对数据清单、官方 EMA 与两组配置后修正标记，于 2026-12-02 00:11:28（北京时间）启动正式任务，并确认对照组实际写出更新记录。检查点保存在 `/home/ma-user/work/stage5_21_learning_rate_20261201` 下的对应组别与步数目录。[数据恢复校验](../verification/stage5/21-full-finetune-learning-rate/recovery.log) · [正式输入哈希](../verification/stage5/21-full-finetune-learning-rate/input-sha256.txt) · [云端启动时间](../verification/stage5/21-full-finetune-learning-rate/started.txt)
