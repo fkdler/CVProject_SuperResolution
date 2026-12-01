@@ -1,9 +1,9 @@
-# 第 3 轮 · 单处重叠跨窗注意力
+# 第 20 轮 · 单处重叠跨窗注意力
 
-第 2 轮窗口相位诊断在同一像素上测得，靠近窗口边界时，两轴的 Y-MSE 分别高 0.475% 和
+第 19 轮窗口相位诊断在同一像素上测得，靠近窗口边界时，两轴的 Y-MSE 分别高 0.475% 和
 0.579%，各有 8/8 图同方向。借鉴 HAT 的重叠键值窗口，在 DRCT-L 最后一个 RDG 经原有
 LayerNorm 和 PatchUnEmbed 后、主干末端 3×3 卷积前加入一个注意力残差。
-[窗口相位诊断](02-high-frequency-residual.md#窗口边界推理诊断) ·
+[窗口相位诊断](19-high-frequency-residual.md#窗口边界推理诊断) ·
 [HAT §3.2.3](https://arxiv.org/html/2205.04437v3#S3.SS2.SSS3)
 
 ## 组别与实现
@@ -61,10 +61,10 @@ CANN 8.5.2、PYNATIVE 和 FP32。小图中，窗边外侧的同一个查询对�
 预先定义的三组 256 步 DIV2K 画质筛选。云端运行目录
 `/home/ma-user/work/stage6_03_overlap_20261201` 保留检查点，完整日志另备份于项目忽略目录
 `experiments/stage6-03-launch/smoke-logs.tar.gz`。
-[零步与窗口几何](../verification/stage6/03-single-overlap-attention/parity.json) ·
-[三组训练及回读](../verification/stage6/03-single-overlap-attention/smoke.json) ·
-[复现实验脚本](../verification/stage6/03-single-overlap-attention/run.sh) ·
-[设备状态](../verification/stage6/03-single-overlap-attention/after-npu.log)
+[零步与窗口几何](../verification/stage5/20-single-overlap-attention/parity.json) ·
+[三组训练及回读](../verification/stage5/20-single-overlap-attention/smoke.json) ·
+[复现实验脚本](../verification/stage5/20-single-overlap-attention/run.sh) ·
+[设备状态](../verification/stage5/20-single-overlap-attention/after-npu.log)
 
 ## 256 步画质筛选（2026-12-01）
 
@@ -91,7 +91,7 @@ CANN 8.5.2、PYNATIVE 和 FP32。小图中，窗边外侧的同一个查询对�
 两张 NPU 结束时均空闲。完整检查点保存在云端
 `/home/ma-user/work/stage6_03_screen_20261201`，原始日志另备份于项目忽略目录
 `experiments/stage6-03-screen/training-logs.tar.gz`。
-[三组汇总](../verification/stage6/03-single-overlap-attention/screen-256/comparison.json) ·
-[逐图指标](../verification/stage6/03-single-overlap-attention/screen-256/comparison.csv) ·
-[运行脚本](../verification/stage6/03-single-overlap-attention/screen-256/run.sh) ·
-[设备状态](../verification/stage6/03-single-overlap-attention/screen-256/after-npu.log)
+[三组汇总](../verification/stage5/20-single-overlap-attention/screen-256/comparison.json) ·
+[逐图指标](../verification/stage5/20-single-overlap-attention/screen-256/comparison.csv) ·
+[运行脚本](../verification/stage5/20-single-overlap-attention/screen-256/run.sh) ·
+[设备状态](../verification/stage5/20-single-overlap-attention/screen-256/after-npu.log)

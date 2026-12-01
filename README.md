@@ -3,8 +3,8 @@
 CV 课程大作业，目标运行环境为 **MindSpore 2.7.2 / Ascend 910B4**。
 当前已编写完整MindSpore DRCT-L、严格权重转换和逐层/完整输出对齐工具。
 Ascend PYNATIVE和GRAPH O0合成输入对齐均通过；Stage3的Set14完整推理和14图跨框架对齐已完成。
-Stage4 已完成短训与跨进程恢复，Stage5 的优化实验见[轮次索引](docs/stage5/README.md)。
-当前研究进入 [Stage6 · 通用 ×4 超分的单次前向网络结构](docs/stage6/README.md)，首个候选研究同层注意力头的不同窗口起点。
+Stage4 已完成短训与跨进程恢复，所有后续优化统一记录于 [Stage5](docs/stage5/README.md)。
+Stage5 以官方 DRCT-L EMA 为起点，当前执行第 21 轮全量微调的学习率对照。
 
 **计算约束：所有模型、参考生成、权重转换和数值测试仅在ModelArts执行。**
 本地仅编辑源码、静态检查、整理和传输文件，不安装或调用任何推理框架。

@@ -1,9 +1,9 @@
-# 第 2 轮 · 高频残差支路
+# 第 19 轮 · 高频残差支路
 
-目标是在 DRCT-L ×4 上检验高频输入是否能改善单次前向重建。第 1 轮全 60 层改窗在第 0 步即损失
+目标是在 DRCT-L ×4 上检验高频输入是否能改善单次前向重建。第 18 轮全 60 层改窗在第 0 步即损失
 0.15552 dB，现有 1,000 步配方只回升 0.00382 dB。本轮从官方 EMA 的原始函数起步。
 SimFlowSR 项目页报告 DRCT 高频捕获的局限。局部卷积分支已有单图超分实验先例。
-[第 1 轮诊断](01-head-origins.md#第-0-步官方-ema-迁移诊断2026-11-30) ·
+[第 18 轮诊断](18-head-origins.md#第-0-步官方-ema-迁移诊断2026-11-30) ·
 [SimFlowSR 项目页](https://ming053l.github.io/SimFlowSR/) ·
 [Multi-attention Fusion Transformer](https://www.nature.com/articles/s41598-024-60579-5)
 
@@ -46,11 +46,11 @@ SimFlowSR 项目页报告 DRCT 高频捕获的局限。局部卷积分支已有�
 
 北京时间 22:27:23 开始 256 步短测。逻辑设备 0 串行运行原版、普通残差，设备 1
 运行高频残差。运行目录为 `/home/ma-user/work/stage6_02_detail_20261130`。
-[对齐报告](../verification/stage6/02-high-frequency-residual/parity.json) ·
+[对齐报告](../verification/stage5/19-high-frequency-residual/parity.json) ·
 [原版配置](../../configs/stage6_02_baseline.json) ·
 [普通配置](../../configs/stage6_02_plain.json) ·
 [高频配置](../../configs/stage6_02_highpass.json) ·
-[云端运行脚本](../verification/stage6/02-high-frequency-residual/run.sh)
+[云端运行脚本](../verification/stage5/19-high-frequency-residual/run.sh)
 
 ## 256 步短测结果（2026-11-30）
 
@@ -71,17 +71,17 @@ SimFlowSR 项目页报告 DRCT 高频捕获的局限。局部卷积分支已有�
 其中 0892 单张提高 0.010674 dB，其余 7 张合计下降。结束当前高频支路的续训。
 权重与完整检查点留在云端。原始训练日志另备份于项目忽略目录
 `experiments/stage6-02-launch/training-logs.tar.gz`。结束时两张 NPU 均空闲。
-[三组汇总](../verification/stage6/02-high-frequency-residual/comparison.json) ·
-[逐图对照](../verification/stage6/02-high-frequency-residual/comparison.csv) ·
-[设备状态](../verification/stage6/02-high-frequency-residual/after-npu.log)
+[三组汇总](../verification/stage5/19-high-frequency-residual/comparison.json) ·
+[逐图对照](../verification/stage5/19-high-frequency-residual/comparison.csv) ·
+[设备状态](../verification/stage5/19-high-frequency-residual/after-npu.log)
 
 ### 实时权重对照
 
 用第 256 步训练检查点中的 `model.*` 参数严格回读，使用与 EMA 相同的 8 图、后端和评测协议。
 原版和高频实时权重分别为 32.06351 和 32.06348 dB，高频比原版低 0.000028 dB，5/8 图
 略高。EMA 与实时权重下均未观察到平均 PSNR 收益。
-[实时权重汇总](../verification/stage6/02-high-frequency-residual/live-diagnostic/comparison.json) ·
-[逐图对照](../verification/stage6/02-high-frequency-residual/live-diagnostic/comparison.csv)
+[实时权重汇总](../verification/stage5/19-high-frequency-residual/live-diagnostic/comparison.json) ·
+[逐图对照](../verification/stage5/19-high-frequency-residual/live-diagnostic/comparison.csv)
 
 ### 窗口边界推理诊断
 
@@ -91,5 +91,5 @@ SimFlowSR 项目页报告 DRCT 高频捕获的局限。局部卷积分支已有�
 靠边时水平轴的平均 MSE 高 0.475%，垂直轴高 0.579%，两轴各有 8/8 图同方向。差异稳定但幅度小，
 可把重叠跨窗注意力作为下个单次前向候选。先测靠后单处、零初始化支路与同窗对照，再根据整图
 PSNR 判断是否值得扩大。这个推理诊断量化窗口相位敏感性，重叠注意力的收益需要另测。
-[窗口逐图诊断](../verification/stage6/02-high-frequency-residual/window-diagnostic.json) ·
+[窗口逐图诊断](../verification/stage5/19-high-frequency-residual/window-diagnostic.json) ·
 [HAT 论文](https://arxiv.org/abs/2205.04437)

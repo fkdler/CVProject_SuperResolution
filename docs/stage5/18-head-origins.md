@@ -1,4 +1,4 @@
-# 第 1 轮 · 同层注意力头使用两个窗口起点
+# 第 18 轮 · 同层注意力头使用两个窗口起点
 
 2026-11-30 冻结首版规格。基线源码版本为 `5057c61`，目标环境为 MindSpore 2.7.2、Ascend 910B4、PYNATIVE、FP32、matmul 卷积。已完成目标设备正确性验证及配对容量测量，正式训练待批准。
 
@@ -33,7 +33,7 @@ python -m tools.verify_head_origins --output /home/ma-user/work/stage6-01-alignm
 
 ## Ascend 正确性实测（2026-11-30）
 
-在预置 Python 3.11.10 / MindSpore 2.7.2 / CANN 8.5.2 / Ascend 910B4 环境以 PYNATIVE 执行，最终报告 936/936 项通过。两种分组配置加载后与基线的 916 个具名参数逐张量字节摘要一致，元素共 27,580,719 个。真实半窗偏移的整网输出有限，且与原版存在差异。[逐项报告](../verification/stage6/01-head-origins/alignment.json) · [环境](../verification/stage6/01-head-origins/environment.txt)
+在预置 Python 3.11.10 / MindSpore 2.7.2 / CANN 8.5.2 / Ascend 910B4 环境以 PYNATIVE 执行，最终报告 936/936 项通过。两种分组配置加载后与基线的 916 个具名参数逐张量字节摘要一致，元素共 27,580,719 个。真实半窗偏移的整网输出有限，且与原版存在差异。[逐项报告](../verification/stage5/18-head-origins/alignment.json) · [环境](../verification/stage5/18-head-origins/environment.txt)
 
 | 对照 | 最大绝对误差 |
 |---|---:|
@@ -42,15 +42,15 @@ python -m tools.verify_head_origins --output /home/ma-user/work/stage6-01-alignm
 | 同起点输入梯度 | 1.22e−9 |
 | 同起点全部参数梯度中最大值（conv_last.weight） | 1.58e−8 |
 
-首次运行的数值项均通过，两项参数摘要检查失败。第二次在相同加载时点逐名核对，两套权重均一致，差异位于基线执行追踪与反向之后。逐层追踪中的 CellList 切片重建了容器，部分具名参数丢失原路径前缀。追踪改为逐索引访问并保留执行前后的完整参数摘要检查，第三次复跑全部通过。三次运行沿用同一模型、官方权重和容差。预置框架运行时提示 te wheel 7.8 版本匹配警告，本轮验证使用原环境完成。[前两次诊断](../verification/stage6/01-head-origins/diagnostic.json)
+首次运行的数值项均通过，两项参数摘要检查失败。第二次在相同加载时点逐名核对，两套权重均一致，差异位于基线执行追踪与反向之后。逐层追踪中的 CellList 切片重建了容器，部分具名参数丢失原路径前缀。追踪改为逐索引访问并保留执行前后的完整参数摘要检查，第三次复跑全部通过。三次运行沿用同一模型、官方权重和容差。预置框架运行时提示 te wheel 7.8 版本匹配警告，本轮验证使用原环境完成。[前两次诊断](../verification/stage5/18-head-origins/diagnostic.json)
 
-云端三个报告分别位于 `/home/ma-user/work/stage6_01_20261130/{alignment,alignment02,alignment03}/report.json`。最终验证进程已退出。本轮只运行合成输入的正确性验证，DIV2K 与测试集画质待测。[结束时设备状态](../verification/stage6/01-head-origins/after_alignment.log)
+云端三个报告分别位于 `/home/ma-user/work/stage6_01_20261130/{alignment,alignment02,alignment03}/report.json`。最终验证进程已退出。本轮只运行合成输入的正确性验证，DIV2K 与测试集画质待测。[结束时设备状态](../verification/stage5/18-head-origins/after_alignment.log)
 
 ## Ascend 配对容量实测（2026-11-30）
 
 B/C 从同一个官方 EMA 起跑，在各自独立进程中执行 32+32 步。两组 64 个 LR/HR 批次的字节哈希、裁剪、增强及学习率逐步一致。每一步均得到 916 个有限梯度张量，两个恢复进程都逐项读回了 3,667 个状态张量。恢复前后的下一批次哈希一致。训练保留原定 FP32 `matmul`、ReferenceAdam 和 EMA。恢复验证覆盖优化器、模型、EMA 和采样位置，跨进程 DropPath 随机流仍按现有训练入口的记录解释。
 
-默认 `matmul` 的官方 EMA 和 B 第 32 步均完成整图评测，C 在首张验证图 0879 的重建阶段申请 9,059,696,640 字节的 Stack 输出失败。五份正式短测评测和四个延迟基准统一使用已有的 `matmul_chunked` 后端。该后端按行分块做相同的 FP32 卷积，每张图执行一次网络前向。该图由 LR 468×510 补齐至 480×512。[分块卷积验证](../stage5/01-matmul-row-chunks.md) · [容量原始记录](../verification/stage6/01-head-origins/capacity)
+默认 `matmul` 的官方 EMA 和 B 第 32 步均完成整图评测，C 在首张验证图 0879 的重建阶段申请 9,059,696,640 字节的 Stack 输出失败。五份正式短测评测和四个延迟基准统一使用已有的 `matmul_chunked` 后端。该后端按行分块做相同的 FP32 卷积，每张图执行一次网络前向。该图由 LR 468×510 补齐至 480×512。[分块卷积验证](./01-matmul-row-chunks.md) · [容量原始记录](../verification/stage5/18-head-origins/capacity)
 
 | 权重 | DIV2K 验证 8 图 PSNR（dB） | SSIM |
 |---|---:|---:|
@@ -62,7 +62,7 @@ B/C 从同一个官方 EMA 起跑，在各自独立进程中执行 32+32 步。�
 
 短测采用 32 张训练图，64 步时 EMA 仍保留约 93.8% 的初始权重系数。PSNR 差距在第 32 和第 64 步基本持平，画质判据仍按正式训练及其验证曲线评估。
 
-第 64 步 C 相对 B 低 0.15557 dB、0.00196 SSIM，相对 A 低 0.15558 dB。两个比较中 C 都改善 0/8 图，第 32 步同样为 0/8。官方 EMA 在两个卷积后端的逐图最大差异为 0.00001156 dB 和 0.00000011 SSIM。短测差距远大于这次后端变动在 A 上的实测差异。[逐图报告](../verification/stage6/01-head-origins/capacity/c64_eval_chunked/report.json) · [配对审计](../verification/stage6/01-head-origins/capacity/summary.json) · [默认后端失败日志](../verification/stage6/01-head-origins/capacity/c32_eval.log)
+第 64 步 C 相对 B 低 0.15557 dB、0.00196 SSIM，相对 A 低 0.15558 dB。两个比较中 C 都改善 0/8 图，第 32 步同样为 0/8。官方 EMA 在两个卷积后端的逐图最大差异为 0.00001156 dB 和 0.00000011 SSIM。短测差距远大于这次后端变动在 A 上的实测差异。[逐图报告](../verification/stage5/18-head-origins/capacity/c64_eval_chunked/report.json) · [配对审计](../verification/stage5/18-head-origins/capacity/summary.json) · [默认后端失败日志](../verification/stage5/18-head-origins/capacity/c32_eval.log)
 
 | 容量指标 | B 原版 | C 分组移窗 |
 |---|---:|---:|
@@ -77,7 +77,7 @@ B/C 从同一个官方 EMA 起跑，在各自独立进程中执行 32+32 步。�
 | LR 64×64 单次前向 P50 / P95 | 261 / 289 ms | 401 / 461 ms |
 | LR 256×256 单次前向 P50 / P95 | 1,235 / 1,245 ms | 1,418 / 1,428 ms |
 
-每个稳态训练统计排除两个进程各自的首步，包含 62 步。延迟基准使用第 64 步 EMA，使用同一输入，首次前向后预热 5 次并计时 20 次，计时两端同步。原版初始化进程的首步为 159.98 秒，B/C 恢复进程的首步分别为 35.81 和 40.79 秒。短测各进程合计约 28.63 分钟，含默认后端的失败尝试及其前置对照。[原始报告与时间戳](../verification/stage6/01-head-origins/capacity/progress.log)
+每个稳态训练统计排除两个进程各自的首步，包含 62 步。延迟基准使用第 64 步 EMA，使用同一输入，首次前向后预热 5 次并计时 20 次，计时两端同步。原版初始化进程的首步为 159.98 秒，B/C 恢复进程的首步分别为 35.81 和 40.79 秒。短测各进程合计约 28.63 分钟，含默认后端的失败尝试及其前置对照。[原始报告与时间戳](../verification/stage5/18-head-origins/capacity/progress.log)
 
 ### 正式训练规模与费用
 
@@ -89,11 +89,11 @@ B/C 从同一个官方 EMA 起跑，在各自独立进程中执行 32+32 步。�
 | 10,000 | 14.98 卡时 / ¥312 | 29.94 卡时 / ¥624 | 3.70 / 7.40 GiB |
 | 20,000 | 29.94 卡时 / ¥624 | 59.86 卡时 / ¥1,247 | 5.76 / 11.51 GiB |
 
-每条轨迹按保留最近两份完整训练状态和每轮验证的 EMA 估算。完整状态实测 421.08 MiB，EMA 105.26 MiB。正式拆分的 800 个训练对和原有 8 个验证对合计 3.56 GiB，数值取自官方 ZIP 目录内 PNG 字节数。单卡串行的首批 5,000 步方案可为新增数据、权重和临时文件预留约 8 GiB。多实例并行需要分别准备数据和存储。[数据容量依据](../verification/stage6/01-head-origins/capacity/full_div2k_storage.json) · [官方 DIV2K 拆分](https://data.vision.ee.ethz.ch/cvl/DIV2K/)
+每条轨迹按保留最近两份完整训练状态和每轮验证的 EMA 估算。完整状态实测 421.08 MiB，EMA 105.26 MiB。正式拆分的 800 个训练对和原有 8 个验证对合计 3.56 GiB，数值取自官方 ZIP 目录内 PNG 字节数。单卡串行的首批 5,000 步方案可为新增数据、权重和临时文件预留约 8 GiB。多实例并行需要分别准备数据和存储。[数据容量依据](../verification/stage5/18-head-origins/capacity/full_div2k_storage.json) · [官方 DIV2K 拆分](https://data.vision.ee.ethz.ch/cvl/DIV2K/)
 
 建议首批采用 seed 0，每组 5,000 步，每 1,000 步验证一次，预算按约 ¥180 计算费预留余量。按已固定的验证晋级判据决定是否投第二个种子，先用这条验证曲线判断候选能否收复初始差距。正式训练待确认额度和批准。
 
-短测证据位于云端 `/home/ma-user/work/stage6_01_20261130/capacity`，包含源文件哈希、步级日志、逐图指标、检查点标识及运行命令。权重保留在云端。最终设备快照显示本轮计算进程均已退出。[结束时设备状态](../verification/stage6/01-head-origins/capacity/after_npu.log)
+短测证据位于云端 `/home/ma-user/work/stage6_01_20261130/capacity`，包含源文件哈希、步级日志、逐图指标、检查点标识及运行命令。权重保留在云端。最终设备快照显示本轮计算进程均已退出。[结束时设备状态](../verification/stage5/18-head-origins/capacity/after_npu.log)
 
 ### 贵阳规格短测
 
@@ -115,7 +115,7 @@ python -m tools.measure_stage6_hardware --devices 0 1 --output /home/ma-user/wor
 本地静态检查通过。两种规格的运行证据见下节。
 ### 贵阳规格实测（2026-11-30）
 
-单卡 `notebook-485a` 实际为 1×910B3，每卡 HBM 64 GiB。双卡 `notebook-4ce5` 实际为 2×910B4，每卡 HBM 32 GiB。两端均为 ARM64、MindSpore 2.7.2、CANN 8.5.2。双卡运行快照确认训练进程分别位于物理 NPU 3、6。四条轨迹均完成 18 步，恢复各核对 3,667 个状态张量，全部 916 个梯度张量逐步有限。跨 Notebook 核对了模型配置、源码与官方 EMA 哈希、数据清单与全部 18 个批次字节哈希。四份第 18 步 EMA 均完成 8 图验证。[对照审计](../verification/stage6/01-head-origins/guiyang-hardware/comparison.json) · [双卡进程记录](../verification/stage6/01-head-origins/guiyang-hardware/dual/concurrent_processes.txt)
+单卡 `notebook-485a` 实际为 1×910B3，每卡 HBM 64 GiB。双卡 `notebook-4ce5` 实际为 2×910B4，每卡 HBM 32 GiB。两端均为 ARM64、MindSpore 2.7.2、CANN 8.5.2。双卡运行快照确认训练进程分别位于物理 NPU 3、6。四条轨迹均完成 18 步，恢复各核对 3,667 个状态张量，全部 916 个梯度张量逐步有限。跨 Notebook 核对了模型配置、源码与官方 EMA 哈希、数据清单与全部 18 个批次字节哈希。四份第 18 步 EMA 均完成 8 图验证。[对照审计](../verification/stage5/18-head-origins/guiyang-hardware/comparison.json) · [双卡进程记录](../verification/stage5/18-head-origins/guiyang-hardware/dual/concurrent_processes.txt)
 
 | 指标 | 单卡 snt9b2，B / C 串行 | 双卡 snt9b1，B / C 并行 |
 |---|---:|---:|
@@ -138,12 +138,12 @@ python -m tools.measure_stage6_hardware --devices 0 1 --output /home/ma-user/wor
 
 外推按实测均值和每 1,000 步一次保存、恢复与验证，双卡按整台实例计费。短测折算和外推均从计算开始，费用以截图参考价计算，另需考虑启动、数据传输、闲置和存储。正式 800 图的数据读取也需实测。两套中优先使用双卡 snt9b1。若以一小时为决策窗口，可把第 1,000 步作为可续跑的检查点。正式训练待批准。
 
-云端证据位于两台 Notebook 各自的 `/home/ma-user/work/drct_stage6_hw_20261130/result`。日志和报告已回收，权重留在云端。结束快照确认两个实例的 NPU 计算进程均已退出。[单卡结束快照](../verification/stage6/01-head-origins/guiyang-hardware/single/after_npu.log) · [双卡结束快照](../verification/stage6/01-head-origins/guiyang-hardware/dual/after_npu.log)
+云端证据位于两台 Notebook 各自的 `/home/ma-user/work/drct_stage6_hw_20261130/result`。日志和报告已回收，权重留在云端。结束快照确认两个实例的 NPU 计算进程均已退出。[单卡结束快照](../verification/stage5/18-head-origins/guiyang-hardware/single/after_npu.log) · [双卡结束快照](../verification/stage5/18-head-origins/guiyang-hardware/dual/after_npu.log)
 ### 双卡下的 batch 1 / batch 4 吞吐短测（2026-11-30）
 
 在贵阳 `notebook-4ce5` 的两张 910B4 上复用官方 EMA 和固定的 32/8 图 DIV2K 清单。原版 B 和候选 C 各占一张卡，依次运行两种 batch 设置。使用官方 ×4 YAML 的 LR64/HR256 裁剪和每卡 batch 4 作为其中一个配置。两种训练均采用 FP32、ReferenceAdam 和 `matmul`，验证采用原定的单次整图前向及 `matmul_chunked`。
 
-每组共处理 64 个裁剪，在前 8 个裁剪后保存并跨进程恢复。batch 1 为 8+56 次更新，batch 4 为 2+14 次更新。四条轨迹的 64 个 LR/HR 裁剪逐一哈希一致，恢复均逐项校验了 3,667 个状态，全部 916 个梯度逐步有限，四份 EMA 均严格加载并完成 8 图验证。[运行入口](../../tools/measure_stage6_hardware.py) · [对照报告](../verification/stage6/01-head-origins/batch-comparison/comparison.json)
+每组共处理 64 个裁剪，在前 8 个裁剪后保存并跨进程恢复。batch 1 为 8+56 次更新，batch 4 为 2+14 次更新。四条轨迹的 64 个 LR/HR 裁剪逐一哈希一致，恢复均逐项校验了 3,667 个状态，全部 916 个梯度逐步有限，四份 EMA 均严格加载并完成 8 图验证。[运行入口](../../tools/measure_stage6_hardware.py) · [对照报告](../verification/stage5/18-head-origins/batch-comparison/comparison.json)
 
 | 指标 | B batch 1 | B batch 4 | C batch 1 | C batch 4 |
 |---|---:|---:|---:|---:|
@@ -165,7 +165,7 @@ python -m tools.measure_stage6_hardware --devices 0 1 --output /home/ma-user/wor
 
 外推沿用 37.364 元/小时参考价和每 1,000 裁剪或每 1,000 次更新（按表格口径）一次恢复、保存与验证的开销。费用范围为计算，训练速率来自 32 图短测，正式 800 图读盘耗时有待校正。固定裁剪数时，batch 4 的更新次数为 batch 1 的四分之一，EMA 按更新步推进。固定 1,000 次更新时，batch 4 约 52 分钟，可在同一轮处理 4,000 个裁剪。短测已验证运行和吞吐，充分训练的画质仍需通过配对验证确认。
 
-云端证据位于 `/home/ma-user/work/drct_stage6_hw_20261130/batch-comparison`，源文件哈希、配置、逐步及逐图报告已同步。结束快照确认两张 NPU 的进程均已退出，正式训练待批准。[结束快照](../verification/stage6/01-head-origins/batch-comparison/after_npu.log)
+云端证据位于 `/home/ma-user/work/drct_stage6_hw_20261130/batch-comparison`，源文件哈希、配置、逐步及逐图报告已同步。结束快照确认两张 NPU 的进程均已退出，正式训练待批准。[结束快照](../verification/stage5/18-head-origins/batch-comparison/after_npu.log)
 
 ### 首次正式配对训练（2026-11-30）
 
@@ -176,9 +176,9 @@ EMA 初始化，使用完整 800 张 DIV2K 官方 bicubic ×4 训练图和已冻
 对照官方 EMA，采用单次整图前向、`matmul_chunked` 和 uint8 Y/裁4 协议。第 500 步
 用于保存恢复状态，最终画质比较使用第 1,000 步权重。跨进程 DropPath 随机流仍受现有
 恢复语义约束。[原版](../../configs/stage6_01_formal_baseline.json) · [候选](../../configs/stage6_01_formal_candidate.json) · [数据拆分](../../configs/div2k_stage6_formal_selection.json)
-完成时间为北京时间 20:38:01，从 19:39:52 开始训练到三组验证结束耗时 **58 分 09 秒**。含新实例环境核对和全量数据准备约 84 分钟。替代实例的两卡均为 910B4，运行时为 Python 3.11.10、MindSpore 2.7.2、CANN 8.5.2。官方训练归档经 HTTP Range 获取，分段校验 ETag、字节范围和长度，解包时校验 PNG CRC 及内容哈希。已复核历史短测的 32 张训练图和 8 张固定验证图。临时下载错误涉及三个分片，补齐后方开始训练。全量清单 SHA-256 为 `d1992c960188f3ee0f9d6552438d1b8a51b9be6b26c22047c96cdee5f9c04642`。[数据准备日志](../verification/stage6/01-head-origins/formal-1000/prepare.log)
+完成时间为北京时间 20:38:01，从 19:39:52 开始训练到三组验证结束耗时 **58 分 09 秒**。含新实例环境核对和全量数据准备约 84 分钟。替代实例的两卡均为 910B4，运行时为 Python 3.11.10、MindSpore 2.7.2、CANN 8.5.2。官方训练归档经 HTTP Range 获取，分段校验 ETag、字节范围和长度，解包时校验 PNG CRC 及内容哈希。已复核历史短测的 32 张训练图和 8 张固定验证图。临时下载错误涉及三个分片，补齐后方开始训练。全量清单 SHA-256 为 `d1992c960188f3ee0f9d6552438d1b8a51b9be6b26c22047c96cdee5f9c04642`。[数据准备日志](../verification/stage5/18-head-origins/formal-1000/prepare.log)
 
-原版和候选每组完成 1,000 次更新、处理 4,000 个裁剪。所有 1,000 个批次和 4,000 个样本哈希逐项一致。每步 916 个梯度张量均有限。第 500 步后，两组各逐项恢复 3,667 个状态张量，恢复后的首批次与保存记录一致。排除两段首步后的稳定步均值为原版 2.780 秒、候选 2.995 秒。每卡的训练显存分配峰值约 21.00 GiB。[训练与评测审计](../verification/stage6/01-head-origins/formal-1000/audit.json)
+原版和候选每组完成 1,000 次更新、处理 4,000 个裁剪。所有 1,000 个批次和 4,000 个样本哈希逐项一致。每步 916 个梯度张量均有限。第 500 步后，两组各逐项恢复 3,667 个状态张量，恢复后的首批次与保存记录一致。排除两段首步后的稳定步均值为原版 2.780 秒、候选 2.995 秒。每卡的训练显存分配峰值约 21.00 GiB。[训练与评测审计](../verification/stage5/18-head-origins/formal-1000/audit.json)
 
 | 权重 | DIV2K 验证 8 图 PSNR（dB） | SSIM |
 |---|---:|---:|
@@ -186,9 +186,9 @@ EMA 初始化，使用完整 800 张 DIV2K 官方 bicubic ×4 训练图和已冻
 | B，原版第 1,000 步 EMA | 32.07249 | 0.90070634 |
 | C，分组移窗第 1,000 步 EMA | 31.92184 | 0.89876238 |
 
-候选相对原版继续训练组低 0.15066 dB，相对官方 EMA 低 0.15170 dB。两个对照均为 0/8 图改善，未达到本轮晋级判据。当前结论适用于这套 1,000 步继续训练条件。Set14 留作冻结后的测试。[官方逐图](../verification/stage6/01-head-origins/formal-1000/official/validation/per_image.csv) · [原版逐图](../verification/stage6/01-head-origins/formal-1000/baseline/validation/per_image.csv) · [候选逐图](../verification/stage6/01-head-origins/formal-1000/candidate/validation/per_image.csv)
+候选相对原版继续训练组低 0.15066 dB，相对官方 EMA 低 0.15170 dB。两个对照均为 0/8 图改善，未达到本轮晋级判据。当前结论适用于这套 1,000 步继续训练条件。Set14 留作冻结后的测试。[官方逐图](../verification/stage5/18-head-origins/formal-1000/official/validation/per_image.csv) · [原版逐图](../verification/stage5/18-head-origins/formal-1000/baseline/validation/per_image.csv) · [候选逐图](../verification/stage5/18-head-origins/formal-1000/candidate/validation/per_image.csv)
 
-第 500 步和第 1,000 步的完整训练状态与 EMA 均在云端 `/home/ma-user/work/stage6_01_formal_20261130/{baseline,candidate}/step{500,1000}/`。本地详细日志和完整清单归档位于项目忽略目录 `experiments/stage6-formal-records.tar.gz`。设备结束快照显示两卡计算进程均已退出。[结束快照](../verification/stage6/01-head-origins/formal-1000/after_npu.log)
+第 500 步和第 1,000 步的完整训练状态与 EMA 均在云端 `/home/ma-user/work/stage6_01_formal_20261130/{baseline,candidate}/step{500,1000}/`。本地详细日志和完整清单归档位于项目忽略目录 `experiments/stage6-formal-records.tar.gz`。设备结束快照显示两卡计算进程均已退出。[结束快照](../verification/stage5/18-head-origins/formal-1000/after_npu.log)
 
 ### 第 0 步官方 EMA 迁移诊断（2026-11-30）
 
@@ -208,7 +208,7 @@ EMA 初始化，使用完整 800 张 DIV2K 官方 bicubic ×4 训练图和已冻
 官方原版低 0.15170 dB。这表明本轮差距在移植官方权重时已经出现，现有 1,000 步配方只
 弥补了很小一部分。建议结束当前全 60 层分组移窗方案的续训。这一结果对应本轮初始化和训练配方。
 结束快照确认两张 NPU 上均无计算进程。
-[对照汇总](../verification/stage6/01-head-origins/step0/comparison.json) ·
-[逐图差值](../verification/stage6/01-head-origins/step0/comparison.csv) ·
-[运行入口](../verification/stage6/01-head-origins/step0/run.sh) ·
-[结束快照](../verification/stage6/01-head-origins/step0/after-npu.log)
+[对照汇总](../verification/stage5/18-head-origins/step0/comparison.json) ·
+[逐图差值](../verification/stage5/18-head-origins/step0/comparison.csv) ·
+[运行入口](../verification/stage5/18-head-origins/step0/run.sh) ·
+[结束快照](../verification/stage5/18-head-origins/step0/after-npu.log)

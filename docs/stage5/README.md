@@ -1,6 +1,10 @@
 # Stage5 改进与消融总览
 
-已完成原版短训基线、01–17 轮实验及原有 21 个固定条件的 Set14 补测。当前优先提高测试集上的绝对画质。第 14 轮官方四起点在 Set14 达到 **29.65427 dB / 0.80201529**，PSNR 最高。第 17 轮真实邻域双权重融合达到 **29.65079 dB / 0.80209489**，SSIM 最高。两组均先在 DIV2K 验证，再冻结到 Set14。 [Set14 补测](set14-frozen-comparison.md) · [四起点归一化](14-multi-origin-fusion.md) · [等预算融合替换](17-neighborhood-fusion.md)
+全部优化及结构实验均归入 Stage5，后续按本目录续记。所有实验直接使用或继承官方 DRCT-L ×4 EMA。阶段范围限于基于官方参数的推理优化与微调，排除全量从零训练和完全不用官方参数的实验。M2 全量微调从官方权重起步并更新全部参数。[研究层级、权重利用与对照原则](research.md)
+
+当前唯一执行项为 [第 21 轮 · L1 × M2 学习率对照](21-full-finetune-learning-rate.md)。其他未完成实验暂停，包括 RDG 内部特征混合、PixelShuffle 相位校正，以及尚未启动的数据和损失对照。已完成的结构实验接续编号为第 18–20 轮。归档内的脚本、配置文件名、云端目录和运行标识沿用执行时名称，以保留证据和复跑依据。
+
+已完成原版短训基线、01–20 轮实验及原有 21 个固定条件的 Set14 补测。第 14 轮官方四起点在 Set14 达到 **29.65427 dB / 0.80201529**，PSNR 最高。第 17 轮真实邻域双权重融合达到 **29.65079 dB / 0.80209489**，SSIM 最高。两组均先在 DIV2K 验证，再冻结到 Set14。[Set14 补测](set14-frozen-comparison.md) · [四起点归一化](14-multi-origin-fusion.md) · [等预算融合替换](17-neighborhood-fusion.md)
 
 ## 方法与证据索引
 
@@ -24,6 +28,10 @@
 | [15 · 亮度重建损失短训对照](15-luminance-objective.md) | 128 步配对训练及冻结测试完成。Set14 PSNR 高于同预算 RGB L1 对照，低于官方 EMA | [训练](../verification/stage5/15-luminance-objective/training.json) · [DIV2K](../verification/stage5/15-luminance-objective/div2k-valid.json) · [Set14](../verification/stage5/15-luminance-objective/set14.json) |
 | [16 · 真实邻域训练对照](16-real-neighborhood.md) | 固定 LR96 与中心 HR256 的两组 128 步训练完成。真实邻域 D4 提高 Set14 SSIM，PSNR 低于官方 D4 | [DIV2K](../verification/stage5/16-real-neighborhood/div2k-valid.json) · [Set14](../verification/stage5/16-real-neighborhood/set14.json) |
 | [17 · 等预算的邻域权重融合替换](17-neighborhood-fusion.md) | 新旧融合均为每图 40 次前向。真实邻域融合刷新 Set14 SSIM，14/14 图高于同预算旧融合 | [DIV2K](../verification/stage5/17-neighborhood-fusion/div2k-valid.json) · [Set14](../verification/stage5/17-neighborhood-fusion/set14.json) |
+| [18 · 同层注意力头使用两个窗口起点](18-head-origins.md) | 候选的第 0 步已下降 0.15552 dB，1,000 步后仍弱于同预算原版 | [零步诊断](../verification/stage5/18-head-origins/step0) · [正式配对](../verification/stage5/18-head-origins/formal-1000) |
+| [19 · 高频残差支路](19-high-frequency-residual.md) | 256 步后三组无一致的高频收益 | [三组汇总](../verification/stage5/19-high-frequency-residual/comparison.json) |
+| [20 · 单处重叠跨窗注意力](20-single-overlap-attention.md) | 256 步后跨窗仅改善同窗对照的 3/8 图 | [三组汇总](../verification/stage5/20-single-overlap-attention/screen-256/comparison.json) |
+| [21 · 全量微调学习率对照](21-full-finetune-learning-rate.md) | 当前执行项 | [方案](21-full-finetune-learning-rate.md) |
 | [Set14 已有方案补测](set14-frozen-comparison.md) | 21 个固定条件均完成 14 张全图评测，历史单视角与 D4 逐图一致 | [汇总 JSON](../verification/stage5/set14-frozen-comparison/summary.json) · [逐图 CSV](../verification/stage5/set14-frozen-comparison/per_image.csv) |
 
 ## 共用基线与评测口径
