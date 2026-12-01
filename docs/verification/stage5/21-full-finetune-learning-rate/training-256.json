@@ -1,0 +1,53 @@
+{
+  "paired_batches": 256,
+  "paired_crops": 1024,
+  "finite_gradients_every_step": true,
+  "gradients_per_step": 916,
+  "training_images": 800,
+  "validation_images": 8,
+  "dataset_manifest_sha256": "d1992c960188f3ee0f9d6552438d1b8a51b9be6b26c22047c96cdee5f9c04642",
+  "official_ema_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+  "environment": {
+    "mindspore": "2.7.2",
+    "python": "3.11.10",
+    "machine": "aarch64",
+    "device": "Ascend",
+    "mode": "pynative",
+    "precision": "FP32 / HF32 off",
+    "conv_backend": "matmul"
+  },
+  "groups": {
+    "control": {
+      "initial_step": 0,
+      "parameter_elements": 27580719,
+      "training_wall_seconds": 865.0590714099817,
+      "first_update_seconds": 146.01315607968718,
+      "warm_update_median_seconds": 1.798418234102428,
+      "training_allocator_peak_bytes": 22545141760,
+      "checkpoint_bytes": 441530270,
+      "next_batch_sha256": "da805b5c6bddd653db94cfe8f9d819569da5dca655519dc0d666e5848c2042c8",
+      "learning_rate": 1e-05,
+      "completed_steps": 256,
+      "state_tensors": 3667,
+      "state_sha256": "7981fdb855723ac86a02d25bda6c2e8bf720bcca0bf9e3fd306faf5cddd51190",
+      "ema_sha256": "c2105c1a5c1db46a57a2766bdabce68663ac88289ebb0402e36cf3c139efc254",
+      "resume": null
+    },
+    "lower": {
+      "initial_step": 0,
+      "parameter_elements": 27580719,
+      "training_wall_seconds": 749.5558656151406,
+      "first_update_seconds": 39.84779070876539,
+      "warm_update_median_seconds": 1.783508820924908,
+      "training_allocator_peak_bytes": 22545141760,
+      "checkpoint_bytes": 441530270,
+      "next_batch_sha256": "da805b5c6bddd653db94cfe8f9d819569da5dca655519dc0d666e5848c2042c8",
+      "learning_rate": 3e-06,
+      "completed_steps": 256,
+      "state_tensors": 3667,
+      "state_sha256": "1065f85478dd8e59515c1546540c8ec50cc50aa5920231a4349de8ec9c033260",
+      "ema_sha256": "1e4d7120ac1b94c180b398ae0f135677a7b7ef717565916fad5dcb7a082622e0",
+      "resume": null
+    }
+  }
+}

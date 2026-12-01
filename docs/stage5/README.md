@@ -31,7 +31,7 @@
 | [18 · 同层注意力头使用两个窗口起点](18-head-origins.md) | 候选的第 0 步已下降 0.15552 dB，1,000 步后仍弱于同预算原版 | [零步诊断](../verification/stage5/18-head-origins/step0) · [正式配对](../verification/stage5/18-head-origins/formal-1000) |
 | [19 · 高频残差支路](19-high-frequency-residual.md) | 256 步后三组无一致的高频收益 | [三组汇总](../verification/stage5/19-high-frequency-residual/comparison.json) |
 | [20 · 单处重叠跨窗注意力](20-single-overlap-attention.md) | 256 步后跨窗仅改善同窗对照的 3/8 图 | [三组汇总](../verification/stage5/20-single-overlap-attention/screen-256/comparison.json) |
-| [21 · 全量微调学习率对照](21-full-finetune-learning-rate.md) | 当前执行项 | [方案](21-full-finetune-learning-rate.md) |
+| [21 · 全量微调学习率对照](21-full-finetune-learning-rate.md) | 两组 256 步检查点已通过采样与梯度审计 | [256 步训练审计](../verification/stage5/21-full-finetune-learning-rate/training-256.json) |
 | [Set14 已有方案补测](set14-frozen-comparison.md) | 21 个固定条件均完成 14 张全图评测，历史单视角与 D4 逐图一致 | [汇总 JSON](../verification/stage5/set14-frozen-comparison/summary.json) · [逐图 CSV](../verification/stage5/set14-frozen-comparison/per_image.csv) |
 
 ## 共用基线与评测口径
