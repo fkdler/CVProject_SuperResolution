@@ -97,6 +97,38 @@ def load_model(path, mode, seed, conv_backend="matmul", head_origins="official",
     return ms, model, info
 
 
+def load_live_weights(ms, model, ema_info, checkpoint):
+    """Load the live model from the full state paired with an evaluated EMA."""
+    from drct_ms.evaluation import file_sha256
+
+    state_info = read_json(checkpoint.with_suffix(".json"))
+    if (ema_info["kind"] != "experiment_ema" or state_info["format"] != 1
+            or state_info["completed_steps"] != ema_info["step"]
+            or state_info["identity"] != ema_info["identity"]
+            or state_info["checkpoint_sha256"] != ema_info["training_checkpoint_sha256"]
+            or state_info["checkpoint_sha256"] != file_sha256(checkpoint)):
+        raise ValueError("Live training state and paired EMA provenance differ")
+    state = ms.load_checkpoint(str(checkpoint))
+    values = {name.removeprefix("model."): value for name, value in state.items() if name.startswith("model.")}
+    target = model.parameters_dict()
+    if values.keys() != target.keys():
+        raise ValueError("Live training state must cover exactly the model parameters")
+    for name, parameter in target.items():
+        if values[name].shape != parameter.shape or values[name].dtype != parameter.dtype:
+            raise ValueError(f"Live training state shape or dtype differs: {name}")
+    missing, extra = ms.load_param_into_net(model, values, strict_load=True)
+    if missing or extra:
+        raise ValueError(f"Strict live load failed: {missing}, {extra}")
+    return {
+        **ema_info,
+        "kind": "training_live_diagnostic",
+        "branch": "model",
+        "checkpoint_sha256": state_info["checkpoint_sha256"],
+        "paired_ema_sha256": ema_info["checkpoint_sha256"],
+        "parameter_tensors": len(target),
+    }
+
+
 def div2k_dataset(path, plan):
     from tools.experiment_data import ExperimentDIV2K
 
@@ -321,6 +353,9 @@ def evaluate(args):
     if (args.split == "div2k-valid" and info["kind"] == "experiment_ema"
             and info["identity"]["dataset_manifest_sha256"] != manifest_hash):
         raise ValueError("Experiment EMA and the DIV2K train/validation manifest differ")
+    training_state = getattr(args, "training_state", None)
+    if training_state is not None:
+        info = load_live_weights(ms, model, info, training_state)
     output = create_output(args.output)
     rows = []
     report = {
@@ -567,12 +602,13 @@ def main():
     training.add_argument("--resume", type=Path)
     training.add_argument("--until-step", type=int)
     training.set_defaults(run=train)
-    evaluation = subparsers.add_parser("evaluate", help="Full-image Y/shave4 scores for an official or experiment EMA")
+    evaluation = subparsers.add_parser("evaluate", help="Full-image Y/shave4 scores for official or trained weights")
     evaluation.add_argument("--split", choices=("div2k-valid", "set14"), default="div2k-valid")
     evaluation.add_argument("--dataset", type=Path)
     evaluation.add_argument("--checkpoint", type=Path, default=OFFICIAL)
     evaluation.add_argument("--bicubic-projection", choices=("baseline", "center1", "center4", "interval4"))
     adjustments = evaluation.add_mutually_exclusive_group()
+    adjustments.add_argument("--training-state", type=Path, help="Use live weights from the state paired with --checkpoint EMA")
     adjustments.add_argument("--patch-adapter", type=Path, help="Evaluate a trained patch-token adapter on its bound backbone")
     adjustments.add_argument("--feature-adapter", type=Path, help="Evaluate a feature adapter from the supplied plan")
     adjustments.add_argument("--readout", nargs=2, metavar=("MODE", "JSON"), help="Apply a point or spatial luminance calibration")

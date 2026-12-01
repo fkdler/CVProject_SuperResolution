@@ -1,0 +1,42 @@
+{
+  "data_scope": {
+    "train": 32,
+    "validation": 8
+  },
+  "paired_batches": 2,
+  "paired_samples": 8,
+  "pretrained_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+  "dataset_manifest_sha256": "9654b00c1381888c20736fc8bc0559588db86ef93306a6e94e971168f98c5cd8",
+  "environment": {
+    "mindspore": "2.7.2",
+    "python": "3.11.10",
+    "machine": "aarch64",
+    "device": "Ascend",
+    "mode": "pynative",
+    "precision": "FP32 / HF32 off",
+    "conv_backend": "matmul"
+  },
+  "groups": {
+    "control": {
+      "learning_rate": 1e-05,
+      "gradients_per_step": 916,
+      "all_gradients_finite": true,
+      "peak_allocated_bytes": 22557532160,
+      "training_state_sha256": "b2e627530650698f6057af1d6458e16f2773208f28b60f6a6b0a29b4b5eba5c5",
+      "ema_sha256": "ea3c15d8a8e338ba7ebff1d7adc388edbfd865763a4b8f56c29ca14ab4d493b7"
+    },
+    "lower": {
+      "learning_rate": 3e-06,
+      "gradients_per_step": 916,
+      "all_gradients_finite": true,
+      "peak_allocated_bytes": 22545141760,
+      "training_state_sha256": "27e85f874d64e9cd604ed248fbe7aaa441e52c62fbcee629e3ed69a331636fe1",
+      "ema_sha256": "e0a3dc6fbb087820139a962e5382771067f1e11f354327bd6e8277e3c8c9b2e9"
+    }
+  },
+  "live_weight_check": {
+    "images": 8,
+    "strict_load": true,
+    "complete": true
+  }
+}

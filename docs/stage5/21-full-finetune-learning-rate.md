@@ -10,10 +10,12 @@
 | B · 原版续训 | `1e-5` | 1,000 | 第 256、1,000 步实时权重及 EMA |
 | C · 较低学习率 | `3e-6` | 1,000 | 第 256、1,000 步实时权重及 EMA |
 
-复用固定的 DIV2K 800/8 拆分、seed 0、LR64 / HR256、batch 4、ReferenceAdam、RGB L1、EMA 0.999、FP32 PYNATIVE 及等价卷积。两组使用同一恢复边界，逐步核对样本与批次哈希，记录跨进程恢复时随机 DropPath 流的既有局限。单卡实例依次跑两组，双卡实例每组独占一张卡。训练用 `matmul`，整图评测统一用 `matmul_chunked`、单次前向、uint8 Y/裁 4。
+复用固定的 DIV2K 800/8 拆分、seed 0、LR64 / HR256、batch 4、ReferenceAdam、RGB L1、EMA 0.999、FP32 PYNATIVE 及等价卷积。两组使用第 256 步作为同一恢复边界，逐步核对样本与批次哈希，记录跨进程恢复时随机 DropPath 流的既有局限。本轮在一张卡上依次执行。训练用 `matmul`，整图评测统一用 `matmul_chunked`、单次前向、uint8 Y/裁 4。
 
 第 1,000 步 EMA 为主要比较点，第 256 步与两份实时权重用于解释学习轨迹。报告 C−B、两组相对 A 的逐图差、均值、中位数、改善图数和 SSIM，并保存权重与数据哈希。若收益接近零或集中于单图，按未取得稳定收益记录。Set14 保留用于后续配置冻结后的测试。
 
 ## 状态
 
-方案已固定。待在现有 Notebook 验证数据、官方权重和设备后启动。
+方案已固定。单卡驱动按两个共同边界执行，完整检查点存入持久工作盘。实时与 EMA 全图评测使用同一入口，并核对两份权重来自同一步训练。归档与汇总分别由云端驱动和配对审计生成。[对照配置](../../configs/stage5_21_lr_control.json) · [低学习率配置](../../configs/stage5_21_lr_lower.json) · [云端驱动](../verification/stage5/21-full-finetune-learning-rate/run.sh) · [配对审计](../../tools/audit_learning_rate.py)
+
+2026-12-01，现有 `notebook-2604` 实测为单张 32 GiB Ascend 910B4，预置 Python 3.11.10、MindSpore 2.7.2 和 CANN 8.5.2。两组在已有 DIV2K 32/8 拆分上各完成两步，2 个批次和 8 个增强样本指纹逐一相同，每步 916 个梯度张量有限。对照组的第 2 步实时权重严格回读并通过全部 8 图评测。这些记录用于确认两条训练路径和实时权重评测入口。正式训练等待完整 DIV2K 800/8 拆分的逐图校验。[短验收](../verification/stage5/21-full-finetune-learning-rate/pilot.json)
