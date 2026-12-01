@@ -65,3 +65,33 @@ CANN 8.5.2、PYNATIVE 和 FP32。小图中，窗边外侧的同一个查询对�
 [三组训练及回读](../verification/stage6/03-single-overlap-attention/smoke.json) ·
 [复现实验脚本](../verification/stage6/03-single-overlap-attention/run.sh) ·
 [设备状态](../verification/stage6/03-single-overlap-attention/after-npu.log)
+
+## 256 步画质筛选（2026-12-01）
+
+三组从同一官方 EMA 重新起跑，沿用 800/8 张 DIV2K、LR64/HR256、batch 4 和原定配方。
+全部 256 个训练批次与 1,024 个增强裁块的摘要逐项相同，三组每一步的所有梯度张量均有限。
+三个第 256 步 EMA 在相同 8 张图上用 FP32、单次整图前向、uint8 BT.601 Y/裁 4 评测。
+官方 EMA 采用已归档的固定参照，审计逐项校验了评测环境、输入哈希及协议信息。
+
+| 模型 | 平均 Y-PSNR（dB） | 平均 SSIM |
+|---|---:|---:|
+| 官方 EMA | 32.073538 | 0.90059943 |
+| 原版续训 | 32.074428 | 0.90064349 |
+| 同窗注意力 | 32.074329 | 0.90064653 |
+| 重叠跨窗 | 32.074488 | 0.90064672 |
+
+重叠跨窗较原版续训提高 **0.000060 dB**，6/8 图改善。较同窗对照提高 **0.000159 dB**，
+仅 3/8 图改善，未达预设的 5/8 门槛。同窗对比中的最大升幅来自 0892，
+单图提高 0.001611 dB。其余 7 张图的平均差为 −0.000048 dB。本配方未显示一致的
+跨窗重建收益，当前候选结束于 256 步筛选。
+
+训练、评测和审计共用时 **30 分 36 秒**。原版、同窗和跨窗的暖段整步中位数分别为
+2.719、2.897、2.814 秒，张量分配峰值约为 21.01、21.13、21.13 GiB。
+跨窗与同窗使用不同的运行时段，单次实测的步时差只记录本轮运行情况。
+两张 NPU 结束时均空闲。完整检查点保存在云端
+`/home/ma-user/work/stage6_03_screen_20261201`，原始日志另备份于项目忽略目录
+`experiments/stage6-03-screen/training-logs.tar.gz`。
+[三组汇总](../verification/stage6/03-single-overlap-attention/screen-256/comparison.json) ·
+[逐图指标](../verification/stage6/03-single-overlap-attention/screen-256/comparison.csv) ·
+[运行脚本](../verification/stage6/03-single-overlap-attention/screen-256/run.sh) ·
+[设备状态](../verification/stage6/03-single-overlap-attention/screen-256/after-npu.log)

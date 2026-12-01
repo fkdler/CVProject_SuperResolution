@@ -1,0 +1,71 @@
+{
+  "steps": 256,
+  "matched_training_crops": 1024,
+  "batch_and_crop_sequence_sha256": "a4857ccc7e4ea7bf9e3081d0986a24cecd67376c8debd24a3ed5bdc6a763a8f2",
+  "dataset_manifest_sha256": "d1992c960188f3ee0f9d6552438d1b8a51b9be6b26c22047c96cdee5f9c04642",
+  "official_ema_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+  "trained_ema_sha256": {
+    "baseline": "62bf19baa14e917c23112bc77e91938e6b24224448dcf6ec34562c728de9d185",
+    "same_window": "6db9d2b937d73ed9c8a9d9cbdb38aa9f9b56e4f5c6990cb0278cc452926fcf0b",
+    "overlap": "e4a28550a4419c3bf1120f41e7a13ebbdbf865629d94328d1b4a419cd8fad56c"
+  },
+  "training": {
+    "baseline": {
+      "training_wall_seconds": 755.8307546300057,
+      "warm_update_median_seconds": 1.8069206020009005,
+      "warm_step_wall_median_seconds": 2.7194380129949423,
+      "training_allocator_peak_bytes": 22557532160,
+      "training_pool_peak_reserved_bytes": 24989663232,
+      "validation_wall_seconds": 51.55514810800378
+    },
+    "same_window": {
+      "training_wall_seconds": 799.9898554710089,
+      "warm_update_median_seconds": 1.942726433990174,
+      "warm_step_wall_median_seconds": 2.8965130019932985,
+      "training_allocator_peak_bytes": 22684791808,
+      "training_pool_peak_reserved_bytes": 24939331584,
+      "validation_wall_seconds": 53.94349646801129
+    },
+    "overlap": {
+      "training_wall_seconds": 784.2314072709996,
+      "warm_update_median_seconds": 1.868938892002916,
+      "warm_step_wall_median_seconds": 2.814292719005607,
+      "training_allocator_peak_bytes": 22684791808,
+      "training_pool_peak_reserved_bytes": 24939331584,
+      "validation_wall_seconds": 51.67290640498686
+    }
+  },
+  "averages": {
+    "official": {
+      "psnr": 32.07353761951037,
+      "ssim": 0.9005994313044233
+    },
+    "baseline": {
+      "psnr": 32.07442817374367,
+      "ssim": 0.900643486101489
+    },
+    "same_window": {
+      "psnr": 32.074329095249496,
+      "ssim": 0.9006465329674079
+    },
+    "overlap": {
+      "psnr": 32.07448808190454,
+      "ssim": 0.9006467166233195
+    }
+  },
+  "overlap_deltas": {
+    "official": {
+      "mean_delta_psnr": 0.0009504623941753998,
+      "improved_images": 5
+    },
+    "baseline": {
+      "mean_delta_psnr": 5.990816087697581e-05,
+      "improved_images": 6
+    },
+    "same_window": {
+      "mean_delta_psnr": 0.00015898665504776588,
+      "improved_images": 3
+    }
+  },
+  "passed": false
+}
