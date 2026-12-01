@@ -36,7 +36,7 @@
 
 ## 共用基线与评测口径
 
-整网结果来自 ModelArts 上的 Ascend 910B4、MindSpore 2.7.2、CANN 8.5.2，采用 PYNATIVE FP32 并关闭 HF32。各轮以官方 `params_ema` 转换权重为起点。全图画质采用 uint8 量化、BT.601 Y、HR 每边裁 4 像素，按图等权平均。DIV2K 固定 32 张训练图和 8 张验证图，Set14 用于固定方案的测试和补测。各轮增量以同轮对照为参照。第 09 轮的原始预实验采用训练拆分的裁剪和连续亮度指标。 [数据选取](../../configs/div2k_baseline_selection.json) · [Stage3 基线](../verification/stage3.md)
+整网结果来自 ModelArts 上的 Ascend 910B4、MindSpore 2.7.2、CANN 8.5.2，采用 PYNATIVE FP32 并关闭 HF32。各轮以官方 `params_ema` 转换权重为起点。全图画质采用 uint8 量化、BT.601 Y、HR 每边裁 4 像素，按图等权平均。早期短测使用 DIV2K 32 张训练图和 8 张验证图。第 18 轮和第 21 轮的正式训练使用完整的 800 张训练图和相同的 8 张验证图。Set14 用于固定方案的测试和补测。各轮增量以同轮对照为参照。第 09 轮的原始预实验采用训练拆分的裁剪和连续亮度指标。[短测拆分](../../configs/div2k_baseline_selection.json) · [正式拆分](../../configs/div2k_stage6_formal_selection.json) · [Stage3 基线](../verification/stage3.md)
 
 表中约 32 dB 的全图 PSNR 对应 DIV2K 八图均值，约 29.6 dB 对应 Set14 十四图均值。比较增量时使用同一数据集和评测协议。
 
