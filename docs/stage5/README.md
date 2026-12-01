@@ -2,7 +2,7 @@
 
 全部优化及结构实验均归入 Stage5，后续按本目录续记。所有实验直接使用或继承官方 DRCT-L ×4 EMA。阶段范围限于基于官方参数的推理优化与微调，排除全量从零训练和完全不用官方参数的实验。M2 全量微调从官方权重起步并更新全部参数。[研究层级、权重利用与对照原则](research.md)
 
-当前唯一执行项为 [第 21 轮 · L1 × M2 学习率对照](21-full-finetune-learning-rate.md)。其他未完成实验暂停，包括 RDG 内部特征混合、PixelShuffle 相位校正，以及尚未启动的数据和损失对照。已完成的结构实验接续编号为第 18–20 轮。归档内的脚本、配置文件名、云端目录和运行标识沿用执行时名称，以保留证据和复跑依据。
+当前唯一保留的实验为 [第 21 轮 · L1 × M2 学习率对照](21-full-finetune-learning-rate.md)，两组训练完成，评测在 Notebook 手动关闭时中止。其他未完成实验暂停，包括 RDG 内部特征混合、PixelShuffle 相位校正，以及尚未启动的数据和损失对照。已完成的结构实验接续编号为第 18–20 轮。归档内的脚本、配置文件名、云端目录和运行标识沿用执行时名称，以保留证据和复跑依据。
 
 已完成原版短训基线、01–20 轮实验及原有 21 个固定条件的 Set14 补测。第 14 轮官方四起点在 Set14 达到 **29.65427 dB / 0.80201529**，PSNR 最高。第 17 轮真实邻域双权重融合达到 **29.65079 dB / 0.80209489**，SSIM 最高。两组均先在 DIV2K 验证，再冻结到 Set14。[Set14 补测](set14-frozen-comparison.md) · [四起点归一化](14-multi-origin-fusion.md) · [等预算融合替换](17-neighborhood-fusion.md)
 
@@ -31,7 +31,7 @@
 | [18 · 同层注意力头使用两个窗口起点](18-head-origins.md) | 候选的第 0 步已下降 0.15552 dB，1,000 步后仍弱于同预算原版 | [零步诊断](../verification/stage5/18-head-origins/step0) · [正式配对](../verification/stage5/18-head-origins/formal-1000) |
 | [19 · 高频残差支路](19-high-frequency-residual.md) | 256 步后三组无一致的高频收益 | [三组汇总](../verification/stage5/19-high-frequency-residual/comparison.json) |
 | [20 · 单处重叠跨窗注意力](20-single-overlap-attention.md) | 256 步后跨窗仅改善同窗对照的 3/8 图 | [三组汇总](../verification/stage5/20-single-overlap-attention/screen-256/comparison.json) |
-| [21 · 全量微调学习率对照](21-full-finetune-learning-rate.md) | 两组 256 步检查点已通过采样与梯度审计 | [256 步训练审计](../verification/stage5/21-full-finetune-learning-rate/training-256.json) |
+| [21 · 全量微调学习率对照](21-full-finetune-learning-rate.md) | 两组 1,000 步训练完成，评测待续 | [续训审计](../verification/stage5/21-full-finetune-learning-rate/training-1000.json) · [关闭前状态](../verification/stage5/21-full-finetune-learning-rate/last-observed-status.txt) |
 | [Set14 已有方案补测](set14-frozen-comparison.md) | 21 个固定条件均完成 14 张全图评测，历史单视角与 D4 逐图一致 | [汇总 JSON](../verification/stage5/set14-frozen-comparison/summary.json) · [逐图 CSV](../verification/stage5/set14-frozen-comparison/per_image.csv) |
 
 ## 共用基线与评测口径

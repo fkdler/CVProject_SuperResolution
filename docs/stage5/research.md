@@ -90,11 +90,11 @@ Y-PSNR 的贡献。边界误差作为机制指标。 [边界诊断](19-high-freq
 - **M3 部分权重迁移**指替换原有模块时只继承有对应关系的官方参数，并初始化替换部分。当前可用作后续结构实验方案。第 19、20 轮的新增支路单独初始化，原版张量的继承覆盖率仍为 100%。
 - **M4 原版从零、M5 候选从零**分别指原架构和改进架构的完全随机初始化训练，两者均在 Stage5 范围之外。
 
-**第 21 轮是当前唯一执行的 L1 × M2 对照。** 它从同一官方 EMA 起步，以该权重的零步得分为参考。沿用 DIV2K 800 图、LR64、batch 4、RGB L1 与 EMA 0.999，只比较 `1e-5` 和 `3e-6`，在第 256、1,000 步检查实时权重和 EMA。第 18 轮原版在第 1,000 步为 32.07249 dB，官方为 32.07354 dB，因此第 21 轮同时报告两组相对零步参考的差值。L2、L3 和其他未完成实验均暂停。Set14 用于冻结后的单次前向测试。[第 21 轮试验](21-full-finetune-learning-rate.md) · [第 18 轮配对训练结果](18-head-origins.md#首次正式配对训练2026-11-30)
+**第 21 轮是当前唯一保留的 L1 × M2 对照。** 它从同一官方 EMA 起步，以该权重的零步得分为参考。沿用 DIV2K 800 图、LR64、batch 4、RGB L1 与 EMA 0.999，只比较 `1e-5` 和 `3e-6`，计划在第 256、1,000 步检查实时权重和 EMA。第 18 轮原版在第 1,000 步为 32.07249 dB，官方为 32.07354 dB，因此第 21 轮还需报告两组相对零步参考的差值。两组 1,000 步训练已完成，画质评测待续。L2、L3 和其他未完成实验均暂停。Set14 用于冻结后的单次前向测试。[第 21 轮试验](21-full-finetune-learning-rate.md) · [第 18 轮配对训练结果](18-head-origins.md#首次正式配对训练2026-11-30)
 
 ## 已暂停的结构候选：让 RDG 后续层读到局部邻域
 
-本候选与其他未完成实验均暂停。当前唯一执行项为第 21 轮学习率对照。
+本候选与其他未完成实验均暂停。第 21 轮仅剩画质评测与汇总。
 
 DRCT-L 的每个 RDG 中，第一层 Swin 输出经 `adjust1` 的 1×1 卷积和 LeakyReLU 得到 32 个新增通道。后面四层都直接拼接这同一份特征。Swin 已具备空间上下文；这里要检验的是，对这 32 通道做一次可学习的局部空间混合，能否让后续四层更好地利用它们。此前两轮末端支路均位于所有 RDG 之后，没有测到这种组内复用。DRCT 原文将密集连接作为维持信息传递的核心设计，SAFMN 在另一套 SR 架构中测试了局部卷积与通道混合；两者为选点提供依据，DRCT-L 上的收益须实测。[RDG 实现](../../src/drct_ms/models/drct.py) · [DRCT](https://openaccess.thecvf.com/content/CVPR2024W/NTIRE/html/Hsu_DRCT_Saving_Image_Super-Resolution_Away_from_Information_Bottleneck_CVPRW_2024_paper.html) · [SAFMN](https://openaccess.thecvf.com/content/ICCV2023/html/Sun_Spatially-Adaptive_Feature_Modulation_for_Efficient_Image_Super-Resolution_ICCV_2023_paper.html)
 

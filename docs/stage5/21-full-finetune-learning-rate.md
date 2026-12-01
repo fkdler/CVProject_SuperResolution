@@ -23,3 +23,11 @@
 正式数据恢复后，将 808 张 HR 与 808 张 LR 逐文件对照已有清单，两类均通过 SHA-256 校验。Notebook 重启后发现启动脚本写入了无效的数据就绪标记，上一轮正式训练未运行。重新核对数据清单、官方 EMA 与两组配置后修正标记，于 2026-12-02 00:11:28（北京时间）启动正式任务，并确认对照组实际写出更新记录。检查点保存在 `/home/ma-user/work/stage5_21_learning_rate_20261201` 下的对应组别与步数目录。[数据恢复校验](../verification/stage5/21-full-finetune-learning-rate/recovery.log) · [正式输入哈希](../verification/stage5/21-full-finetune-learning-rate/input-sha256.txt) · [云端启动时间](../verification/stage5/21-full-finetune-learning-rate/started.txt)
 
 00:40（北京时间），两组均已保存第 256 步完整训练状态与 EMA。每组更新 27,580,719 个参数，现场审计通过 256 个配对批次与 1,024 个裁块，确认每步 916 个梯度张量有限。两份训练报告记录的下一批输入摘要相同。[256 步训练审计](../verification/stage5/21-full-finetune-learning-rate/training-256.json)
+
+## 训练完成与评测暂停（2026-12-02）
+
+01:53:55（北京时间），两组的第 1,000 步训练状态及 EMA 均已存盘，单卡串行从启动到转入评测用时 1 小时 42 分 27 秒。两个进程各从第 256 步恢复了 3,667 项状态，续训首批输入和保存时记录的预期下一批一致。合计 1,000 个配对批次与 4,000 个增强裁块的哈希逐一相同，全部 916 个梯度张量在每步均有限。[1,000 步续训审计](../verification/stage5/21-full-finetune-learning-rate/training-1000.json)
+
+官方零步基线完成 8 图整图评测，平均 Y-PSNR 为 32.07353762 dB，SSIM 为 0.9005994313。最后一次成功的状态读取记录到第 256 步低学习率组实时权重评测已开始。随后用户手动关闭 Notebook，SSH 连接关闭，训练组画质结果尚未回收，1,000 步 EMA 的主要对照尚无结论。[已回收的评测证据](../verification/stage5/21-full-finetune-learning-rate/evaluation-provenance.json) · [关闭前状态](../verification/stage5/21-full-finetune-learning-rate/last-observed-status.txt)
+
+后续具备计算窗口时，原工作目录中的 `run.sh` 会跳过已有完整报告的四段训练及已完成评测，保留可能中断的评测目录，续评并生成 `comparison.json` 和逐图 `comparison.csv`。四份正式训练状态及 EMA 留存在原持久盘的 `control/step{256,1000}` 与 `lower/step{256,1000}`。

@@ -1,0 +1,59 @@
+{
+  "paired_batches": 744,
+  "paired_crops": 2976,
+  "finite_gradients_every_step": true,
+  "gradients_per_step": 916,
+  "training_images": 800,
+  "validation_images": 8,
+  "dataset_manifest_sha256": "d1992c960188f3ee0f9d6552438d1b8a51b9be6b26c22047c96cdee5f9c04642",
+  "official_ema_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+  "environment": {
+    "mindspore": "2.7.2",
+    "python": "3.11.10",
+    "machine": "aarch64",
+    "device": "Ascend",
+    "mode": "pynative",
+    "precision": "FP32 / HF32 off",
+    "conv_backend": "matmul"
+  },
+  "groups": {
+    "control": {
+      "initial_step": 256,
+      "parameter_elements": 27580719,
+      "training_wall_seconds": 2129.90852653794,
+      "first_update_seconds": 42.84396837698296,
+      "warm_update_median_seconds": 1.81705067679286,
+      "training_allocator_peak_bytes": 22545141760,
+      "checkpoint_bytes": 441530270,
+      "next_batch_sha256": "6231b0271a050c76734da73c3e2e72eee7c4a796125e5eb75b669471df69b017",
+      "learning_rate": 1e-05,
+      "completed_steps": 1000,
+      "state_tensors": 3667,
+      "state_sha256": "2ef820bd2e89bec382514f2f450f7a7c1a94b193ff24406e1c200b70c8285a63",
+      "ema_sha256": "11bc579b0a70ed3803957fbd351bc0a78657ed9aebf843ddc6e70039b87616a7",
+      "resume": {
+        "checkpoint_sha256": "7981fdb855723ac86a02d25bda6c2e8bf720bcca0bf9e3fd306faf5cddd51190",
+        "state_tensors_exactly_restored": 3667
+      }
+    },
+    "lower": {
+      "initial_step": 256,
+      "parameter_elements": 27580719,
+      "training_wall_seconds": 2192.4723405847326,
+      "first_update_seconds": 39.31952854292467,
+      "warm_update_median_seconds": 1.861333389300853,
+      "training_allocator_peak_bytes": 22551430144,
+      "checkpoint_bytes": 441530270,
+      "next_batch_sha256": "6231b0271a050c76734da73c3e2e72eee7c4a796125e5eb75b669471df69b017",
+      "learning_rate": 3e-06,
+      "completed_steps": 1000,
+      "state_tensors": 3667,
+      "state_sha256": "8a94b538a042fe4481e0d8c07045083a1e15db0eeee1e4d56183929b161fd3ae",
+      "ema_sha256": "f727c6738bc9354682ece27f8ea8cacbb4af02e5eeb549b56834028b4d517310",
+      "resume": {
+        "checkpoint_sha256": "1065f85478dd8e59515c1546540c8ec50cc50aa5920231a4349de8ec9c033260",
+        "state_tensors_exactly_restored": 3667
+      }
+    }
+  }
+}

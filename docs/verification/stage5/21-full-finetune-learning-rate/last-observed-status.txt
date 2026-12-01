@@ -1,0 +1,10 @@
+2026-12-02T02:01:00+08:00 Last successful SSH status
+workflow.exit: running
+2026-12-02T01:55:26+08:00 evaluate control/step256-ema
+2026-12-02T01:56:57+08:00 evaluate control/step256-live
+2026-12-02T01:58:33+08:00 evaluate lower/step256-ema
+2026-12-02T02:00:04+08:00 evaluate lower/step256-live
+Training reports present: control/step256, control/step1000, lower/step256, lower/step1000.
+The last reported evaluation had started and its completion was unverified.
+The next two SSH attempts returned Connection closed.
+The user confirmed they manually stopped the Notebook.

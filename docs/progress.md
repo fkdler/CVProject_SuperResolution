@@ -3,9 +3,9 @@
 ## Stage5 第 21 轮全量微调学习率对照
 
 - 全部优化实验统一纳入 Stage5。全部实验直接使用或继承官方 DRCT-L ×4 EMA。M2 指从官方权重起步更新全部参数，阶段范围排除全量从零训练和完全不用官方权重的实验。
-- 现有 L1–L7、M1–M5 盘点与实验依据已归档。第 21 轮是当前唯一执行项，其余未完成实验暂停。B/C 固定同一官方权重、训练数据、裁剪和 1,000 步预算，比较 `1e-5` 与 `3e-6`。[学习率对照](stage5/21-full-finetune-learning-rate.md) · [研究层级与权重利用](stage5/research.md)
+- 现有 L1–L7、M1–M5 盘点与实验依据已归档。第 21 轮是当前唯一保留的实验，其余未完成实验暂停。B/C 固定同一官方权重、训练数据、裁剪和 1,000 步预算，比较 `1e-5` 与 `3e-6`。[学习率对照](stage5/21-full-finetune-learning-rate.md) · [研究层级与权重利用](stage5/research.md)
 - 单卡 910B4 已完成两组各两步验收，8 个裁剪摘要一致，梯度有限，实时权重完成 8 图整图评测。完整 DIV2K 800/8 拆分已逐文件复核。2026-12-02 00:11（北京时间）启动正式训练，对照组已写出实际更新记录。[短验收](verification/stage5/21-full-finetune-learning-rate/pilot.json) · [正式输入哈希](verification/stage5/21-full-finetune-learning-rate/input-sha256.txt)
-- 两组已分别保存 256 步完整状态和 EMA，共 1,024 个裁块均逐一匹配，全部梯度有限。第 1,000 步续训已开始。[256 步训练审计](verification/stage5/21-full-finetune-learning-rate/training-256.json)
+- 两组已保存第 256、1,000 步的完整状态和 EMA。合计 1,000 个配对批次、4,000 个裁块逐一匹配，两组恢复均逐项校验了 3,667 项状态，全部梯度有限。用户在评测阶段手动关闭 Notebook，1,000 步画质对照待续。[256 步审计](verification/stage5/21-full-finetune-learning-rate/training-256.json) · [续训审计](verification/stage5/21-full-finetune-learning-rate/training-1000.json) · [关闭前状态](verification/stage5/21-full-finetune-learning-rate/last-observed-status.txt)
 
 ## Stage5 第 18–20 轮单次前向结构实验
 
