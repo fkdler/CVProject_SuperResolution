@@ -1,0 +1,178 @@
+{
+  "matched_crops": 8,
+  "data_batch_sha256": "844ad6109cda6bf2e082d01bb1e8f3846026dcdd4e8175836c32a5c8f46ca692",
+  "groups": {
+    "baseline": {
+      "steps": 2,
+      "step_wall_seconds": [
+        162.89143230300397,
+        2.958447172000888
+      ],
+      "gradient_tensors": [
+        916,
+        916
+      ],
+      "finite_gradients": true,
+      "allocated_peak_bytes": 22545141760,
+      "reserved_peak_bytes": 24989663232,
+      "ema_readback": {
+        "mode": "none",
+        "checkpoint_sha256": "50f8699b166301e447902c08ea712b0aab8ce38070a328ac2d1828b40fdb3d5a",
+        "checkpoint_kind": "experiment_ema",
+        "dataset_manifest_sha256": "d1992c960188f3ee0f9d6552438d1b8a51b9be6b26c22047c96cdee5f9c04642",
+        "environment": {
+          "mindspore": "2.7.2",
+          "python": "3.11.10",
+          "machine": "aarch64",
+          "device": "Ascend",
+          "mode": "pynative",
+          "precision": "FP32 / HF32 off",
+          "conv_backend": "matmul_chunked"
+        },
+        "parameter_tensors": 916,
+        "parameter_elements": 27580719,
+        "outputs": {
+          "synthetic_29x41": {
+            "input_shape": [
+              1,
+              3,
+              29,
+              41
+            ],
+            "input_sha256": "834ffef7d5b94e07ec52dcb77ff787b59882e43c3e330d1a3c39bc6115ab05b4",
+            "output_shape": [
+              1,
+              3,
+              128,
+              192
+            ],
+            "output_sha256": "6f94e9ee644282ffd75719363ad67ea243d85c75caf8c458463b030b5eab2ff5"
+          }
+        }
+      }
+    },
+    "same_window": {
+      "steps": 2,
+      "step_wall_seconds": [
+        43.888355477000005,
+        2.748118585004704
+      ],
+      "gradient_tensors": [
+        919,
+        919
+      ],
+      "finite_gradients": true,
+      "allocated_peak_bytes": 22684791808,
+      "reserved_peak_bytes": 24939331584,
+      "ema_readback": {
+        "mode": "same_window",
+        "checkpoint_sha256": "71d6fa829607ff2f7ef21cee273998867af0786371385ed18ed54308eb1d1c00",
+        "checkpoint_kind": "experiment_ema",
+        "dataset_manifest_sha256": "d1992c960188f3ee0f9d6552438d1b8a51b9be6b26c22047c96cdee5f9c04642",
+        "environment": {
+          "mindspore": "2.7.2",
+          "python": "3.11.10",
+          "machine": "aarch64",
+          "device": "Ascend",
+          "mode": "pynative",
+          "precision": "FP32 / HF32 off",
+          "conv_backend": "matmul_chunked"
+        },
+        "parameter_tensors": 919,
+        "parameter_elements": 27631699,
+        "outputs": {
+          "synthetic_29x41": {
+            "input_shape": [
+              1,
+              3,
+              29,
+              41
+            ],
+            "input_sha256": "834ffef7d5b94e07ec52dcb77ff787b59882e43c3e330d1a3c39bc6115ab05b4",
+            "output_shape": [
+              1,
+              3,
+              128,
+              192
+            ],
+            "output_sha256": "0e745160747a72fd7c941c74deeb2277f4bb0b531d205b78ab0241f852772e01"
+          }
+        },
+        "branch": {
+          "parameter_sha256": {
+            "qkv": "eb5a97f86eb218c763e386becadfabcb2055410b144fbd3d91698259cc2de80d",
+            "relative_bias": "0d0f5ec5c428b64954e612d5ede0a9f6b81de93a4a354b0cfefc050a2485ec0f",
+            "projection": "d5def62136739534fe14ad4e6fc2c13c66ac53e77b85fd8edf2905542016bec2"
+          },
+          "nonzero_elements": {
+            "qkv": 34560,
+            "relative_bias": 3844,
+            "projection": 11520
+          }
+        }
+      }
+    },
+    "overlap": {
+      "steps": 2,
+      "step_wall_seconds": [
+        161.3465250189911,
+        2.758930035008234
+      ],
+      "gradient_tensors": [
+        919,
+        919
+      ],
+      "finite_gradients": true,
+      "allocated_peak_bytes": 22684791808,
+      "reserved_peak_bytes": 24939331584,
+      "ema_readback": {
+        "mode": "overlap",
+        "checkpoint_sha256": "0e922bb9e50c954c65a02e8a32baac74ed323a3edb02dc291985b1bc9d7628c3",
+        "checkpoint_kind": "experiment_ema",
+        "dataset_manifest_sha256": "d1992c960188f3ee0f9d6552438d1b8a51b9be6b26c22047c96cdee5f9c04642",
+        "environment": {
+          "mindspore": "2.7.2",
+          "python": "3.11.10",
+          "machine": "aarch64",
+          "device": "Ascend",
+          "mode": "pynative",
+          "precision": "FP32 / HF32 off",
+          "conv_backend": "matmul_chunked"
+        },
+        "parameter_tensors": 919,
+        "parameter_elements": 27631699,
+        "outputs": {
+          "synthetic_29x41": {
+            "input_shape": [
+              1,
+              3,
+              29,
+              41
+            ],
+            "input_sha256": "834ffef7d5b94e07ec52dcb77ff787b59882e43c3e330d1a3c39bc6115ab05b4",
+            "output_shape": [
+              1,
+              3,
+              128,
+              192
+            ],
+            "output_sha256": "c468476c1b5f2743807b1fb514f3c00edbd0ec96e26d789221574649c56c90af"
+          }
+        },
+        "branch": {
+          "parameter_sha256": {
+            "qkv": "3309e03a90a8f9437408d8a7b7ae0210ca47db2105fd30895af1f58d26a74891",
+            "relative_bias": "42e4b7e6db69d69df1de6fbae563ea9f2d84dfd82e0234f4dc3b0bfc88db6781",
+            "projection": "3d7b0ef79fc42bb1357297073324bc369dbb951cc7e3d598c8c670ea22000982"
+          },
+          "nonzero_elements": {
+            "qkv": 34560,
+            "relative_bias": 4900,
+            "projection": 11520
+          }
+        }
+      }
+    }
+  },
+  "passed": true
+}

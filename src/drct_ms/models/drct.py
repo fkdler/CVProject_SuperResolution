@@ -13,6 +13,7 @@ from mindspore import nn, ops, Tensor, Parameter
 from .detail_residual import DetailResidual
 from .geometry import relative_position_index, shifted_window_mask
 from .convolution import CHUNKED_PATCH_BYTES, MatmulConv2d
+from .overlap_attention import OverlapAttentionResidual
 from .primitives import (Mlp, PatchEmbed, PatchUnEmbed, PixelShuffle, window_partition,
                          window_reverse, cyclic_shift_bhwc)
 
@@ -251,7 +252,7 @@ class DRCT(nn.Cell):
                  attn_drop_rate=0.0, drop_path_rate=0.1, ape=False, patch_norm=True,
                  upscale=4, img_range=1.0, upsampler="pixelshuffle", resi_connection="1conv",
                  compress_ratio=3, squeeze_factor=30, conv_scale=0.01, overlap_ratio=0.5,
-                 conv_backend="matmul", head_origins="official", detail_residual="none"):
+                 conv_backend="matmul", head_origins="official", detail_residual="none", overlap_attention="none"):
         super().__init__()
         if patch_size != 1 or ape:
             raise ValueError("Official DRCT-L baseline requires patch_size=1 and ape=False")
@@ -291,6 +292,8 @@ class DRCT(nn.Cell):
         self.upsample = Upsample(upscale, 64, conv_backend)
         self.conv_last = conv2d(64, in_chans, 3, conv_backend)
         self.detail_residual = DetailResidual(embed_dim, detail_residual) if detail_residual != "none" else None
+        self.overlap_attention = (OverlapAttentionResidual(embed_dim, window_size, overlap_attention)
+                                  if overlap_attention != "none" else None)
 
     def forward_features(self, x):
         x_size = (x.shape[2], x.shape[3])
@@ -302,6 +305,8 @@ class DRCT(nn.Cell):
     def _reconstruct(self, shallow, deep, mean):
         if self.detail_residual is not None:
             deep = self.detail_residual(deep)
+        if self.overlap_attention is not None:
+            deep = self.overlap_attention(deep)
         features = self.conv_before_upsample(self.conv_after_body(deep) + shallow)
         prediction = self.conv_last(self.upsample(features)) / self.img_range + mean
         return prediction, features
