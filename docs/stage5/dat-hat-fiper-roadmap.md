@@ -8,6 +8,8 @@
 
 ## FIPER · 分解重建
 
+第 23 轮残差实验结束后，FIPER 延伸为 L5 × M3 的直接重建验证。小型原型在 HR 上执行双三次锯齿采样和频率调制，由新模块直接解码 RGB。当前推进到单卡工程验收启动前。[DRCT-L-F-Small 方案](23-fiper.md#drct-l-f-small-直接重建方案)
+
 FIPER 的单图超分实验沿用预训练的 SwinIR、HAT、DAT、ATD 骨干，替换上采样输出层，从同一 LR 特征生成系数和多尺度基函数，再用调制后的特征重建图像。论文明确 Basis Transformer 随机初始化，并报告接入后在 ImageNet 训练 30 万步、在 DF2K 微调 20 万步。单图超分章节的公开训练说明足以确认权重来源，骨干各阶段的冻结范围仍待核实。表 1 中，同属 HAT 骨干的分解版本和近似参数量的拼接消融在 Set14 上分别为 29.65 和 29.57 dB。这组消融为 DRCT-L 提供了一个可独立验证的问题。[FIPER §4.2、§5.1、表 1 与附录 D](https://papers.nips.cc/paper_files/paper/2025/file/e4c7a2a5a3a2912431c13d05bd49b3f2-Paper-Conference.pdf)
 
 **首要实验。** 从现有 `forward_with_features` 同时取官方 SR 预测和 `conv_before_upsample` 后的 64 通道 LR 特征。新增头预测 HR RGB 残差并加到官方输出。系数支和基函数支都从同一 LR 特征读取，第一版在 LR 原分辨率和半分辨率上生成特征，统一对齐回 LR 网格。使用轻量卷积生成两级基函数表示，最后经同规格的线性卷积与 ×4 PixelShuffle 输出 RGB 残差。整个模型每图前向一次。[重建端代码](../../src/drct_ms/models/drct.py)

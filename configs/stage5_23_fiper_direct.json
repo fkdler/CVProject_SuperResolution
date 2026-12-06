@@ -1,0 +1,29 @@
+{
+  "dataset_selection": "configs/div2k_stage6_formal_selection.json",
+  "architecture": {
+    "width": 64,
+    "heads": 4,
+    "window": 8,
+    "basis_channels": 16,
+    "coefficient_width": 24,
+    "rgb_width": 32,
+    "frequencies": [1, 16]
+  },
+  "training": {
+    "seed": 0,
+    "mode": "pynative",
+    "lr_patch_size": 64,
+    "batch_size": 4,
+    "learning_rate": 0.0001,
+    "betas": [0.9, 0.99],
+    "eps": 1e-8,
+    "weight_decay": 0.0,
+    "milestones": [],
+    "gamma": 0.5,
+    "ema_decay": 0.99,
+    "hflip": true,
+    "rotation": true
+  },
+  "capacity": {"steps": 32, "train_chunk_rows": 0, "eval_chunk_rows": 64, "full_image_id": "0879"},
+  "acceptance": {"min_psnr_gain_vs_official_db": 0.01, "min_improved_images": 5}
+}

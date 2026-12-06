@@ -24,6 +24,7 @@ def main():
         "licenses/BasicSR-Apache-2.0.txt",
         "docs/verification/reference_audit.json", "docs/cloud_validation.md", "requirements/reference.txt",
         "docs/progress.md", "docs/migration.md", "docs/source_analysis.md",
+        "docs/stage5/23-fiper.md", "docs/verification/stage5/23-fiper/run-direct.sh",
         "docs/verification/checkpoint_audit.json", "data/README.md", "weights/README.md",
         "docs/verification/stage2.md",
         "docs/stage4_training.md",

@@ -258,7 +258,7 @@ class DRCT(nn.Cell):
                  upscale=4, img_range=1.0, upsampler="pixelshuffle", resi_connection="1conv",
                  compress_ratio=3, squeeze_factor=30, conv_scale=0.01, overlap_ratio=0.5,
                  conv_backend="matmul", head_origins="official", detail_residual="none", overlap_attention="none",
-                 rdg_local_mix="none"):
+                 rdg_local_mix="none", reconstruct_rgb=True):
         super().__init__()
         if patch_size != 1 or ape:
             raise ValueError("Official DRCT-L baseline requires patch_size=1 and ape=False")
@@ -298,8 +298,8 @@ class DRCT(nn.Cell):
         self.norm = nn.LayerNorm((embed_dim,), epsilon=1e-5)
         self.conv_after_body = conv2d(embed_dim, embed_dim, 3, conv_backend) if resi_connection == "1conv" else nn.Identity()
         self.conv_before_upsample = nn.SequentialCell([conv2d(embed_dim, 64, 3, conv_backend), nn.LeakyReLU(alpha=0.01)])
-        self.upsample = Upsample(upscale, 64, conv_backend)
-        self.conv_last = conv2d(64, in_chans, 3, conv_backend)
+        self.upsample = Upsample(upscale, 64, conv_backend) if reconstruct_rgb else None
+        self.conv_last = conv2d(64, in_chans, 3, conv_backend) if reconstruct_rgb else None
         self.detail_residual = DetailResidual(embed_dim, detail_residual) if detail_residual != "none" else None
         self.overlap_attention = (OverlapAttentionResidual(embed_dim, window_size, overlap_attention)
                                   if overlap_attention != "none" else None)
@@ -311,19 +311,25 @@ class DRCT(nn.Cell):
             x = layer(x, x_size)
         return self.patch_unembed(self.norm(x), x_size)
 
-    def _reconstruct(self, shallow, deep, mean):
+    def _reconstruction_features(self, shallow, deep):
         if self.detail_residual is not None:
             deep = self.detail_residual(deep)
         if self.overlap_attention is not None:
             deep = self.overlap_attention(deep)
-        features = self.conv_before_upsample(self.conv_after_body(deep) + shallow)
-        prediction = self.conv_last(self.upsample(features)) / self.img_range + mean
-        return prediction, features
+        return self.conv_before_upsample(self.conv_after_body(deep) + shallow)
+
+    def forward_lr_features(self, x):
+        """Return the LR reconstruction features before either RGB head."""
+        mean = ops.cast(self.mean, x.dtype)
+        shallow = self.conv_first((x - mean) * self.img_range)
+        return self._reconstruction_features(shallow, self.forward_features(shallow))
+
+    def rgb_from_features(self, features, dtype):
+        return self.conv_last(self.upsample(features)) / self.img_range + ops.cast(self.mean, dtype)
 
     def forward_with_features(self, x):
-        mean = ops.cast(self.mean, x.dtype)
-        x = self.conv_first((x - mean) * self.img_range)
-        return self._reconstruct(x, self.forward_features(x), mean)
+        features = self.forward_lr_features(x)
+        return self.rgb_from_features(features, x.dtype), features
 
     def forward_with_history(self, x, rdg_layers):
         """Capture selected one-based RDG outputs along the frozen PYNATIVE path."""
@@ -338,10 +344,12 @@ class DRCT(nn.Cell):
             if index in rdg_layers:
                 history.append(tokens)
         deep = self.patch_unembed(self.norm(tokens), x_size)
-        prediction, _ = self._reconstruct(shallow, deep, mean)
+        prediction = self.rgb_from_features(self._reconstruction_features(shallow, deep), x.dtype)
         features = ops.stack(history, axis=2).reshape((batch, height, width, len(history), self.embed_dim))
         return prediction, features
 
     def construct(self, x):
+        if self.upsample is None:
+            return self.forward_lr_features(x)
         prediction, _ = self.forward_with_features(x)
         return prediction
