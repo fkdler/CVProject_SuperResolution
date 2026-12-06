@@ -1,0 +1,29 @@
+{
+  "complete": true,
+  "images": 8,
+  "checkpoint_sha256": "847779c829c08b18da7bf4c43c95193f015423509014b5cbfef8a7997af4691d",
+  "paired_ema_sha256": "dedf2e97853a96139dab3792a880a2885c6b6c86f8678c4cfe8a4a13b4dd01e4",
+  "average": {
+    "psnr": 32.073512333216826,
+    "ssim": 0.900622598153593
+  },
+  "relative_rms_by_image": {
+    "0801": 2.7075871912529692e-05,
+    "0814": 2.4325318008777685e-05,
+    "0827": 2.233761188108474e-05,
+    "0840": 2.2311780412564985e-05,
+    "0853": 2.3258417058968917e-05,
+    "0866": 2.5820798327913508e-05,
+    "0879": 2.3956963559612632e-05,
+    "0892": 2.225869866379071e-05
+  },
+  "environment": {
+    "mindspore": "2.7.2",
+    "python": "3.11.10",
+    "machine": "aarch64",
+    "device": "Ascend",
+    "mode": "pynative",
+    "precision": "FP32 / HF32 off",
+    "conv_backend": "matmul_chunked"
+  }
+}

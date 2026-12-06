@@ -15,3 +15,5 @@
 ## 零步验收（2026-12-06）
 
 `notebook-3c2b` 实测为单张 32 GiB Ascend 910B4，Python 3.11.10、MindSpore 2.7.2、CANN 8.5.2。通道分组与反射八邻域的逐元素误差均为零。两组在合成图和固定 DIV2K 图 0879 上的 FP32 输出均与原版逐字节一致，各新增 256 个参数。零初始化支路的最大绝对梯度依次为 `8.0465e-4` 与 `5.8305e-4`，均有限且非零。[验收证据](../verification/stage5/22-rdg-local-mix/parity.json) · [云端驱动](../verification/stage5/22-rdg-local-mix/run.sh)
+
+三组在固定 32/8 子集均完成两步，8 个裁块哈希逐一匹配，全部梯度有限。空间组的两步实时权重严格回读后完成 8 图评测，特征增量 RMS 比为 `2.23e-5` 至 `2.71e-5`。该结果验证诊断入口。完整 DIV2K 800/8 归档校验后，正式筛选于 18:36:29（北京时间）在 `/home/ma-user/work/stage5_22_rdg_mix` 开始。[短训审计](../verification/stage5/22-rdg-local-mix/pilot-training.json) · [实时评测验收](../verification/stage5/22-rdg-local-mix/pilot-evaluation.json)
