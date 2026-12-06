@@ -64,6 +64,10 @@ def build_feature_adapter(settings, variant, backbone):
 
         options = {key: value for key, value in settings.items() if key != "kind"}
         return PointwiseTextureResidual(variant, **options)
+    if kind == "fiper":
+        from .fiper import FIPERResidual
+
+        return FIPERResidual(variant, settings["width"], backbone.conv_backend)
     raise ValueError(f"Unknown reconstruction adapter: {kind}")
 
 
@@ -74,5 +78,9 @@ class DRCTWithFeatureAdapter(nn.Cell):
         self.adapter = adapter
 
     def construct(self, value):
+        prediction, _ = self.predict_with_baseline(value)
+        return prediction
+
+    def predict_with_baseline(self, value):
         base, features = self.adapter.backbone_features(self.backbone, value)
-        return base + self.adapter(features)
+        return base + self.adapter(features), base

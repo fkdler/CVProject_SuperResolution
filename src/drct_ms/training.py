@@ -78,7 +78,7 @@ class Trainer:
 
         self.grad_fn = ms.value_and_grad(forward_loss, grad_position=None, weights=self.optimizer.parameters)
 
-    def update(self, lr, hr):
+    def update(self, lr, hr, *, measure_parameters=False):
         self.model.set_train(True)
         before = {name: p.asnumpy().copy() for name, p in self.model.parameters_dict().items()}
         rate = float(self.schedule(ms.Tensor(self.step, ms.int32)).asnumpy().reshape(-1)[0])
@@ -94,6 +94,12 @@ class Trainer:
         loss_value = float(loss.asnumpy())
         if not finite or not np.isfinite(loss_value):
             raise FloatingPointError("Nonfinite loss/gradient; optimizer was not called")
+        measurements = {}
+        if measure_parameters:
+            measurements = {
+                p.name: {"gradient_max_abs": float(np.max(np.abs(g.asnumpy())))}
+                for p, g in zip(self.optimizer.parameters, grads, strict=True)
+            }
         self.optimizer(grads)
         decay = self.config["ema_decay"]
         for name, parameter in self.model.parameters_dict().items():
@@ -109,6 +115,8 @@ class Trainer:
             if not np.isfinite(value).all():
                 raise FloatingPointError(f"Nonfinite updated parameter: {name}")
             delta = float(np.max(np.abs(value - before[name])))
+            if measure_parameters:
+                measurements[name]["update_max_abs"] = delta
             changed += int(delta > 0)
             maximum = max(maximum, delta)
         if changed == 0:
@@ -118,7 +126,8 @@ class Trainer:
                 "changed_parameter_tensors": changed, "max_parameter_abs_update": maximum,
                 "audited_update_seconds": elapsed,
                 "peak_allocated_bytes": ms.runtime.max_memory_allocated(),
-                "peak_reserved_bytes": ms.runtime.max_memory_reserved()}
+                "peak_reserved_bytes": ms.runtime.max_memory_reserved(),
+                **({"parameter_measurements": measurements} if measure_parameters else {})}
 
     def state_objects(self):
         model = self.model.parameters_dict()

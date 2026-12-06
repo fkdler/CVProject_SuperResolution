@@ -1,0 +1,25 @@
+{
+  "dataset_selection": "configs/div2k_stage6_formal_selection.json",
+  "feature_adapter": {"kind": "fiper", "width": 16},
+  "variants": ["concat", "factorized"],
+  "total_steps": 1000,
+  "checkpoints": [32, 256, 1000],
+  "training": {
+    "seed": 0,
+    "mode": "pynative",
+    "lr_patch_size": 64,
+    "batch_size": 4,
+    "learning_rate": 0.0001,
+    "betas": [0.9, 0.99],
+    "eps": 1e-8,
+    "weight_decay": 0.0,
+    "milestones": [],
+    "gamma": 0.5,
+    "ema_decay": 0.99,
+    "hflip": true,
+    "rotation": true
+  },
+  "holdout": {"seed": 2301, "count": 24},
+  "confirmation_seed": 1,
+  "acceptance": {"min_psnr_gain_vs_official_db": 0.01, "min_improved_images": 5}
+}

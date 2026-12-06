@@ -324,20 +324,27 @@ def evaluate(args):
             raise ValueError("Patch adapter and the DIV2K train/validation manifest differ")
 
     feature_info = None
+    measure_feature = getattr(args, "measure_feature_residual", False)
+    if measure_feature and (not args.feature_adapter or args.self_ensemble != "single"
+                            or args.bicubic_projection or config["mode"] != "pynative"):
+        raise ValueError("Feature residual measurements require an adapter and a single PYNATIVE forward")
     if args.feature_adapter:
         from drct_ms.checkpoint import load_checkpoint_strict, sha256
         from drct_ms.models.feature_adapter import DRCTWithFeatureAdapter, build_feature_adapter
 
         path = args.feature_adapter
         feature_info = read_json(path.with_suffix(".json"))
-        if (info["kind"] != "official_conversion" or feature_info["kind"] != "feature_adapter_ema"
+        expected_kind = {"feature_adapter_ema"}
+        if plan["feature_adapter"]["kind"] == "fiper":
+            expected_kind.add("feature_adapter_live")
+        if (info["kind"] != "official_conversion" or feature_info["kind"] not in expected_kind
                 or feature_info["checkpoint_sha256"] != sha256(path)
                 or feature_info["base_sha256"] != info["checkpoint_sha256"]
                 or feature_info["source_sha256"] != sources or feature_info["conv_backend"] != args.conv_backend
                 or feature_info["plan_sha256"] != sha256(args.plan)
                 or feature_info["adapter"] != plan["feature_adapter"]
                 or feature_info["variant"] not in plan["variants"]
-                or feature_info["completed_steps"] != plan["total_steps"]
+                or feature_info["completed_steps"] not in plan.get("checkpoints", [plan["total_steps"]])
                 or (args.split == "div2k-valid" and feature_info["dataset_manifest_sha256"] != manifest_hash)):
             raise ValueError("Feature adapter does not match its plan, sources, backbone or validation data")
         head = build_feature_adapter(plan["feature_adapter"], feature_info["variant"], model)
@@ -396,6 +403,8 @@ def evaluate(args):
         report["patch_adapter"] = adapter_info
     if feature_info is not None:
         report["feature_adapter"] = feature_info
+    if measure_feature:
+        report["feature_residual_measured"] = True
     if local_mix is not None:
         report["rdg_local_mix"] = {"mode": local_mix.mode, "disabled": disabled, "measure": measured}
     if readout_info is not None:
@@ -415,7 +424,10 @@ def evaluate(args):
         value, original_size = reflect_pad_to_window(input_from_bgr(lr), info["config"]["window_size"])
         started = time.perf_counter()
         observed = ms.Tensor(value, ms.float32)
-        prediction = ensemble_forward(model, observed, args.self_ensemble)
+        if measure_feature:
+            prediction, baseline = model.predict_with_baseline(observed)
+        else:
+            prediction = ensemble_forward(model, observed, args.self_ensemble)
         if args.bicubic_projection and args.bicubic_projection != "baseline":
             h, w = original_size
             observed = observed[:, :, :h, :w]
@@ -432,6 +444,17 @@ def evaluate(args):
                "lr_sha256": pair["lr"]["sha256"], "hr_sha256": pair["hr"]["sha256"],
                "inference_seconds": inference_seconds,
                **metrics(quantized, hr, "y_shave4")}
+        if measure_feature:
+            disabled = to_bgr_uint8(unpad_output(baseline.asnumpy(), original_size))
+            del baseline
+            disabled_metrics = metrics(disabled, hr, "y_shave4")
+            row.update({"disabled_psnr": disabled_metrics["psnr"], "disabled_ssim": disabled_metrics["ssim"],
+                        "enabled_delta_psnr": row["psnr"] - disabled_metrics["psnr"],
+                        "enabled_delta_ssim": row["ssim"] - disabled_metrics["ssim"],
+                        "changed_uint8_fraction": float((quantized != disabled).mean()),
+                        "disabled_prediction_sha256": hashlib.sha256(disabled.tobytes()).hexdigest()})
+        if measure_feature or (plan.get("feature_adapter", {}).get("kind") == "fiper" and feature_info is None):
+            row["prediction_sha256"] = hashlib.sha256(quantized.tobytes()).hexdigest()
         if measured:
             row["rdg_mix_relative_rms"] = local_mix.relative_rms
         if local_mix is not None:
@@ -638,6 +661,8 @@ def main():
     adjustments.add_argument("--training-state", type=Path, help="Use live weights from the state paired with --checkpoint EMA")
     adjustments.add_argument("--patch-adapter", type=Path, help="Evaluate a trained patch-token adapter on its bound backbone")
     adjustments.add_argument("--feature-adapter", type=Path, help="Evaluate a feature adapter from the supplied plan")
+    evaluation.add_argument("--measure-feature-residual", action="store_true",
+                            help="Score the enabled and disabled feature head from the same backbone forward")
     adjustments.add_argument("--readout", nargs=2, metavar=("MODE", "JSON"), help="Apply a point or spatial luminance calibration")
     evaluation.add_argument("--self-ensemble", choices=("single", "hflip", "d4"), default="single")
     evaluation.add_argument("--disable-rdg-mix", action="store_true", help="Zero the loaded RDG residual for ablation")

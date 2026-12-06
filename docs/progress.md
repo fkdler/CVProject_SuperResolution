@@ -2,7 +2,7 @@
 
 ## Stage5 DAT、HAT 与 FIPER 结构路线
 
-- 已写入三条路线的首轮结构、权重继承范围、配对对照、验证判据与算力安排。当前为方案阶段。下一项是在官方 `forward_with_features` 返回的 64 通道 LR 特征上实现 FIPER 式分解残差头和等参数拼接对照，随后在 Ascend 验证零步一致性、梯度和短测容量。[路线图与更新记录](stage5/dat-hat-fiper-roadmap.md)
+- 第 23 轮两条 FIPER 式残差头各有 23,664 个可训练参数。Ascend 零步对齐、两步梯度和 32 步容量短测通过，24 张预留图的文件哈希已冻结。配对暖步 p50 为 0.682 秒，训练峰值分配 1.37 GiB。用户批准后已在现有单卡从第 32 步恢复，向第 256、1,000 步推进。[第 23 轮记录](stage5/23-fiper.md) · [路线图](stage5/dat-hat-fiper-roadmap.md)
 
 ## Stage5 第 22 轮 RDG 组内局部特征混合
 
