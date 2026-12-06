@@ -1,0 +1,167 @@
+{
+  "audit": "FIPER formal audit passed",
+  "paired_batches": 1000,
+  "paired_crops": 4000,
+  "train_id_count": 800,
+  "environment": {
+    "mindspore": "2.7.2",
+    "python": "3.11.10",
+    "machine": "aarch64",
+    "device": "Ascend",
+    "mode": "pynative",
+    "precision": "FP32 / HF32 off",
+    "conv_backend": "matmul_chunked"
+  },
+  "segments": {
+    "step0032": {
+      "start_step": 0,
+      "completed_steps": 32,
+      "paired_batches": 32,
+      "paired_crops": 128,
+      "all_gradients_finite": true,
+      "fixed_train_patch_l1": {
+        "0": {
+          "concat": 0.017777180299162865,
+          "factorized": 0.017777180299162865
+        },
+        "2": {
+          "concat": 0.017775988206267357,
+          "factorized": 0.01777537725865841
+        },
+        "32": {
+          "concat": 0.017779219895601273,
+          "factorized": 0.01777827925980091
+        }
+      },
+      "warm_pair_step_p50_seconds": 0.6824745214980794,
+      "training_seconds": 83.38505834899843,
+      "save_and_readback_seconds": 0.1154352749872487,
+      "peak_allocated_bytes": 1466502656,
+      "peak_reserved_bytes": 2390753280,
+      "restored": {},
+      "saved": {
+        "concat": {
+          "state_sha256": "0dc373d7a4d77afa33860a37063d55f4aed4c0d7097caa118a60608e3ab3c019",
+          "ema_sha256": "b36e220ee45ffc8db1843d2d7c2075f56e34c198aab8cd5904b71b74c47859c1",
+          "live_sha256": "ae7154eacfa9ea2e482cea1e5d25442b3aeaf09b76cfb89cad62f139ffabdcdc"
+        },
+        "factorized": {
+          "state_sha256": "320a220e9facfbfb41868ac78421d064938679f1d2196a0dfe4d086b30660b27",
+          "ema_sha256": "635379b6d305925a1ab85f16dec26e68a99018bc9912e3b70300afddc653d2f0",
+          "live_sha256": "b1d6aa2463506d974c90a52be5593b909be07b0f708252e3a932a82df3f614b4"
+        }
+      },
+      "verified_readback": true
+    },
+    "step0256": {
+      "start_step": 32,
+      "completed_steps": 256,
+      "paired_batches": 224,
+      "paired_crops": 896,
+      "all_gradients_finite": true,
+      "fixed_train_patch_l1": {
+        "32": {
+          "concat": 0.017779219895601273,
+          "factorized": 0.01777827925980091
+        },
+        "256": {
+          "concat": 0.01778096705675125,
+          "factorized": 0.017779486253857613
+        }
+      },
+      "warm_pair_step_p50_seconds": 0.6741849969839677,
+      "training_seconds": 159.7616390909825,
+      "save_and_readback_seconds": 0.11317122998298146,
+      "peak_allocated_bytes": 1469288448,
+      "peak_reserved_bytes": 2365587456,
+      "restored": {
+        "concat": {
+          "state_tensors_exactly_restored": 43,
+          "completed_steps": 32,
+          "next_sample": 128,
+          "checkpoint_sha256": "0dc373d7a4d77afa33860a37063d55f4aed4c0d7097caa118a60608e3ab3c019"
+        },
+        "factorized": {
+          "state_tensors_exactly_restored": 43,
+          "completed_steps": 32,
+          "next_sample": 128,
+          "checkpoint_sha256": "320a220e9facfbfb41868ac78421d064938679f1d2196a0dfe4d086b30660b27"
+        }
+      },
+      "saved": {
+        "concat": {
+          "state_sha256": "976975a84656a9e62be98938e50e8c0f84f9a31d61cf4a0d664ccb8392c2ef31",
+          "ema_sha256": "b88694fb5d81f20f625f8a15037a6552ed23618965846d57e7325e2f872d8d3f",
+          "live_sha256": "06aeeaf71ad940d634c44aa75fbcb2f8f201e7bf3725cfa15ee735d4ebe0289c"
+        },
+        "factorized": {
+          "state_sha256": "8f0077a9ceecda27e008b41f2d6ae9d7eee215b7258b8ea395b30d555c0a4f56",
+          "ema_sha256": "134d8d624791ec95907142f6b918513d71e961950416a3663a8217cdf8c642ef",
+          "live_sha256": "d7fa2017b648e42dd0a3a450ab65e1301f1fae37b554377837e8dde9c087e259"
+        }
+      },
+      "verified_readback": true
+    },
+    "step1000": {
+      "start_step": 256,
+      "completed_steps": 1000,
+      "paired_batches": 744,
+      "paired_crops": 2976,
+      "all_gradients_finite": true,
+      "fixed_train_patch_l1": {
+        "256": {
+          "concat": 0.01778096705675125,
+          "factorized": 0.017779486253857613
+        },
+        "1000": {
+          "concat": 0.017778849229216576,
+          "factorized": 0.01777925156056881
+        }
+      },
+      "warm_pair_step_p50_seconds": 0.6763272745010909,
+      "training_seconds": 515.6051302149717,
+      "save_and_readback_seconds": 0.12573055698885582,
+      "peak_allocated_bytes": 1472078336,
+      "peak_reserved_bytes": 2348810240,
+      "restored": {
+        "concat": {
+          "state_tensors_exactly_restored": 43,
+          "completed_steps": 256,
+          "next_sample": 1024,
+          "checkpoint_sha256": "976975a84656a9e62be98938e50e8c0f84f9a31d61cf4a0d664ccb8392c2ef31"
+        },
+        "factorized": {
+          "state_tensors_exactly_restored": 43,
+          "completed_steps": 256,
+          "next_sample": 1024,
+          "checkpoint_sha256": "8f0077a9ceecda27e008b41f2d6ae9d7eee215b7258b8ea395b30d555c0a4f56"
+        }
+      },
+      "saved": {
+        "concat": {
+          "state_sha256": "b91236e6b0dafb37aafb7a3b88b8d4412ae597c498354666ad5677e88898e005",
+          "ema_sha256": "fd47d4c7bc7a0f9b514a4cb04dfe065d7441767ce532c659a0ad83a94811d17a",
+          "live_sha256": "0f12d54c25e6e586e4993ff24a4b384f2db41afe7afbd42d2a1f0560b853a87f"
+        },
+        "factorized": {
+          "state_sha256": "9d2ae976572d6a7a2636d5485220f4efb74391395b820b6eaf712004a407ebe2",
+          "ema_sha256": "456ecc3785a5f3ff6cf6b6f72a403659d01e74f8799907fdd49dd606e710926d",
+          "live_sha256": "2983e7edf7aae2fb963eb4b4c48b6f258a8524491153fac36f9ed1de65511ede"
+        }
+      },
+      "verified_readback": true
+    }
+  },
+  "frozen_backbone_sha256": "d72d83a2d2e93a5fe66388462c51affded1966fd80f9dd34e6a53b42cd9002f4",
+  "frozen_backbone_unchanged": true,
+  "identity": {
+    "base_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+    "dataset_manifest_sha256": "d1992c960188f3ee0f9d6552438d1b8a51b9be6b26c22047c96cdee5f9c04642",
+    "holdout_manifest_sha256": "855cd59b5bd193b8e2299dd2d58883e79578f2f483e0cb33f66ef03112a85497",
+    "trainer_sha256": "7b7c5d65f13f06ae4e872b73fcdf6ba8835b4d493f93d6d9449681ba892440ad",
+    "plan_sha256": "ec12d37dba72fc8615398f44197ae756dfe0b75079f314e01b8d84319cbaad44",
+    "shared_initialization_sha256": "b9e78774c37832e237ece7cea69025759637c0be0bf5754e0bfd0018e48e8726"
+  },
+  "formal_started": "2026-12-07T00:43:34+08:00",
+  "formal_finished": "2026-12-07T01:05:48+08:00"
+}

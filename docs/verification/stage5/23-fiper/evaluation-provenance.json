@@ -1,0 +1,136 @@
+{
+  "protocol": {
+    "channel": "BT.601 Y",
+    "crop_border_hr": 4
+  },
+  "padding": "right/bottom reflect to window",
+  "quantization": "uint8 before metrics",
+  "view": {
+    "mode": "single",
+    "views": [
+      {
+        "transpose_hw": false,
+        "flip_axes_nchw": []
+      }
+    ]
+  },
+  "evaluation_order": [
+    "0879",
+    "0827",
+    "0801",
+    "0814",
+    "0840",
+    "0853",
+    "0866",
+    "0892"
+  ],
+  "dataset_manifest_sha256": "d1992c960188f3ee0f9d6552438d1b8a51b9be6b26c22047c96cdee5f9c04642",
+  "environment": {
+    "mindspore": "2.7.2",
+    "python": "3.11.10",
+    "machine": "aarch64",
+    "device": "Ascend",
+    "mode": "pynative",
+    "precision": "FP32 / HF32 off",
+    "conv_backend": "matmul_chunked"
+  },
+  "timing_scope": "input tensor to host FP32 output, including first use of each shape",
+  "source_sha256": {
+    "src/drct_ms/__init__.py": "0e834a505f961e124c5b25b0cebee59e819037fa768e7e9f34794272cd5e7c55",
+    "src/drct_ms/back_projection.py": "a0041ce69b688beb5fbafef4a10c2b5ad468efdaa82c078b76e770c2af89fcb1",
+    "src/drct_ms/checkpoint.py": "836f100cdd951bb8fd598e17017de3135161c48d09ebb401e27ffb6cfcd46416",
+    "src/drct_ms/evaluation.py": "6978b749cdd02df9e7c18fbb1626bac0ffa0c6124b23c30dc9994decc8854944",
+    "src/drct_ms/models/__init__.py": "81c3d471a5dbf0bf3ff2bf1a5f647c5389e226016a563f156aba31f44a20c125",
+    "src/drct_ms/models/convolution.py": "56ecc9b382e5c9f1b2a9b74d6e15f4f8625ba4a8639d6af72ade53b0b192f7fb",
+    "src/drct_ms/models/detail_residual.py": "e394698a9591349925ed023d3ec32b04440d024422a9c4039bcd306b63f8e249",
+    "src/drct_ms/models/drct.py": "7cf2d9fe988682641c757d72ba1c9dc9d414da1c151a6da53954892a24bf35ba",
+    "src/drct_ms/models/feature_adapter.py": "2f8064680286a65d51d2b7598fa666c54c627d17efd18c99cbfd477251b2c703",
+    "src/drct_ms/models/fiper.py": "04da19e4b0e0cadff5bde608a8b64446d1353cf5c151504ac9cfad58d717cdc0",
+    "src/drct_ms/models/geometry.py": "6da312794ca75c657d0d88636add860d4f2249936ca841a64c94214e1e9c13ba",
+    "src/drct_ms/models/overlap_attention.py": "11b35fc0bc9c671c20c5be637733cbf0d190d124e4a891e1b86168772bcfcc8a",
+    "src/drct_ms/models/patch_adapter.py": "0e385a3bc6be11f0457df9b5ed53d4d47d6a29d0e98ccb6fe4e20545bdf5f764",
+    "src/drct_ms/models/pointwise_retrieval.py": "101a0ceb04d431d93c97e4425bae5772669b3bde30232cf554ed4d1509a6c3d7",
+    "src/drct_ms/models/primitives.py": "81894e18f188c8111db82c91a7c21322b0164077682466d5c560d11e85550177",
+    "src/drct_ms/models/rdg_local_mix.py": "68b9f19727703137cb1eff225020e01eeb14889d9213b991792d44528be516f8",
+    "src/drct_ms/phase_ensemble.py": "6dcc34ff3f5d11eb22dcf3290567df0914602179402add7c2e632ab358c1c157",
+    "src/drct_ms/readout_calibration.py": "a7268eb449b8041958917be1d9a3d608ebd99971932f19f1fccbc3571ef6084d",
+    "src/drct_ms/runtime.py": "1d374a0cdf808136b1b5d271c075713fc88e3c8e6039e1fcd9336ed6a68ebae0",
+    "src/drct_ms/self_ensemble.py": "6123284e41b36727d440b18ef7d1a5acf80b3eb0c2d25dacb35b1bd0bcea1237",
+    "src/drct_ms/training.py": "6acfaa213295953756b9dac561f6e821436f35834ae7e65b2b9158a16c64441b",
+    "src/drct_ms/training_data.py": "f7485a080ed745a9f9f0a6fec62232d3c8a95108925d91db80f6fa5a38b44f20",
+    "tools/experiment.py": "9a011f38a66c2a00f66da1bb878e81a0137257a5a3e1fe15a09c0ac5c5e95708",
+    "tools/experiment_data.py": "e09f0aa7d906038e2a0c5802211cdf627182d6fa9372fc28df348b37d54710d7"
+  },
+  "runs": {
+    "official": {
+      "checkpoint_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+      "head_checkpoint_sha256": null,
+      "evaluation_wall_seconds": 52.2086619019974,
+      "total_forward_seconds": 37.09812607394997,
+      "median_forward_seconds": 3.149281588004669,
+      "allocator_peak_bytes": 5745044992,
+      "pool_peak_reserved_bytes": 8220835840,
+      "average": {
+        "psnr": 32.07353761951037,
+        "ssim": 0.9005994313044233
+      },
+      "raw_report_sha256": "88fef6ddffc357adee4c5dbb0a6fb6dee263030ec2e35431ccad72d68bbf6103"
+    },
+    "concat_ema": {
+      "checkpoint_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+      "head_checkpoint_sha256": "fd47d4c7bc7a0f9b514a4cb04dfe065d7441767ce532c659a0ad83a94811d17a",
+      "evaluation_wall_seconds": 57.84576114799711,
+      "total_forward_seconds": 29.453155819006497,
+      "median_forward_seconds": 3.1657793170015793,
+      "allocator_peak_bytes": 5745044992,
+      "pool_peak_reserved_bytes": 8220835840,
+      "average": {
+        "psnr": 32.07264421619769,
+        "ssim": 0.9006236165561645
+      },
+      "raw_report_sha256": "43948df46e5b6f94dcd1a3431e9043f4316f505120c314305943753b13afbf78"
+    },
+    "factorized_ema": {
+      "checkpoint_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+      "head_checkpoint_sha256": "456ecc3785a5f3ff6cf6b6f72a403659d01e74f8799907fdd49dd606e710926d",
+      "evaluation_wall_seconds": 58.92206018601428,
+      "total_forward_seconds": 29.53284005803289,
+      "median_forward_seconds": 3.1799006094952347,
+      "allocator_peak_bytes": 5745044992,
+      "pool_peak_reserved_bytes": 8220835840,
+      "average": {
+        "psnr": 32.07282295450489,
+        "ssim": 0.9006257050106223
+      },
+      "raw_report_sha256": "569b314992050e96124c1d63f3e6750f8aa35ac7c1b05140541c8879875e724b"
+    },
+    "concat_live": {
+      "checkpoint_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+      "head_checkpoint_sha256": "0f12d54c25e6e586e4993ff24a4b384f2db41afe7afbd42d2a1f0560b853a87f",
+      "evaluation_wall_seconds": 58.46593816700624,
+      "total_forward_seconds": 29.783224855957087,
+      "median_forward_seconds": 3.170573155992315,
+      "allocator_peak_bytes": 5745044992,
+      "pool_peak_reserved_bytes": 8220835840,
+      "average": {
+        "psnr": 32.072708975759284,
+        "ssim": 0.9006210382475339
+      },
+      "raw_report_sha256": "c4e9c990508a1c0433914e097ddbcaad1f03ef6c7330a48664bcc7dda285a315"
+    },
+    "factorized_live": {
+      "checkpoint_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+      "head_checkpoint_sha256": "2983e7edf7aae2fb963eb4b4c48b6f258a8524491153fac36f9ed1de65511ede",
+      "evaluation_wall_seconds": 57.65345077600796,
+      "total_forward_seconds": 29.456945538986474,
+      "median_forward_seconds": 3.162425645496114,
+      "allocator_peak_bytes": 5745044992,
+      "pool_peak_reserved_bytes": 8220835840,
+      "average": {
+        "psnr": 32.07273599202881,
+        "ssim": 0.900622547336518
+      },
+      "raw_report_sha256": "4643754fafc119942344fb35bb15cd75d4feb6e6743f665a22362dd455fed949"
+    }
+  }
+}

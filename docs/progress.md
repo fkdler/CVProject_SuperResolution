@@ -2,7 +2,8 @@
 
 ## Stage5 DAT、HAT 与 FIPER 结构路线
 
-- 第 23 轮两条 FIPER 式残差头各有 23,664 个可训练参数。Ascend 零步对齐、两步梯度和 32 步容量短测通过，24 张预留图的文件哈希已冻结。配对暖步 p50 为 0.682 秒，训练峰值分配 1.37 GiB。用户批准后已在现有单卡从第 32 步恢复，向第 256、1,000 步推进。[第 23 轮记录](stage5/23-fiper.md) · [路线图](stage5/dat-hat-fiper-roadmap.md)
+- 第 23 轮两条 FIPER 式残差头各有 23,664 个可训练参数。Ascend 零步对齐、两步梯度和 32 步容量短测通过，24 张预留图的文件哈希已冻结。单张 32 GiB 910B4 完成各 1,000 步，4,000 个裁块逐一配对，训练峰值分配 1.37 GiB。[第 23 轮记录](stage5/23-fiper.md) · [训练审计](verification/stage5/23-fiper/formal-training.json)
+- 分解 EMA 比拼接 EMA 平均高 0.000179 dB，改善 7/8 图。相对官方 EMA 平均低 0.000715 dB，改善 0/8 图。关闭残差后四组逐图精确复现官方输出。本轮止于初筛，预留验证图和 Set14 保持封存，下一项为 HAT。[逐图证据](verification/stage5/23-fiper/per-image.csv) · [路线图](stage5/dat-hat-fiper-roadmap.md)
 
 ## Stage5 第 22 轮 RDG 组内局部特征混合
 

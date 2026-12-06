@@ -1,0 +1,553 @@
+{
+  "official": {
+    "psnr": 32.07353761951037,
+    "ssim": 0.9005994313044233
+  },
+  "criteria": {
+    "official_mean_gain": false,
+    "concat_mean_gain": true,
+    "official_improved_count": false,
+    "concat_improved_count": true,
+    "official_gain_without_best_image": false,
+    "concat_gain_without_best_image": true
+  },
+  "advance_to_confirmation": false,
+  "comparisons": {
+    "concat_ema_vs_official": {
+      "average": {
+        "psnr": 32.07264421619769,
+        "ssim": 0.9006236165561645
+      },
+      "per_image_deltas": [
+        {
+          "id": "0801",
+          "delta_psnr": -0.0006919316132538711,
+          "delta_ssim": 2.733594093728975e-05
+        },
+        {
+          "id": "0814",
+          "delta_psnr": -5.6458350343291386e-05,
+          "delta_ssim": 2.7834229872736316e-05
+        },
+        {
+          "id": "0827",
+          "delta_psnr": -0.0011742141573449771,
+          "delta_ssim": -1.1364013559500563e-05
+        },
+        {
+          "id": "0840",
+          "delta_psnr": -0.00066840867956941,
+          "delta_ssim": 5.296463284032438e-05
+        },
+        {
+          "id": "0853",
+          "delta_psnr": -0.002249017077552651,
+          "delta_ssim": 7.588180644946263e-07
+        },
+        {
+          "id": "0866",
+          "delta_psnr": -0.00028735736636775755,
+          "delta_ssim": 5.931841033401941e-05
+        },
+        {
+          "id": "0879",
+          "delta_psnr": -0.0006559901544562763,
+          "delta_ssim": 2.2721549039927957e-05
+        },
+        {
+          "id": "0892",
+          "delta_psnr": -0.0013638491025318444,
+          "delta_ssim": 1.3912446399699796e-05
+        }
+      ],
+      "mean_psnr_gain_db": -0.0008934033126775098,
+      "mean_ssim_gain": 2.418525174112396e-05,
+      "psnr_improved_count": 0,
+      "total_inference_seconds": 29.453155819006497,
+      "allocator_peak_bytes": 5745044992,
+      "pool_peak_reserved_bytes": 8220835840,
+      "median_psnr_gain_db": -0.0006801701464116405,
+      "mean_psnr_gain_without_best_image_db": -0.0010129668787252552
+    },
+    "concat_ema_disabled": [
+      {
+        "id": "0801",
+        "enabled_delta_psnr": -0.0006919316132538711,
+        "enabled_delta_ssim": 2.733594093728975e-05,
+        "changed_uint8_fraction": 0.07415035089748781
+      },
+      {
+        "id": "0814",
+        "enabled_delta_psnr": -5.6458350343291386e-05,
+        "enabled_delta_ssim": 2.7834229872736316e-05,
+        "changed_uint8_fraction": 0.04912167177588833
+      },
+      {
+        "id": "0827",
+        "enabled_delta_psnr": -0.0011742141573449771,
+        "enabled_delta_ssim": -1.1364013559500563e-05,
+        "changed_uint8_fraction": 0.05745123570261438
+      },
+      {
+        "id": "0840",
+        "enabled_delta_psnr": -0.00066840867956941,
+        "enabled_delta_ssim": 5.296463284032438e-05,
+        "changed_uint8_fraction": 0.09887223571827944
+      },
+      {
+        "id": "0853",
+        "enabled_delta_psnr": -0.002249017077552651,
+        "enabled_delta_ssim": 7.588180644946263e-07,
+        "changed_uint8_fraction": 0.06870372780380589
+      },
+      {
+        "id": "0866",
+        "enabled_delta_psnr": -0.00028735736636775755,
+        "enabled_delta_ssim": 5.931841033401941e-05,
+        "changed_uint8_fraction": 0.08511035436790251
+      },
+      {
+        "id": "0879",
+        "enabled_delta_psnr": -0.0006559901544562763,
+        "enabled_delta_ssim": 2.2721549039927957e-05,
+        "changed_uint8_fraction": 0.06897318934696385
+      },
+      {
+        "id": "0892",
+        "enabled_delta_psnr": -0.0013638491025318444,
+        "enabled_delta_ssim": 1.3912446399699796e-05,
+        "changed_uint8_fraction": 0.08556555799890049
+      }
+    ],
+    "concat_live_vs_official": {
+      "average": {
+        "psnr": 32.072708975759284,
+        "ssim": 0.9006210382475339
+      },
+      "per_image_deltas": [
+        {
+          "id": "0801",
+          "delta_psnr": -0.000764029897563745,
+          "delta_ssim": 1.631523821077341e-05
+        },
+        {
+          "id": "0814",
+          "delta_psnr": 1.7283241838583763e-05,
+          "delta_ssim": 3.0341867728878036e-05
+        },
+        {
+          "id": "0827",
+          "delta_psnr": -0.0006836232229261441,
+          "delta_ssim": -3.630070265936425e-06
+        },
+        {
+          "id": "0840",
+          "delta_psnr": -0.0006358436339510831,
+          "delta_ssim": 4.676297068095803e-05
+        },
+        {
+          "id": "0853",
+          "delta_psnr": -0.0021352225973672034,
+          "delta_ssim": 5.625887227189708e-07
+        },
+        {
+          "id": "0866",
+          "delta_psnr": -0.0003481157909526189,
+          "delta_ssim": 5.489442902884001e-05
+        },
+        {
+          "id": "0879",
+          "delta_psnr": -0.0007481581946926497,
+          "delta_ssim": 1.867892253148984e-05
+        },
+        {
+          "id": "0892",
+          "delta_psnr": -0.0013314399130734955,
+          "delta_ssim": 8.929598247386927e-06
+        }
+      ],
+      "mean_psnr_gain_db": -0.0008286437510860445,
+      "mean_ssim_gain": 2.16069431106386e-05,
+      "psnr_improved_count": 1,
+      "total_inference_seconds": 29.783224855957087,
+      "allocator_peak_bytes": 5745044992,
+      "pool_peak_reserved_bytes": 8220835840,
+      "median_psnr_gain_db": -0.0007158907088093969,
+      "mean_psnr_gain_without_best_image_db": -0.0009494904643609914
+    },
+    "concat_live_disabled": [
+      {
+        "id": "0801",
+        "enabled_delta_psnr": -0.000764029897563745,
+        "enabled_delta_ssim": 1.631523821077341e-05,
+        "changed_uint8_fraction": 0.07199495825862301
+      },
+      {
+        "id": "0814",
+        "enabled_delta_psnr": 1.7283241838583763e-05,
+        "enabled_delta_ssim": 3.0341867728878036e-05,
+        "changed_uint8_fraction": 0.04955655811980643
+      },
+      {
+        "id": "0827",
+        "enabled_delta_psnr": -0.0006836232229261441,
+        "enabled_delta_ssim": -3.630070265936425e-06,
+        "changed_uint8_fraction": 0.05270586533224401
+      },
+      {
+        "id": "0840",
+        "enabled_delta_psnr": -0.0006358436339510831,
+        "enabled_delta_ssim": 4.676297068095803e-05,
+        "changed_uint8_fraction": 0.08904409354695664
+      },
+      {
+        "id": "0853",
+        "enabled_delta_psnr": -0.0021352225973672034,
+        "enabled_delta_ssim": 5.625887227189708e-07,
+        "changed_uint8_fraction": 0.06453862764378121
+      },
+      {
+        "id": "0866",
+        "enabled_delta_psnr": -0.0003481157909526189,
+        "enabled_delta_ssim": 5.489442902884001e-05,
+        "changed_uint8_fraction": 0.08343346925790965
+      },
+      {
+        "id": "0879",
+        "enabled_delta_psnr": -0.0007481581946926497,
+        "enabled_delta_ssim": 1.867892253148984e-05,
+        "changed_uint8_fraction": 0.07034252625551646
+      },
+      {
+        "id": "0892",
+        "enabled_delta_psnr": -0.0013314399130734955,
+        "enabled_delta_ssim": 8.929598247386927e-06,
+        "changed_uint8_fraction": 0.08279134343249242
+      }
+    ],
+    "factorized_ema_vs_official": {
+      "average": {
+        "psnr": 32.07282295450489,
+        "ssim": 0.9006257050106223
+      },
+      "per_image_deltas": [
+        {
+          "id": "0801",
+          "delta_psnr": -0.0004998685571884209,
+          "delta_ssim": 3.2245106149741964e-05
+        },
+        {
+          "id": "0814",
+          "delta_psnr": -0.00022352682917059497,
+          "delta_ssim": 2.129173264797668e-05
+        },
+        {
+          "id": "0827",
+          "delta_psnr": -0.0011102256068582506,
+          "delta_ssim": -8.419426587913392e-06
+        },
+        {
+          "id": "0840",
+          "delta_psnr": -0.0003940043111754221,
+          "delta_ssim": 5.877605544613029e-05
+        },
+        {
+          "id": "0853",
+          "delta_psnr": -0.0016107089697428023,
+          "delta_ssim": 7.156441409250647e-06
+        },
+        {
+          "id": "0866",
+          "delta_psnr": -0.0002344614506633036,
+          "delta_ssim": 6.028309032968249e-05
+        },
+        {
+          "id": "0879",
+          "delta_psnr": -0.0005245999807108603,
+          "delta_ssim": 2.317575402843719e-05
+        },
+        {
+          "id": "0892",
+          "delta_psnr": -0.0011199243382620239,
+          "delta_ssim": 1.5680896168546177e-05
+        }
+      ],
+      "mean_psnr_gain_db": -0.0007146650054714598,
+      "mean_ssim_gain": 2.6273706198981506e-05,
+      "psnr_improved_count": 0,
+      "total_inference_seconds": 29.53284005803289,
+      "allocator_peak_bytes": 5745044992,
+      "pool_peak_reserved_bytes": 8220835840,
+      "median_psnr_gain_db": -0.0005122342689496406,
+      "mean_psnr_gain_without_best_image_db": -0.0007848276020858691
+    },
+    "factorized_ema_disabled": [
+      {
+        "id": "0801",
+        "enabled_delta_psnr": -0.0004998685571884209,
+        "enabled_delta_ssim": 3.2245106149741964e-05,
+        "changed_uint8_fraction": 0.060175545144311414
+      },
+      {
+        "id": "0814",
+        "enabled_delta_psnr": -0.00022352682917059497,
+        "enabled_delta_ssim": 2.129173264797668e-05,
+        "changed_uint8_fraction": 0.04400787109337344
+      },
+      {
+        "id": "0827",
+        "enabled_delta_psnr": -0.0011102256068582506,
+        "enabled_delta_ssim": -8.419426587913392e-06,
+        "changed_uint8_fraction": 0.05621308636301743
+      },
+      {
+        "id": "0840",
+        "enabled_delta_psnr": -0.0003940043111754221,
+        "enabled_delta_ssim": 5.877605544613029e-05,
+        "changed_uint8_fraction": 0.08750602502554611
+      },
+      {
+        "id": "0853",
+        "enabled_delta_psnr": -0.0016107089697428023,
+        "enabled_delta_ssim": 7.156441409250647e-06,
+        "changed_uint8_fraction": 0.06898557849885284
+      },
+      {
+        "id": "0866",
+        "enabled_delta_psnr": -0.0002344614506633036,
+        "enabled_delta_ssim": 6.028309032968249e-05,
+        "changed_uint8_fraction": 0.07122110397748087
+      },
+      {
+        "id": "0879",
+        "enabled_delta_psnr": -0.0005245999807108603,
+        "enabled_delta_ssim": 2.317575402843719e-05,
+        "changed_uint8_fraction": 0.06057378079436903
+      },
+      {
+        "id": "0892",
+        "enabled_delta_psnr": -0.0011199243382620239,
+        "enabled_delta_ssim": 1.5680896168546177e-05,
+        "changed_uint8_fraction": 0.07124310264084865
+      }
+    ],
+    "factorized_live_vs_official": {
+      "average": {
+        "psnr": 32.07273599202881,
+        "ssim": 0.900622547336518
+      },
+      "per_image_deltas": [
+        {
+          "id": "0801",
+          "delta_psnr": -0.0006119563456827848,
+          "delta_ssim": 2.3886209331025476e-05
+        },
+        {
+          "id": "0814",
+          "delta_psnr": -0.00020970059427227739,
+          "delta_ssim": 1.9736637768552612e-05
+        },
+        {
+          "id": "0827",
+          "delta_psnr": -0.001281876368963708,
+          "delta_ssim": -9.740440814809403e-06
+        },
+        {
+          "id": "0840",
+          "delta_psnr": -0.0004783552149554282,
+          "delta_ssim": 5.526396179889037e-05
+        },
+        {
+          "id": "0853",
+          "delta_psnr": -0.0016655879804687856,
+          "delta_ssim": 5.614215932814304e-06
+        },
+        {
+          "id": "0866",
+          "delta_psnr": -0.0002837833281610358,
+          "delta_ssim": 5.800206830408605e-05
+        },
+        {
+          "id": "0879",
+          "delta_psnr": -0.000650107054848803,
+          "delta_ssim": 2.1297922052188056e-05
+        },
+        {
+          "id": "0892",
+          "delta_psnr": -0.0012316529651315022,
+          "delta_ssim": 1.0867682385118371e-05
+        }
+      ],
+      "mean_psnr_gain_db": -0.0008016274815605406,
+      "mean_ssim_gain": 2.311603209473323e-05,
+      "psnr_improved_count": 0,
+      "total_inference_seconds": 29.456945538986474,
+      "allocator_peak_bytes": 5745044992,
+      "pool_peak_reserved_bytes": 8220835840,
+      "median_psnr_gain_db": -0.0006310317002657939,
+      "mean_psnr_gain_without_best_image_db": -0.0008861884654588639
+    },
+    "factorized_live_disabled": [
+      {
+        "id": "0801",
+        "enabled_delta_psnr": -0.0006119563456827848,
+        "enabled_delta_ssim": 2.3886209331025476e-05,
+        "changed_uint8_fraction": 0.06399396533441301
+      },
+      {
+        "id": "0814",
+        "enabled_delta_psnr": -0.00020970059427227739,
+        "enabled_delta_ssim": 1.9736637768552612e-05,
+        "changed_uint8_fraction": 0.04499296277016215
+      },
+      {
+        "id": "0827",
+        "enabled_delta_psnr": -0.001281876368963708,
+        "enabled_delta_ssim": -9.740440814809403e-06,
+        "changed_uint8_fraction": 0.06243106617647059
+      },
+      {
+        "id": "0840",
+        "enabled_delta_psnr": -0.0004783552149554282,
+        "enabled_delta_ssim": 5.526396179889037e-05,
+        "changed_uint8_fraction": 0.0889579356816473
+      },
+      {
+        "id": "0853",
+        "enabled_delta_psnr": -0.0016655879804687856,
+        "enabled_delta_ssim": 5.614215932814304e-06,
+        "changed_uint8_fraction": 0.07218438506179266
+      },
+      {
+        "id": "0866",
+        "enabled_delta_psnr": -0.0002837833281610358,
+        "enabled_delta_ssim": 5.800206830408605e-05,
+        "changed_uint8_fraction": 0.07369883548306244
+      },
+      {
+        "id": "0879",
+        "enabled_delta_psnr": -0.000650107054848803,
+        "enabled_delta_ssim": 2.1297922052188056e-05,
+        "changed_uint8_fraction": 0.06561688243673537
+      },
+      {
+        "id": "0892",
+        "enabled_delta_psnr": -0.0012316529651315022,
+        "enabled_delta_ssim": 1.0867682385118371e-05,
+        "changed_uint8_fraction": 0.07538266344959584
+      }
+    ],
+    "factorized_ema_vs_concat": {
+      "average": {
+        "psnr": 32.07282295450489,
+        "ssim": 0.9006257050106223
+      },
+      "per_image_deltas": [
+        {
+          "id": "0801",
+          "delta_psnr": 0.00019206305606545016,
+          "delta_ssim": 4.909165212452216e-06
+        },
+        {
+          "id": "0814",
+          "delta_psnr": -0.00016706847882730358,
+          "delta_ssim": -6.542497224759636e-06
+        },
+        {
+          "id": "0827",
+          "delta_psnr": 6.398855048672658e-05,
+          "delta_ssim": 2.944586971587171e-06
+        },
+        {
+          "id": "0840",
+          "delta_psnr": 0.00027440436839398785,
+          "delta_ssim": 5.811422605805916e-06
+        },
+        {
+          "id": "0853",
+          "delta_psnr": 0.0006383081078098485,
+          "delta_ssim": 6.3976233447560205e-06
+        },
+        {
+          "id": "0866",
+          "delta_psnr": 5.2895915704453955e-05,
+          "delta_ssim": 9.646799956630758e-07
+        },
+        {
+          "id": "0879",
+          "delta_psnr": 0.00013139017374541595,
+          "delta_ssim": 4.542049885092325e-07
+        },
+        {
+          "id": "0892",
+          "delta_psnr": 0.00024392476426982057,
+          "delta_ssim": 1.7684497688463807e-06
+        }
+      ],
+      "mean_psnr_gain_db": 0.00017873830720605,
+      "mean_ssim_gain": 2.088454457857547e-06,
+      "psnr_improved_count": 7,
+      "total_inference_seconds": 29.53284005803289,
+      "allocator_peak_bytes": 5745044992,
+      "pool_peak_reserved_bytes": 8220835840,
+      "median_psnr_gain_db": 0.00016172661490543305,
+      "mean_psnr_gain_without_best_image_db": 0.0001130854785483645
+    },
+    "factorized_live_vs_concat": {
+      "average": {
+        "psnr": 32.07273599202881,
+        "ssim": 0.900622547336518
+      },
+      "per_image_deltas": [
+        {
+          "id": "0801",
+          "delta_psnr": 0.00015207355188096017,
+          "delta_ssim": 7.570971120252068e-06
+        },
+        {
+          "id": "0814",
+          "delta_psnr": -0.00022698383611086115,
+          "delta_ssim": -1.0605229960325424e-05
+        },
+        {
+          "id": "0827",
+          "delta_psnr": -0.000598253146037564,
+          "delta_ssim": -6.110370548872979e-06
+        },
+        {
+          "id": "0840",
+          "delta_psnr": 0.0001574884189956549,
+          "delta_ssim": 8.500991117932344e-06
+        },
+        {
+          "id": "0853",
+          "delta_psnr": 0.0004696346168984178,
+          "delta_ssim": 5.051627210095333e-06
+        },
+        {
+          "id": "0866",
+          "delta_psnr": 6.433246279158311e-05,
+          "delta_ssim": 3.1076392752460436e-06
+        },
+        {
+          "id": "0879",
+          "delta_psnr": 9.805113984384661e-05,
+          "delta_ssim": 2.6189995206982175e-06
+        },
+        {
+          "id": "0892",
+          "delta_psnr": 9.978694794199328e-05,
+          "delta_ssim": 1.938084137731444e-06
+        }
+      ],
+      "mean_psnr_gain_db": 2.7016269525503844e-05,
+      "mean_ssim_gain": 1.5090889840946309e-06,
+      "psnr_improved_count": 6,
+      "total_inference_seconds": 29.456945538986474,
+      "allocator_peak_bytes": 5745044992,
+      "pool_peak_reserved_bytes": 8220835840,
+      "median_psnr_gain_db": 9.891904389291994e-05,
+      "mean_psnr_gain_without_best_image_db": -3.6214922956341e-05
+    }
+  }
+}
