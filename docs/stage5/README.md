@@ -2,7 +2,7 @@
 
 全部优化及结构实验均归入 Stage5，后续按本目录续记。所有实验直接使用或继承官方 DRCT-L ×4 EMA。阶段范围限于基于官方参数的推理优化与微调，排除全量从零训练和完全不用官方参数的实验。M2 全量微调从官方权重起步并更新全部参数。[研究层级、权重利用与对照原则](research.md)
 
-[第 22 轮 · RDG 组内局部特征混合](22-rdg-local-mix.md)进入验证。第 21 轮已完成，第 1,000 步的低学习率 EMA 与官方 EMA 平均 PSNR 基本持平。其他未完成实验继续暂停，包括 PixelShuffle 相位校正以及数据和损失对照。归档内的脚本、配置文件名、云端目录和运行标识沿用执行时名称，以保留证据和复跑依据。
+[第 22 轮 · RDG 组内局部特征混合](22-rdg-local-mix.md)已完成，单点空间支路未通过初筛。第 21 轮第 1,000 步的低学习率 EMA 与官方 EMA 平均 PSNR 基本持平。其他未完成实验继续暂停，包括 PixelShuffle 相位校正以及数据和损失对照。归档内的脚本、配置文件名、云端目录和运行标识沿用执行时名称，以保留证据和复跑依据。
 
 已完成原版短训基线、01–20 轮实验及原有 21 个固定条件的 Set14 补测。第 14 轮官方四起点在 Set14 达到 **29.65427 dB / 0.80201529**，PSNR 最高。第 17 轮真实邻域双权重融合达到 **29.65079 dB / 0.80209489**，SSIM 最高。两组均先在 DIV2K 验证，再冻结到 Set14。[Set14 补测](set14-frozen-comparison.md) · [四起点归一化](14-multi-origin-fusion.md) · [等预算融合替换](17-neighborhood-fusion.md)
 
@@ -32,7 +32,7 @@
 | [19 · 高频残差支路](19-high-frequency-residual.md) | 256 步后三组无一致的高频收益 | [三组汇总](../verification/stage5/19-high-frequency-residual/comparison.json) |
 | [20 · 单处重叠跨窗注意力](20-single-overlap-attention.md) | 256 步后跨窗仅改善同窗对照的 3/8 图 | [三组汇总](../verification/stage5/20-single-overlap-attention/screen-256/comparison.json) |
 | [21 · 全量微调学习率对照](21-full-finetune-learning-rate.md) | 两组各 1,000 步，9 组整图评测通过配对审计 | [比较摘要](../verification/stage5/21-full-finetune-learning-rate/comparison.json) · [逐图对照](../verification/stage5/21-full-finetune-learning-rate/comparison.csv) |
-| [22 · RDG 组内局部特征混合](22-rdg-local-mix.md) | 进入零步和短训练验证 | [试验规格](22-rdg-local-mix.md) |
+| [22 · RDG 组内局部特征混合](22-rdg-local-mix.md) | 三组各 256 步，空间组未通过配对初筛 | [统计](../verification/stage5/22-rdg-local-mix/comparison.json) · [逐图干预](../verification/stage5/22-rdg-local-mix/comparison.csv) |
 | [Set14 已有方案补测](set14-frozen-comparison.md) | 21 个固定条件均完成 14 张全图评测，历史单视角与 D4 逐图一致 | [汇总 JSON](../verification/stage5/set14-frozen-comparison/summary.json) · [逐图 CSV](../verification/stage5/set14-frozen-comparison/per_image.csv) |
 
 ## 共用基线与评测口径

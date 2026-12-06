@@ -1,0 +1,13 @@
+2026-12-06T18:36:29+08:00 train baseline 256
+2026-12-06T18:49:39+08:00 train channel 256
+2026-12-06T19:02:59+08:00 train spatial 256
+2026-12-06T19:16:13+08:00 evaluate official
+2026-12-06T19:17:48+08:00 evaluate baseline/ema
+2026-12-06T19:19:21+08:00 evaluate baseline/live
+2026-12-06T19:20:55+08:00 evaluate channel/ema
+2026-12-06T19:22:27+08:00 evaluate channel/live
+2026-12-06T19:24:03+08:00 evaluate channel/disabled
+2026-12-06T19:25:34+08:00 evaluate spatial/ema
+2026-12-06T19:27:09+08:00 evaluate spatial/live
+2026-12-06T19:28:54+08:00 evaluate spatial/disabled
+2026-12-06T19:30:28+08:00 audit passed formal

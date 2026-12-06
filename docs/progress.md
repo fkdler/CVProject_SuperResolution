@@ -4,7 +4,7 @@
 
 - 已固定第 9 个 RDG 的三组对照。零步核对通过后，在同预算下比较原版、256 参数通道残差及 256 参数空间残差，并用逐图禁用诊断检查训练是否实际利用了支路。[试验规格](stage5/22-rdg-local-mix.md)
 - 新 Notebook 已通过零步验收。合成非方形图和 DIV2K 0879 的 FP32 输出逐字节一致，通道分组与反射八邻域逐点正确，两条支路的起始梯度均有限且非零。[对齐与梯度证据](verification/stage5/22-rdg-local-mix/parity.json)
-- 三组两步冒烟和空间组实时评测通过。完整 DIV2K 校验后，正式筛选于 18:36（北京时间）开始。[训练审计](verification/stage5/22-rdg-local-mix/pilot-training.json) · [实时权重评测](verification/stage5/22-rdg-local-mix/pilot-evaluation.json)
+- 三组两步冒烟和空间组实时评测通过。正式三组各完成 256 步，1,024 个裁块逐一配对。空间 EMA 相比原版与通道组分别低 0.000053 和 0.000086 dB，改善 6/8 和 3/8 图，未达晋级门槛。关闭空间 EMA 支路改变 8/8 张输出，平均 PSNR 仅变化约 0.000001 dB。[正式训练审计](verification/stage5/22-rdg-local-mix/training-audit.json) · [结果](verification/stage5/22-rdg-local-mix/comparison.json)
 
 ## Stage5 第 21 轮全量微调学习率对照
 
