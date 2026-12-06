@@ -7,6 +7,7 @@
 - 单卡 910B4 已完成两组各两步验收，8 个裁剪摘要一致，梯度有限，实时权重完成 8 图整图评测。完整 DIV2K 800/8 拆分已逐文件复核。2026-12-02 00:11（北京时间）启动正式训练，对照组已写出实际更新记录。[短验收](verification/stage5/21-full-finetune-learning-rate/pilot.json) · [正式输入哈希](verification/stage5/21-full-finetune-learning-rate/input-sha256.txt)
 - 两组已保存第 256、1,000 步的完整状态和 EMA。合计 1,000 个配对批次、4,000 个裁块逐一匹配，两组恢复均逐项校验了 3,667 项状态，全部梯度有限。[256 步审计](verification/stage5/21-full-finetune-learning-rate/training-256.json) · [续训审计](verification/stage5/21-full-finetune-learning-rate/training-1000.json)
 - 2026-12-06 补齐全部 9 组 DIV2K 整图评测并通过配对审计。第 1,000 步低学习率 EMA 比同预算对照高 0.001155 dB，比官方 EMA 高 0.000047 dB，后者仅改善 2/8 图，未观察到相对官方 EMA 的稳定画质增益。[比较摘要](verification/stage5/21-full-finetune-learning-rate/comparison.json) · [逐图对照](verification/stage5/21-full-finetune-learning-rate/comparison.csv)
+- 已将检查点、源码、完整 DIV2K 800/8 数据和全部评测结果备份到本地，三个归档均通过 SHA-256 校验。更换 Notebook 后可用这些归档恢复。[迁移记录](stage5/21-full-finetune-learning-rate.md#notebook-迁移备份)
 
 ## Stage5 第 18–20 轮单次前向结构实验
 

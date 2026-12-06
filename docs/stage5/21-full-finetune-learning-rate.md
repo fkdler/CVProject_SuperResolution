@@ -42,3 +42,24 @@
 | 第 1,000 步实时权重 | 32.064072 | 32.070088 | +0.006016 dB | 6/8 |
 
 主要比较点上，`3e-6` EMA 比 `1e-5` EMA 高 0.001155 dB，中位数高 0.000868 dB。相对官方 EMA 的 32.073538 dB，`3e-6` 仅高 0.000047 dB，只有 2/8 图改善。0892 单图增加 0.018832 dB，移除此图后其余 7 图平均下降约 0.002636 dB。两组最终 EMA 的 SSIM 均约为 0.900705，官方为 0.900599。按本轮预先约定，结果未达到相对官方 EMA 的稳定画质增益。结论范围为固定种子的 DIV2K 8 图，本轮只使用该验证集。[完整统计](../verification/stage5/21-full-finetune-learning-rate/comparison.json) · [逐图对照](../verification/stage5/21-full-finetune-learning-rate/comparison.csv)
+
+## Notebook 迁移备份
+
+本地 `D:\CV_Project\experiments\stage5-21-transfer` 保存了三份归档。各归档的 SHA-256 与云端源文件一致，本地也逐一核对了四份训练状态、四份配套 EMA、官方 EMA 和 DIV2K 的 1,616 个 PNG。评测归档包含九份完整报告及各自的逐图指标。[归档校验和](../verification/stage5/21-full-finetune-learning-rate/migration-sha256.txt)
+
+| 归档 | 内容 |
+|---|---|
+| `round21-checkpoints.tar` | 两组第 256 和 1,000 步的模型及优化器状态、配套 EMA、官方 EMA、训练报告与日志、原运行源码包和 `run.sh` |
+| `div2k-800-8.tar` | 本轮固定的 800 张训练图、8 张验证图及每张图的 LR/HR 配对文件和清单 |
+| `round21-results.tar` | 九组评测报告、逐图 CSV、配对审计、运行时序与设备记录 |
+
+如需在新 Notebook 复验本轮，将三个 tar 文件及校验和清单复制到 `/home/ma-user/work` 下的同一个实验目录。先验证归档，再按下列顺序恢复源码、权重、数据和评测目录。
+
+```bash
+sha256sum -c migration-sha256.txt
+tar -xf round21-checkpoints.tar source.tar
+tar -xf source.tar
+tar -xf round21-checkpoints.tar
+tar -xf div2k-800-8.tar
+tar -xf round21-results.tar
+```
