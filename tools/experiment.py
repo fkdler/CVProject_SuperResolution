@@ -68,7 +68,7 @@ def checkpoint_info(path, network, *, experiment_config=None):
 
 
 def load_model(path, mode, seed, conv_backend="matmul", head_origins="official", detail_residual="none",
-               overlap_attention="none"):
+               overlap_attention="none", rdg_local_mix="none"):
     from drct_ms.runtime import configure_ascend
 
     network = read_json(NETWORK)["network_g"]
@@ -79,11 +79,14 @@ def load_model(path, mode, seed, conv_backend="matmul", head_origins="official",
         model_config["detail_residual"] = detail_residual
     if overlap_attention != "none":
         model_config["overlap_attention"] = overlap_attention
+    if rdg_local_mix != "none":
+        model_config["rdg_local_mix"] = rdg_local_mix
     info = checkpoint_info(path, network, experiment_config=model_config)
     info = {**info, "config": model_config}
     ms = configure_ascend(mode, seed)
     from drct_ms.checkpoint import load_checkpoint_strict
     from drct_ms.models.drct import DRCT
+    from drct_ms.models.rdg_local_mix import RDG_MIX_INDEX
 
     model = DRCT(**model_config, conv_backend=conv_backend)
     initialized = ()
@@ -92,6 +95,8 @@ def load_model(path, mode, seed, conv_backend="matmul", head_origins="official",
             initialized += ("detail_residual.depthwise", "detail_residual.projection")
         if overlap_attention != "none":
             initialized += ("overlap_attention.qkv", "overlap_attention.relative_bias", "overlap_attention.projection")
+        if rdg_local_mix != "none":
+            initialized += (f"layers.{RDG_MIX_INDEX}.local_mix.weight",)
     load_checkpoint_strict(model, path, initialized_names=initialized)
     model.set_train(False)
     return ms, model, info
@@ -193,7 +198,8 @@ def train(args):
     ms, model, info = load_model(args.pretrained, config["mode"], config["seed"],
                                  head_origins=plan.get("head_origins", "official"),
                                  detail_residual=plan.get("detail_residual", "none"),
-                                 overlap_attention=plan.get("overlap_attention", "none"))
+                                 overlap_attention=plan.get("overlap_attention", "none"),
+                                 rdg_local_mix=plan.get("rdg_local_mix", "none"))
     if info["kind"] != "official_conversion":
         raise ValueError("Initialize the original baseline from the official EMA; use --resume to continue")
     from drct_ms.training import Trainer
@@ -305,7 +311,7 @@ def evaluate(args):
     config = plan["training"]
     ms, model, info = load_model(args.checkpoint, config["mode"], config["seed"], args.conv_backend,
                                  plan.get("head_origins", "official"), plan.get("detail_residual", "none"),
-                                 plan.get("overlap_attention", "none"))
+                                 plan.get("overlap_attention", "none"), plan.get("rdg_local_mix", "none"))
     from drct_ms.self_ensemble import ENSEMBLE_VIEWS, ensemble_forward
 
     sources = source_hashes()
@@ -356,6 +362,20 @@ def evaluate(args):
     training_state = getattr(args, "training_state", None)
     if training_state is not None:
         info = load_live_weights(ms, model, info, training_state)
+    local_mix = None
+    disabled = getattr(args, "disable_rdg_mix", False)
+    measured = getattr(args, "measure_rdg_mix", False)
+    if disabled or measured:
+        from mindspore import ops
+        from drct_ms.models.rdg_local_mix import RDG_MIX_INDEX
+
+        if (plan.get("rdg_local_mix", "none") == "none" or config["mode"] != "pynative"
+                or args.self_ensemble != "single" or args.patch_adapter or args.feature_adapter or args.readout):
+            raise ValueError("RDG mix diagnostics require an unwrapped PYNATIVE candidate and one forward per image")
+        local_mix = model.layers[RDG_MIX_INDEX].local_mix
+        local_mix.measure = measured
+        if disabled:
+            local_mix.weight.set_data(ops.zeros_like(local_mix.weight))
     output = create_output(args.output)
     rows = []
     report = {
@@ -376,6 +396,8 @@ def evaluate(args):
         report["patch_adapter"] = adapter_info
     if feature_info is not None:
         report["feature_adapter"] = feature_info
+    if local_mix is not None:
+        report["rdg_local_mix"] = {"mode": local_mix.mode, "disabled": disabled, "measure": measured}
     if readout_info is not None:
         report["readout_calibration"] = readout_info
     if args.bicubic_projection:
@@ -405,10 +427,15 @@ def evaluate(args):
         sr = unpad_output(sr, original_size)
         if sr.shape != (1, 3, hr.shape[0], hr.shape[1]):
             raise ValueError(f"Unexpected output dimensions for {image_id}")
+        quantized = to_bgr_uint8(sr)
         row = {"id": image_id, "lr_shape": list(lr.shape[:2]), **trim,
                "lr_sha256": pair["lr"]["sha256"], "hr_sha256": pair["hr"]["sha256"],
                "inference_seconds": inference_seconds,
-               **metrics(to_bgr_uint8(sr), hr, "y_shave4")}
+               **metrics(quantized, hr, "y_shave4")}
+        if measured:
+            row["rdg_mix_relative_rms"] = local_mix.relative_rms
+        if local_mix is not None:
+            row["prediction_sha256"] = hashlib.sha256(quantized.tobytes()).hexdigest()
         if args.bicubic_projection:
             h, w = original_size
             if args.bicubic_projection == "baseline":
@@ -447,7 +474,7 @@ def benchmark(args):
         raise ValueError("Use a predeclared shape, at least one warmup and at least two repetitions")
     ms, model, info = load_model(args.checkpoint, config["mode"], config["seed"], args.conv_backend,
                                  plan.get("head_origins", "official"), plan.get("detail_residual", "none"),
-                                 plan.get("overlap_attention", "none"))
+                                 plan.get("overlap_attention", "none"), plan.get("rdg_local_mix", "none"))
     window = info["config"]["window_size"]
     if min(height, width) < window or height % window or width % window:
         raise ValueError("Benchmark dimensions must be positive multiples of the model window")
@@ -613,6 +640,8 @@ def main():
     adjustments.add_argument("--feature-adapter", type=Path, help="Evaluate a feature adapter from the supplied plan")
     adjustments.add_argument("--readout", nargs=2, metavar=("MODE", "JSON"), help="Apply a point or spatial luminance calibration")
     evaluation.add_argument("--self-ensemble", choices=("single", "hflip", "d4"), default="single")
+    evaluation.add_argument("--disable-rdg-mix", action="store_true", help="Zero the loaded RDG residual for ablation")
+    evaluation.add_argument("--measure-rdg-mix", action="store_true", help="Record the residual-to-feature RMS ratio")
     evaluation.set_defaults(run=evaluate)
     speed = subparsers.add_parser("benchmark", help="Warm synchronized inference on one fixed shape")
     speed.add_argument("--shape", type=int, nargs=2, metavar=("H", "W"), required=True)

@@ -14,6 +14,7 @@ from .detail_residual import DetailResidual
 from .geometry import relative_position_index, shifted_window_mask
 from .convolution import CHUNKED_PATCH_BYTES, MatmulConv2d
 from .overlap_attention import OverlapAttentionResidual
+from .rdg_local_mix import RDG_MIX_INDEX, RDG_MIX_MODES, RDGLocalMix
 from .primitives import (Mlp, PatchEmbed, PatchUnEmbed, PixelShuffle, window_partition,
                          window_reverse, cyclic_shift_bhwc)
 
@@ -202,7 +203,7 @@ class SwinTransformerBlock(nn.Cell):
 class RDG(nn.Cell):
     def __init__(self, dim, input_resolution, num_heads, window_size=16, mlp_ratio=2.0,
                  qkv_bias=True, qk_scale=None, drop=0.0, attn_drop=0.0, drop_path=0.0, gc=32,
-                 conv_backend="matmul", head_origins="official"):
+                 conv_backend="matmul", head_origins="official", local_mix="none"):
         super().__init__()
         # Keep original names for strict checkpoint name/shape auditing.
         for i in range(5):
@@ -216,9 +217,13 @@ class RDG(nn.Cell):
         self.lrelu = nn.LeakyReLU(alpha=0.2)
         self.pe = PatchEmbed(dim, patch_norm=False)
         self.pue = PatchUnEmbed()
+        self.local_mix = RDGLocalMix(local_mix) if local_mix != "none" else None
 
     def construct(self, x, x_size):
-        x1 = self.pe(self.lrelu(self.adjust1(self.pue(self.swin1(x, x_size), x_size))))
+        first = self.lrelu(self.adjust1(self.pue(self.swin1(x, x_size), x_size)))
+        if self.local_mix is not None:
+            first = self.local_mix(first)
+        x1 = self.pe(first)
         x2 = self.pe(self.lrelu(self.adjust2(self.pue(self.swin2(ops.concat((x, x1), -1), x_size), x_size))))
         x3 = self.pe(self.lrelu(self.adjust3(self.pue(self.swin3(ops.concat((x, x1, x2), -1), x_size), x_size))))
         x4 = self.pe(self.lrelu(self.adjust4(self.pue(self.swin4(ops.concat((x, x1, x2, x3), -1), x_size), x_size))))
@@ -252,7 +257,8 @@ class DRCT(nn.Cell):
                  attn_drop_rate=0.0, drop_path_rate=0.1, ape=False, patch_norm=True,
                  upscale=4, img_range=1.0, upsampler="pixelshuffle", resi_connection="1conv",
                  compress_ratio=3, squeeze_factor=30, conv_scale=0.01, overlap_ratio=0.5,
-                 conv_backend="matmul", head_origins="official", detail_residual="none", overlap_attention="none"):
+                 conv_backend="matmul", head_origins="official", detail_residual="none", overlap_attention="none",
+                 rdg_local_mix="none"):
         super().__init__()
         if patch_size != 1 or ape:
             raise ValueError("Official DRCT-L baseline requires patch_size=1 and ape=False")
@@ -260,6 +266,8 @@ class DRCT(nn.Cell):
             raise ValueError("Unsupported reconstruction configuration")
         if not depths or len(depths) != len(num_heads) or any(d <= 0 for d in depths):
             raise ValueError("depths and num_heads must have matching positive lengths")
+        if rdg_local_mix not in RDG_MIX_MODES or (rdg_local_mix != "none" and (len(depths) < 9 or gc != 32)):
+            raise ValueError("Local mixing requires RDG 9 and 32 dense feature channels")
         self.img_size = (img_size, img_size) if isinstance(img_size, int) else tuple(img_size)
         if any(s % window_size for s in self.img_size):
             raise ValueError("Nominal resolution must be divisible by window_size")
@@ -281,9 +289,10 @@ class DRCT(nn.Cell):
         # float32 linspace values are audit-visible; random masks are not shared across frameworks.
         rates = np.linspace(0, drop_path_rate, sum(depths), dtype=np.float32)
         layers, offset = [], 0
-        for depth, heads in zip(depths, num_heads):
+        for index, (depth, heads) in enumerate(zip(depths, num_heads, strict=True)):
             layers.append(RDG(embed_dim, self.img_size, heads, window_size, mlp_ratio, qkv_bias,
-                              qk_scale, drop_rate, attn_drop_rate, float(rates[offset]), gc, conv_backend, head_origins))
+                              qk_scale, drop_rate, attn_drop_rate, float(rates[offset]), gc, conv_backend, head_origins,
+                              rdg_local_mix if index == RDG_MIX_INDEX else "none"))
             offset += depth
         self.layers = nn.CellList(layers)
         self.norm = nn.LayerNorm((embed_dim,), epsilon=1e-5)

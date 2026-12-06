@@ -92,9 +92,9 @@ Y-PSNR 的贡献。边界误差作为机制指标。 [边界诊断](19-high-freq
 
 **第 21 轮完成 L1 × M2 学习率对照。** 两组沿用 DIV2K 800 图、LR64、batch 4、RGB L1 与 EMA 0.999，只比较 `1e-5` 和 `3e-6`。低学习率在 1,000 步时缩小了相对官方 EMA 的 PSNR 回落，平均值与官方基本持平，只有 2/8 图改善。L2、L3 和其他未完成实验均暂停。Set14 用于冻结后的单次前向测试。[第 21 轮试验](21-full-finetune-learning-rate.md) · [第 18 轮配对训练结果](18-head-origins.md#首次正式配对训练2026-11-30)
 
-## 已暂停的结构候选：让 RDG 后续层读到局部邻域
+## 第 22 轮：让 RDG 后续层读到局部邻域
 
-本候选与其他未完成实验均暂停。
+本候选已选为第 22 轮。其他未完成实验继续暂停。[试验规格](22-rdg-local-mix.md)
 
 DRCT-L 的每个 RDG 中，第一层 Swin 输出经 `adjust1` 的 1×1 卷积和 LeakyReLU 得到 32 个新增通道。后面四层都直接拼接这同一份特征。Swin 已具备空间上下文；这里要检验的是，对这 32 通道做一次可学习的局部空间混合，能否让后续四层更好地利用它们。此前两轮末端支路均位于所有 RDG 之后，没有测到这种组内复用。DRCT 原文将密集连接作为维持信息传递的核心设计，SAFMN 在另一套 SR 架构中测试了局部卷积与通道混合；两者为选点提供依据，DRCT-L 上的收益须实测。[RDG 实现](../../src/drct_ms/models/drct.py) · [DRCT](https://openaccess.thecvf.com/content/CVPR2024W/NTIRE/html/Hsu_DRCT_Saving_Image_Super-Resolution_Away_from_Information_Bottleneck_CVPRW_2024_paper.html) · [SAFMN](https://openaccess.thecvf.com/content/ICCV2023/html/Sun_Spatially-Adaptive_Feature_Modulation_for_Efficient_Image_Super-Resolution_ICCV_2023_paper.html)
 
