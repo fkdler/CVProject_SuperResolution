@@ -81,6 +81,130 @@
         "ssim": 0.9005994313044233
       },
       "evaluation_wall_seconds": 51.27212205436081
+    },
+    "control/step256-ema": {
+      "checkpoint": {
+        "kind": "experiment_ema",
+        "branch": "params_ema",
+        "checkpoint_sha256": "c2105c1a5c1db46a57a2766bdabce68663ac88289ebb0402e36cf3c139efc254",
+        "source_checkpoint_sha256": "a99044c0275699d1a296ae21b8f322fa8c65d7b9be2213ee2a3dcc280ab8d64b",
+        "step": 256,
+        "training_checkpoint_sha256": "7981fdb855723ac86a02d25bda6c2e8bf720bcca0bf9e3fd306faf5cddd51190"
+      },
+      "average": {
+        "psnr": 32.07440731441207,
+        "ssim": 0.9006437773078004
+      },
+      "evaluation_wall_seconds": 51.272900751791894
+    },
+    "control/step256-live": {
+      "checkpoint": {
+        "kind": "training_live_diagnostic",
+        "branch": "model",
+        "checkpoint_sha256": "7981fdb855723ac86a02d25bda6c2e8bf720bcca0bf9e3fd306faf5cddd51190",
+        "source_checkpoint_sha256": "a99044c0275699d1a296ae21b8f322fa8c65d7b9be2213ee2a3dcc280ab8d64b",
+        "step": 256,
+        "training_checkpoint_sha256": "7981fdb855723ac86a02d25bda6c2e8bf720bcca0bf9e3fd306faf5cddd51190",
+        "paired_ema_sha256": "c2105c1a5c1db46a57a2766bdabce68663ac88289ebb0402e36cf3c139efc254"
+      },
+      "average": {
+        "psnr": 32.065201412260855,
+        "ssim": 0.9007177863859307
+      },
+      "evaluation_wall_seconds": 53.91974720498547
+    },
+    "control/step1000-ema": {
+      "checkpoint": {
+        "kind": "experiment_ema",
+        "branch": "params_ema",
+        "checkpoint_sha256": "11bc579b0a70ed3803957fbd351bc0a78657ed9aebf843ddc6e70039b87616a7",
+        "source_checkpoint_sha256": "a99044c0275699d1a296ae21b8f322fa8c65d7b9be2213ee2a3dcc280ab8d64b",
+        "step": 1000,
+        "training_checkpoint_sha256": "2ef820bd2e89bec382514f2f450f7a7c1a94b193ff24406e1c200b70c8285a63"
+      },
+      "average": {
+        "psnr": 32.072429020847196,
+        "ssim": 0.9007038426166799
+      },
+      "evaluation_wall_seconds": 54.459520664066076
+    },
+    "control/step1000-live": {
+      "checkpoint": {
+        "kind": "training_live_diagnostic",
+        "branch": "model",
+        "checkpoint_sha256": "2ef820bd2e89bec382514f2f450f7a7c1a94b193ff24406e1c200b70c8285a63",
+        "source_checkpoint_sha256": "a99044c0275699d1a296ae21b8f322fa8c65d7b9be2213ee2a3dcc280ab8d64b",
+        "step": 1000,
+        "training_checkpoint_sha256": "2ef820bd2e89bec382514f2f450f7a7c1a94b193ff24406e1c200b70c8285a63",
+        "paired_ema_sha256": "11bc579b0a70ed3803957fbd351bc0a78657ed9aebf843ddc6e70039b87616a7"
+      },
+      "average": {
+        "psnr": 32.064072015579306,
+        "ssim": 0.9007185855152869
+      },
+      "evaluation_wall_seconds": 50.49187150225043
+    },
+    "lower/step256-ema": {
+      "checkpoint": {
+        "kind": "experiment_ema",
+        "branch": "params_ema",
+        "checkpoint_sha256": "1e4d7120ac1b94c180b398ae0f135677a7b7ef717565916fad5dcb7a082622e0",
+        "source_checkpoint_sha256": "a99044c0275699d1a296ae21b8f322fa8c65d7b9be2213ee2a3dcc280ab8d64b",
+        "step": 256,
+        "training_checkpoint_sha256": "1065f85478dd8e59515c1546540c8ec50cc50aa5920231a4349de8ec9c033260"
+      },
+      "average": {
+        "psnr": 32.07409757100302,
+        "ssim": 0.9006334061281029
+      },
+      "evaluation_wall_seconds": 51.26873561507091
+    },
+    "lower/step256-live": {
+      "checkpoint": {
+        "kind": "training_live_diagnostic",
+        "branch": "model",
+        "checkpoint_sha256": "1065f85478dd8e59515c1546540c8ec50cc50aa5920231a4349de8ec9c033260",
+        "source_checkpoint_sha256": "a99044c0275699d1a296ae21b8f322fa8c65d7b9be2213ee2a3dcc280ab8d64b",
+        "step": 256,
+        "training_checkpoint_sha256": "1065f85478dd8e59515c1546540c8ec50cc50aa5920231a4349de8ec9c033260",
+        "paired_ema_sha256": "1e4d7120ac1b94c180b398ae0f135677a7b7ef717565916fad5dcb7a082622e0"
+      },
+      "average": {
+        "psnr": 32.07154460102798,
+        "ssim": 0.9007606706894201
+      },
+      "evaluation_wall_seconds": 51.088213759008795
+    },
+    "lower/step1000-ema": {
+      "checkpoint": {
+        "kind": "experiment_ema",
+        "branch": "params_ema",
+        "checkpoint_sha256": "f727c6738bc9354682ece27f8ea8cacbb4af02e5eeb549b56834028b4d517310",
+        "source_checkpoint_sha256": "a99044c0275699d1a296ae21b8f322fa8c65d7b9be2213ee2a3dcc280ab8d64b",
+        "step": 1000,
+        "training_checkpoint_sha256": "8a94b538a042fe4481e0d8c07045083a1e15db0eeee1e4d56183929b161fd3ae"
+      },
+      "average": {
+        "psnr": 32.07358439701311,
+        "ssim": 0.9007052757810996
+      },
+      "evaluation_wall_seconds": 54.96579750813544
+    },
+    "lower/step1000-live": {
+      "checkpoint": {
+        "kind": "training_live_diagnostic",
+        "branch": "model",
+        "checkpoint_sha256": "8a94b538a042fe4481e0d8c07045083a1e15db0eeee1e4d56183929b161fd3ae",
+        "source_checkpoint_sha256": "a99044c0275699d1a296ae21b8f322fa8c65d7b9be2213ee2a3dcc280ab8d64b",
+        "step": 1000,
+        "training_checkpoint_sha256": "8a94b538a042fe4481e0d8c07045083a1e15db0eeee1e4d56183929b161fd3ae",
+        "paired_ema_sha256": "f727c6738bc9354682ece27f8ea8cacbb4af02e5eeb549b56834028b4d517310"
+      },
+      "average": {
+        "psnr": 32.07008786736206,
+        "ssim": 0.9007627479764463
+      },
+      "evaluation_wall_seconds": 51.1540344748646
     }
   }
 }

@@ -30,4 +30,15 @@
 
 官方零步基线完成 8 图整图评测，平均 Y-PSNR 为 32.07353762 dB，SSIM 为 0.9005994313。最后一次成功的状态读取记录到第 256 步低学习率组实时权重评测已开始。随后用户手动关闭 Notebook，SSH 连接关闭，训练组画质结果尚未回收，1,000 步 EMA 的主要对照尚无结论。[已回收的评测证据](../verification/stage5/21-full-finetune-learning-rate/evaluation-provenance.json) · [关闭前状态](../verification/stage5/21-full-finetune-learning-rate/last-observed-status.txt)
 
-后续具备计算窗口时，原工作目录中的 `run.sh` 会跳过已有完整报告的四段训练及已完成评测，保留可能中断的评测目录，续评并生成 `comparison.json` 和逐图 `comparison.csv`。四份正式训练状态及 EMA 留存在原持久盘的 `control/step{256,1000}` 与 `lower/step{256,1000}`。
+## 正式结果（2026-12-06）
+
+重启后复用已完成的官方基线和第 256 步的四组结果。从 16:52:49 至 16:59:19（北京时间）补齐第 1,000 步的四组评测。9 份评测报告共含 72 条逐图记录。配对审计核对了采样、恢复状态、权重来源、环境、数据和评测协议，退出码为 0。评测结束时 NPU 无计算进程。[事件记录](../verification/stage5/21-full-finetune-learning-rate/events.log) · [评测来源](../verification/stage5/21-full-finetune-learning-rate/evaluation-provenance.json) · [设备状态](../verification/stage5/21-full-finetune-learning-rate/after-npu.log)
+
+| 检查点 | `1e-5` Y-PSNR | `3e-6` Y-PSNR | `3e-6` 相对 `1e-5` | 改善图数 |
+|---|---:|---:|---:|---:|
+| 第 256 步 EMA | 32.074407 | 32.074098 | −0.000310 dB | 2/8 |
+| 第 256 步实时权重 | 32.065201 | 32.071545 | +0.006343 dB | 5/8 |
+| 第 1,000 步 EMA | 32.072429 | 32.073584 | +0.001155 dB | 5/8 |
+| 第 1,000 步实时权重 | 32.064072 | 32.070088 | +0.006016 dB | 6/8 |
+
+主要比较点上，`3e-6` EMA 比 `1e-5` EMA 高 0.001155 dB，中位数高 0.000868 dB。相对官方 EMA 的 32.073538 dB，`3e-6` 仅高 0.000047 dB，只有 2/8 图改善。0892 单图增加 0.018832 dB，移除此图后其余 7 图平均下降约 0.002636 dB。两组最终 EMA 的 SSIM 均约为 0.900705，官方为 0.900599。按本轮预先约定，结果未达到相对官方 EMA 的稳定画质增益。结论范围为固定种子的 DIV2K 8 图，本轮只使用该验证集。[完整统计](../verification/stage5/21-full-finetune-learning-rate/comparison.json) · [逐图对照](../verification/stage5/21-full-finetune-learning-rate/comparison.csv)
