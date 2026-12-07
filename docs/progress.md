@@ -3,7 +3,7 @@
 ## Stage5 DAT、HAT 与 FIPER 结构路线
 
 - DRCT-L-F-Small 的 L5 × M3 单卡工程验收通过。910 个官权张量精确迁移，两头的 PyTorch 前向和梯度、条带解码、0879 整图及 batch 4 的 2+30 步恢复均通过。[工程审计](verification/stage5/23-fiper/direct-capacity.json)
-- Stage A 已按批准从第 32 步续到第 256 步并评测历史八图，续训与评测耗时 9 分 01 秒。分解实时权重比拼接高 1.10939 dB，改善 7/8 图，分解 EMA 则低 1.45398 dB。两组距官方仍有明显差距。训练停在第 256 步，建议保持相同配方继续预热并同步比较实时权重和 EMA。[实验记录与后续预算](stage5/23-fiper.md#stage-a-第-256-步评测2026-12-07) · [逐图指标](verification/stage5/23-fiper/direct-stage-a-0256.csv)
+- Stage A 已按批准续到第 1,000 步并评测第 512、1,000 步的历史八图。分解实时与 EMA 分别比拼接高 0.23367 和 0.17544 dB，各改善 6/8 图，最好的分解实时仍距官方 2.08 dB。EMA 初始化及六个更新点的公式逐张量通过，分解实时与 EMA 的均值差从第 256 步的 4.69 dB 降至第 1,000 步的 0.016 dB。建议在相同配方下先观察第 1,500 步，历史价预算约 ¥4.5–5.6。[运行记录与后续预算](stage5/23-fiper.md#stage-a-第-1000-步观察点2026-12-07) · [逐图指标](verification/stage5/23-fiper/direct-stage-a-1000.csv)
 
 - 第 23 轮两条 FIPER 式残差头各有 23,664 个可训练参数。Ascend 零步对齐、两步梯度和 32 步容量短测通过，24 张预留图的文件哈希已冻结。单张 32 GiB 910B4 完成各 1,000 步，4,000 个裁块逐一配对，训练峰值分配 1.37 GiB。[第 23 轮记录](stage5/23-fiper.md) · [训练审计](verification/stage5/23-fiper/formal-training.json)
 - 旧残差头实验的分解 EMA 比拼接 EMA 平均高 0.000179 dB，改善 7/8 图。相对官方 EMA 平均低 0.000715 dB，改善 0/8 图。关闭残差后四组逐图精确复现官方输出。残差头止于初筛，预留验证图和 Set14 保持封存。[逐图证据](verification/stage5/23-fiper/per-image.csv) · [路线图](stage5/dat-hat-fiper-roadmap.md)

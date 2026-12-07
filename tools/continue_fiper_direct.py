@@ -22,6 +22,32 @@ def read_run(path):
     return read_json(path / "report.json")
 
 
+def ema_snapshot(trainer):
+    return {name: (weight.asnumpy().copy(), trainer.ema[name].asnumpy().copy())
+            for name, weight in trainer.model.parameters_dict().items()}
+
+
+def check_ema_update(trainer, before):
+    import numpy as np
+
+    decay = np.float32(trainer.config["ema_decay"])
+    complement = np.float32(1.0 - trainer.config["ema_decay"])
+    after = ema_snapshot(trainer)
+    post_error, pre_error = 0.0, 0.0
+    for name, (old_live, old_ema) in before.items():
+        live, ema = after[name]
+        expected = decay * old_ema + complement * live
+        stale = decay * old_ema + complement * old_live
+        post_error = max(post_error, float(np.max(np.abs(ema - expected))))
+        pre_error = max(pre_error, float(np.max(np.abs(ema - stale))))
+        if not np.isfinite(ema).all() or not np.allclose(ema, expected, rtol=2e-7, atol=1e-8):
+            raise AssertionError(f"EMA recurrence failed for {name}")
+    if not post_error < pre_error:
+        raise AssertionError("EMA verification must distinguish the post-optimizer and pre-optimizer weights")
+    return {"tensors_checked": len(after), "max_abs_error_post_optimizer": post_error,
+            "max_abs_error_pre_optimizer": pre_error}
+
+
 def train(args):
     import numpy as np
     from drct_ms.checkpoint import load_checkpoint_strict, sha256
@@ -44,6 +70,12 @@ def train(args):
     if prior["identity"] != identity or prior["training"] != config:
         raise ValueError("Resume sources, recipe or data differ from the paired capacity run")
     trainers = {name: Trainer(head, config) for name, head in heads.items()}
+    ema_audit = {"decay": config["ema_decay"], "initial_copy_tensors": {}, "observed_updates": {}}
+    for name, trainer in trainers.items():
+        initial = ema_snapshot(trainer)
+        if not all(np.array_equal(live, ema) for live, ema in initial.values()):
+            raise AssertionError(f"EMA was not initialized from the live weights for {name}")
+        ema_audit["initial_copy_tensors"][name] = len(initial)
     restored = {name: t.restore(args.resume / f"{name}_state.ckpt", {**identity, "variant": name})
                 for name, t in trainers.items()}
     start = prior["completed_steps"]
@@ -59,17 +91,24 @@ def train(args):
 
     fixed_lr, fixed_hr, fixed_samples = dataset.batch(0, config)
     fixed_features, fixed_teacher = teacher_pair(fixed_lr)
+    ema_heads = {name: build_head(plan, name, plan["capacity"]["train_chunk_rows"]) for name in heads}
 
     def diagnostics():
-        results = {}
+        live, ema = {}, {}
         for name, head in heads.items():
             head.set_train(False)
-            results[name] = paired_diagnostics(ms, head, fixed_features, fixed_teacher, fixed_hr)
-        return results
+            live[name] = paired_diagnostics(ms, head, fixed_features, fixed_teacher, fixed_hr)
+            averaged = ema_heads[name]
+            averaged.set_train(False)
+            for key, parameter in averaged.parameters_dict().items():
+                parameter.set_data(ms.Tensor(trainers[name].ema[key].asnumpy(), ms.float32))
+            ema[name] = paired_diagnostics(ms, averaged, fixed_features, fixed_teacher, fixed_hr)
+        return live, ema
 
     output = create_output(args.output)
     teacher_digest = parameter_digest(teacher)
-    probes = {start: diagnostics()}
+    live, ema = diagnostics()
+    probes, ema_probes = {start: live}, {start: ema}
     prior_probe = prior["fixed_batch_diagnostics"][str(start)]
     for name, result in probes[start].items():
         if abs(result["teacher_l1"] - prior_probe[name]["teacher_l1"]) > 1e-7:
@@ -86,10 +125,16 @@ def train(args):
             if [item["global_sample"] for item in samples] != expected:
                 raise AssertionError("The paired crop stream is discontinuous")
             features, target = teacher_pair(lr)
+            step = index + 1
+            observe_ema = index == start or step in (384, 768, args.until_step)
+            previous_ema = {name: ema_snapshot(t) for name, t in trainers.items()} if observe_ema else {}
             updates = {name: t.update(features, target, measure_parameters=index == start)
                        for name, t in trainers.items()}
-            if any(update["step"] != index + 1 for update in updates.values()):
+            if any(update["step"] != step for update in updates.values()):
                 raise AssertionError("Paired update counters differ")
+            if observe_ema:
+                ema_audit["observed_updates"][step] = {name: check_ema_update(t, previous_ema[name])
+                                                        for name, t in trainers.items()}
             elapsed = time.perf_counter() - started
             times.append(elapsed)
             row = {"step": index + 1, "samples": samples, "batch_sha256": batch_hash((lr, hr)),
@@ -98,8 +143,8 @@ def train(args):
             log.flush()
             if index == start or (index + 1) % 32 == 0:
                 print(f"step {index + 1}  {elapsed:.3f} seconds", flush=True)
-            if index + 1 in (64, 128, 192, args.until_step):
-                probes[index + 1] = diagnostics()
+            if step in (64, 128, 192, 384, 768, args.until_step):
+                probes[step], ema_probes[step] = diagnostics()
     training_seconds = time.perf_counter() - train_started
     allocated, reserved = ms.runtime.max_memory_allocated(), ms.runtime.max_memory_reserved()
     if parameter_digest(teacher) != teacher_digest or not np.array_equal(teacher_pair(fixed_lr)[1], fixed_teacher):
@@ -126,6 +171,7 @@ def train(args):
               "completed_steps": args.until_step, "paired_batches": len(times), "paired_crops": len(times) * config["batch_size"],
               "all_gradients_finite": True, "frozen_teacher_sha256": teacher_digest, "artifacts": artifacts,
               "trainer_sha256": sha256(__file__), "fixed_samples": fixed_samples, "fixed_batch_diagnostics": probes,
+              "fixed_batch_ema_diagnostics": ema_probes, "ema_audit": ema_audit,
               "first_step_seconds": times[0], "warm_pair_p50_seconds": statistics.median(times[2:] or times),
               "training_wall_seconds": training_seconds, "training_peak_allocated_bytes": allocated,
               "training_peak_reserved_bytes": reserved}
@@ -153,7 +199,8 @@ def evaluate(args):
     if info["kind"] != "official_conversion" or info["checkpoint_sha256"] != identity["base_sha256"]:
         raise ValueError("The evaluation teacher differs from the training teacher")
     heads, checkpoints = {}, {}
-    for directory, report, kinds in ((args.before, early, ("ema",)), (args.after, final, ("ema", "live"))):
+    early_kinds = ("ema", "live") if args.include_before_live else ("ema",)
+    for directory, report, kinds in ((args.before, early, early_kinds), (args.after, final, ("ema", "live"))):
         for name in VARIANTS:
             for kind in kinds:
                 path = directory / f"{name}_{kind}.ckpt"
@@ -255,6 +302,7 @@ def main():
         else:
             command.add_argument("--before", type=Path, required=True)
             command.add_argument("--after", type=Path, required=True)
+            command.add_argument("--include-before-live", action="store_true")
     args = parser.parse_args()
     args.action(args)
 
