@@ -97,3 +97,5 @@ cd "$root/inputs/drct_ms"
 
 
 [归档恢复校验](../verification/stage5/23-fiper/training-benchmark-f825/restored-archives.txt) · [训练状态前后校验](../verification/stage5/23-fiper/training-benchmark-f825/stage-a-state-after.txt) · [收尾设备状态](../verification/stage5/23-fiper/training-benchmark-f825/after-audit-npu.txt)
+
+后续预取批量扫描、整数坐标采样及精度与缓存验收见 [单卡性能复测](23-fiper-training-performance-followup.md)。

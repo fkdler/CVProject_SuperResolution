@@ -2,6 +2,9 @@
 
 ## Stage5 FIPER Stage A 单卡训练性能
 
+- 单卡性能复测完成 Batch 2/4/8/16/32 预取曲线，预取峰值 7.48 patch/s。固定 LR64/HR256 的等价采样在 Batch 4/8 实测 7.19/7.87 patch/s，首批输出逐位一致，梯度和 18 步轨迹通过。原配方续训优先采用 Batch 4 + Prefetch + 等价采样。Batch 8 候选用于独立的固定样本预算。
+- 局部 GRAPH O0 的显存下降，暖态未见明显提速。教师 Dense FP16 通过短测，BF16 超教师 RGB 门槛。精确裁块缓存生成计入后不适合单次使用。完成文件前后哈希核验，正式长训未启动。[复测结论与双口径费用](stage5/23-fiper-training-performance-followup.md)
+
 - 已在 notebook-f825 恢复第 1,500 步两头各 291 个状态张量，验证第 1,501 步梯度、参数更新与 EMA。测试完成后原状态文件哈希逐一一致。
 - PYNATIVE FP32 串行基线完成 batch 1/2/4/8/16/32，最高 4.59 patch/s。Batch 8 达到峰值约 96%；正式 Stage A 延续原更新轨迹时使用 batch 4。后台预取一批在 batch 4 达到 5.19 patch/s，独立短程逐张量容差复核通过。留卡方案未提速且一项 Adam 矩超出阈值。
 - 数据等待和 HR 双三次采样是优先处理的瓶颈。教师 GRAPH O0 局部前向约快 14%，两头梯度路径尚未编译。未启用混合精度或启动长周期正式训练。[基准、原始证据及 5k/10k/50k 预算](stage5/23-fiper-training-benchmark.md)

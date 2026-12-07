@@ -88,8 +88,11 @@ def batch_summary(times):
             "p90": ordered[math.ceil(0.9 * len(ordered)) - 1], "min": ordered[0], "max": ordered[-1]}
 
 
-def run(args, output, *, capture_state=False):
+def run(args, output, *, capture_state=False, setup=None, probe=None):
     ms, teacher, trainers, dataset, config, restored = build(args)
+    teacher_call = teacher.forward_with_features
+    if setup is not None:
+        teacher_call = setup(ms, teacher, trainers)
     options = {"batch": args.batch, "warmup": args.warmup, "measured": args.steps, "prefetch": args.prefetch, "device_resident": args.device_resident}
     write_json(output / "restore.json", {"environment": environment(ms, "pynative", BACKEND),
                                         "restored": restored, **options})
@@ -119,11 +122,13 @@ def run(args, output, *, capture_state=False):
             start_index = first_sample + offset * args.batch
             if [s["global_sample"] for s in samples] != list(range(start_index, start_index + args.batch)):
                 raise AssertionError("Benchmark samples are discontinuous")
-            target, features = teacher.forward_with_features(ms.Tensor(lr, ms.float32))
+            target, features = teacher_call(ms.Tensor(lr, ms.float32))
             if args.device_resident:
                 ms.runtime.synchronize()
             else:
                 features, target = features.asnumpy(), target.asnumpy()
+            if offset == 0 and probe is not None:
+                probe(ms, trainers, features, target, output)
             teacher_done = time.perf_counter()
             updates = {}
             for name, trainer in trainers.items():

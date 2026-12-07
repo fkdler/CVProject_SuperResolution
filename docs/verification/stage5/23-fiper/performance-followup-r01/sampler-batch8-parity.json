@@ -1,0 +1,91 @@
+{
+  "sampler": {
+    "complete": true,
+    "parity_passed": true,
+    "matched_batches": true,
+    "teacher": {
+      "rgb": {
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "features": {
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      }
+    },
+    "heads": {
+      "concat": {
+        "output": {
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "loss": {
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "gradients": {
+          "max_abs": 9.313225746154785e-10,
+          "relative_l2": 2.2885080975662436e-08
+        },
+        "gradient_tensors": 72,
+        "ending_state": {
+          "max_abs": 2.9653310775756836e-06,
+          "relative_l2": 2.0924386471846063e-08
+        },
+        "ending_live": {
+          "max_abs": 8.693605195730925e-07,
+          "relative_l2": 3.25864347730677e-07
+        },
+        "counters_equal": true
+      },
+      "factorized": {
+        "output": {
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "loss": {
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "gradients": {
+          "max_abs": 9.313225746154785e-10,
+          "relative_l2": 2.1970230305619567e-08
+        },
+        "gradient_tensors": 72,
+        "ending_state": {
+          "max_abs": 7.897615432739258e-07,
+          "relative_l2": 6.931329333167539e-09
+        },
+        "ending_live": {
+          "max_abs": 7.897615432739258e-07,
+          "relative_l2": 2.1971672947085508e-07
+        },
+        "counters_equal": true
+      }
+    },
+    "trajectory_loss_max_abs": {
+      "concat": 1.9371509552001953e-07,
+      "factorized": 6.612390279769897e-08
+    },
+    "limits": {
+      "teacher_rgb_max_abs": 0.0001,
+      "teacher_feature_relative_l2": 0.0001,
+      "output_max_abs": 0.0001,
+      "path_loss_max_abs": 1e-05,
+      "gradient_relative_l2": 0.001,
+      "ending_live_max_abs": 1e-05
+    },
+    "reference_patch_per_second": 6.822678657126797,
+    "patch_per_second": 7.874066616281235,
+    "speedup": 1.154101931512806
+  },
+  "graph": {
+    "complete": false
+  },
+  "fp16-dense": {
+    "complete": false
+  },
+  "bf16-dense": {
+    "complete": false
+  }
+}
