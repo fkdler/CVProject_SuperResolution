@@ -1,6 +1,8 @@
 """Continue the paired FIPER teacher warm-up and score only the frozen DIV2K eight."""
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import nullcontext
 import csv
 import hashlib
 import json
@@ -12,7 +14,54 @@ import time
 from tools.cloud_guard import require_cloud_workspace
 from tools.experiment import OFFICIAL, WORK, batch_hash, create_output, environment, load_model, parameter_digest, read_json, write_json
 from tools.study_fiper_direct import (BACKEND, PLAN, VARIANTS, build_head, checked_data, device_snapshot, load_backbones,
-                                      paired_diagnostics, paired_heads, require_parity, source_identity)
+                                      paired_diagnostics, paired_heads, source_identity)
+
+
+TRAINING_KERNEL = "src/drct_ms/models/fiper_training.py"
+
+
+def continuation_parity(args, plan):
+    from drct_ms.checkpoint import sha256
+
+    sources = source_identity()
+    kernel_digest = sources.pop(TRAINING_KERNEL)
+    report = read_json(args.parity_report)
+    if (report["passed"] is not True or report["plan_sha256"] != sha256(args.plan)
+            or report["source_sha256"] != sources or report["architecture"] != plan["architecture"]):
+        raise ValueError("The original FIPER sources or plan differ from the audited model")
+    return report, sources, {TRAINING_KERNEL: kernel_digest, "tools/continue_fiper_direct.py": sha256(__file__)}
+
+
+def optimized_heads(heads, plan):
+    from drct_ms.models.fiper_training import FIPERStageATrainingHead
+
+    optimized = {}
+    for name, original in heads.items():
+        head = FIPERStageATrainingHead(name, **plan["architecture"], chunk_rows=original.chunk_rows)
+        initial = original.parameters_dict()
+        for key, parameter in head.parameters_dict().items():
+            parameter.set_data(initial[key].value())
+        if parameter_digest(head) != parameter_digest(original):
+            raise AssertionError(f"Optimized initialization differs for {name}")
+        optimized[name] = head
+    return optimized
+
+
+def first_batch_probe(ms, trainers, features, target, output):
+    import numpy as np
+
+    features, target = ms.Tensor(features, ms.float32), ms.Tensor(target, ms.float32)
+    arrays = {"teacher.features": features.asnumpy(), "teacher.rgb": target.asnumpy()}
+    for name, trainer in trainers.items():
+        trainer.model.set_train(True)
+        arrays[f"{name}.output"] = trainer.model(features).asnumpy()
+        loss, gradients = trainer.grad_fn(features, target)
+        arrays[f"{name}.loss"] = loss.asnumpy()
+        for parameter, gradient in zip(trainer.optimizer.parameters, gradients, strict=True):
+            arrays[f"{name}.grad.{parameter.name}"] = gradient.asnumpy()
+    if not all(np.isfinite(value).all() for value in arrays.values()):
+        raise FloatingPointError("Nonfinite first-batch probe")
+    np.savez(output / "first-batch.npz", **arrays)
 
 
 def read_run(path):
@@ -55,7 +104,7 @@ def train(args):
 
     plan = read_json(args.plan)
     config = plan["training"]
-    parity = require_parity(args, plan)
+    parity, sources, execution_sources = continuation_parity(args, plan)
     dataset, holdout_hash = checked_data(args, plan)
     prior = read_run(args.resume)
     ms, teacher, backbone, transfer = load_backbones(args.pretrained, config["seed"])
@@ -63,12 +112,15 @@ def train(args):
         raise ValueError("Continuation must use the audited partially transferred weights")
     del backbone
     heads = paired_heads(ms, plan, plan["capacity"]["train_chunk_rows"])
-    identity = {"phase": "teacher_pilot", "plan_sha256": sha256(args.plan), "source_sha256": source_identity(),
+    identity = {"phase": "teacher_pilot", "plan_sha256": sha256(args.plan), "source_sha256": sources,
                 "base_sha256": transfer["base_sha256"], "dataset_manifest_sha256": dataset.manifest_sha256,
                 "holdout_manifest_sha256": holdout_hash, "fixed_batch": False,
                 "initial_sha256": {name: parameter_digest(head) for name, head in heads.items()}}
     if prior["identity"] != identity or prior["training"] != config:
         raise ValueError("Resume sources, recipe or data differ from the paired capacity run")
+    use_optimized = not args.reference_execution
+    if use_optimized:
+        heads = optimized_heads(heads, plan)
     trainers = {name: Trainer(head, config) for name, head in heads.items()}
     ema_audit = {"decay": config["ema_decay"], "initial_copy_tensors": {}, "observed_updates": {}}
     for name, trainer in trainers.items():
@@ -117,14 +169,23 @@ def train(args):
     ms.runtime.reset_peak_memory_stats()
     train_started = time.perf_counter()
     times = []
-    with (output / "train.jsonl").open("w", encoding="utf-8") as log:
+    worker = ThreadPoolExecutor(max_workers=1) if use_optimized else nullcontext()
+    with worker as pool, (output / "train.jsonl").open("w", encoding="utf-8") as log:
+        upcoming = pool.submit(dataset.batch, start, config) if pool is not None else None
         for index in range(start, args.until_step):
             started = time.perf_counter()
-            lr, hr, samples = dataset.batch(index, config)
+            if pool is None:
+                lr, hr, samples = dataset.batch(index, config)
+            else:
+                lr, hr, samples = upcoming.result()
+                if index + 1 < args.until_step:
+                    upcoming = pool.submit(dataset.batch, index + 1, config)
             expected = list(range(index * config["batch_size"], (index + 1) * config["batch_size"]))
             if [item["global_sample"] for item in samples] != expected:
                 raise AssertionError("The paired crop stream is discontinuous")
             features, target = teacher_pair(lr)
+            if args.probe_first_batch and index == start:
+                first_batch_probe(ms, trainers, features, target, output)
             step = index + 1
             observe_ema = index == start or step in (384, 768, args.until_step)
             previous_ema = {name: ema_snapshot(t) for name, t in trainers.items()} if observe_ema else {}
@@ -170,6 +231,9 @@ def train(args):
               "environment": environment(ms, "pynative", BACKEND), "resumed": restored, "start_step": start,
               "completed_steps": args.until_step, "paired_batches": len(times), "paired_crops": len(times) * config["batch_size"],
               "all_gradients_finite": True, "frozen_teacher_sha256": teacher_digest, "artifacts": artifacts,
+              "execution": {"prefetch_batches": int(use_optimized),
+                            "training_sampler": "integer_lr64_full_crop" if use_optimized else "bicubic",
+                            "source_sha256": execution_sources},
               "trainer_sha256": sha256(__file__), "fixed_samples": fixed_samples, "fixed_batch_diagnostics": probes,
               "fixed_batch_ema_diagnostics": ema_probes, "ema_audit": ema_audit,
               "first_step_seconds": times[0], "warm_pair_p50_seconds": statistics.median(times[2:] or times),
@@ -185,14 +249,14 @@ def evaluate(args):
     from tools.fetch_set14 import png_header
 
     plan = read_json(args.plan)
-    parity = require_parity(args, plan)
+    parity, sources, execution_sources = continuation_parity(args, plan)
     dataset, holdout_hash = checked_data(args, plan)
     early = read_run(args.before)
     final = read_run(args.after)
     identity = final["identity"]
     if (early["identity"] != identity or final["start_step"] != early["completed_steps"]
             or identity["dataset_manifest_sha256"] != dataset.manifest_sha256
-            or identity["holdout_manifest_sha256"] != holdout_hash or identity["source_sha256"] != source_identity()
+            or identity["holdout_manifest_sha256"] != holdout_hash or identity["source_sha256"] != sources
             or identity["base_sha256"] != parity["transfer"]["base_sha256"]):
         raise ValueError("Paired evaluation lineage differs")
     ms, teacher, info = load_model(args.pretrained, "pynative", plan["training"]["seed"], BACKEND)
@@ -226,7 +290,8 @@ def evaluate(args):
               "teacher_protocol": "continuous RGB [0,1] scale, after unpad, no clamp or shave",
               "environment": environment(ms, "pynative", BACKEND), "dataset_manifest_sha256": dataset.manifest_sha256,
               "holdout_manifest_sha256": holdout_hash, "teacher_checkpoint_sha256": info["checkpoint_sha256"],
-              "evaluator_sha256": sha256(__file__), "source_sha256": source_identity(), "head_checkpoints": checkpoints,
+              "evaluator_sha256": sha256(__file__), "source_sha256": sources, "head_checkpoints": checkpoints,
+              "execution_source_sha256": execution_sources,
               "evaluation_order": [p["id"] for p in pairs], "rows": []}
     ms.runtime.synchronize()
     ms.runtime.reset_peak_memory_stats()
@@ -299,6 +364,10 @@ def main():
         if name == "train":
             command.add_argument("--resume", type=Path, required=True)
             command.add_argument("--until-step", type=int, required=True)
+            command.add_argument("--reference-execution", action="store_true",
+                                 help="Use serial loading and the original bicubic sampler for validation")
+            command.add_argument("--probe-first-batch", action="store_true",
+                                 help="Save first-update outputs, loss and gradients for paired validation")
         else:
             command.add_argument("--before", type=Path, required=True)
             command.add_argument("--after", type=Path, required=True)

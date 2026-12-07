@@ -92,3 +92,9 @@ Batch 8 的 matched PYNATIVE FP32 对照为 1.173 秒、6.82 patch/s。只替换
 [预取汇总](../verification/stage5/23-fiper/performance-followup-r01/prefetch-summary.csv) · [候选稳定性能](../verification/stage5/23-fiper/performance-followup-r01/kernel-summary.csv) · [Batch 4 数值验收](../verification/stage5/23-fiper/performance-followup-r01/kernel-parity.json) · [Batch 8 数值验收](../verification/stage5/23-fiper/performance-followup-r01/sampler-batch8-parity.json) · [缓存](../verification/stage5/23-fiper/performance-followup-r01/cache.json) · [双口径成本](../verification/stage5/23-fiper/performance-followup-r01/cost-projection.csv)
 
 云端路径为 `/home/ma-user/work/fiper-bench-f825/followup-r01`。本地原始证据备份在忽略目录 `experiments/23-fiper/performance-followup-r01/`，缓存块可从清单再生成。正式模型文件的前后哈希一致，收尾时 NPU 无实验进程。 [归档 SHA-256](../verification/stage5/23-fiper/performance-followup-r01/fiper-performance-followup-r01.tar.gz.sha256) · [正式检查点复核](../verification/stage5/23-fiper/performance-followup-r01/state-final.txt) · [收尾 NPU](../verification/stage5/23-fiper/performance-followup-r01/npu-final.txt)
+
+## 接入 Stage A
+
+正式续训入口使用单线程预取下一批。第 1,500 步检查点的下一裁块索引为 6,000，由原采样器继续生成。两头共享每一批裁块和同一次教师前向。整数采样仅用于 LR64 对应的 HR256 完整训练块，其他尺寸、分条和整图评测沿用通用双三次路径。正式报告分别保存原模型与采样配方的指纹，以及本次训练执行代码的指纹。[续训入口](../../tools/continue_fiper_direct.py) · [采样实现](../../src/drct_ms/models/fiper_training.py)
+
+用正式入口从同一第 1,500 步状态各跑 18 步，逐一比较样本位置、增强和批次哈希。72 个裁块逐一配对，首批教师输出、两头输出及 Loss 逐位一致。梯度最大绝对差为 `1.86e-9`，逐批 Loss 最大差为 `1.62e-7`。两头各 291 个最终状态均通过检查，模型、优化器和 EMA 的最大差分别为 `1.26e-6`、`6.62e-6`、`1.19e-7`，整数步数精确一致。完整训练块、整图评测、非方形输入及分条均按预期选择采样路径。第 1,500 步原检查点用于正式续训起点。[短测入口](../../tools/verify_fiper_continuation.py)

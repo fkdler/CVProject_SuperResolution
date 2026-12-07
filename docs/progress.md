@@ -2,6 +2,7 @@
 
 ## Stage5 FIPER Stage A 单卡训练性能
 
+- 已在正式续训入口启用单批预取和 LR64／HR256 整块训练的等价采样，验证配对恢复、首 18 步数值和回退路径。正式稳态 6.00 个共享裁块／秒。单卡性能专项收尾，后续训练沿用 batch 4、PYNATIVE FP32。[接入与短测](stage5/23-fiper-training-performance-followup.md#接入-stage-a)
 - 单卡性能复测完成 Batch 2/4/8/16/32 预取曲线，预取峰值 7.48 patch/s。固定 LR64/HR256 的等价采样在 Batch 4/8 实测 7.19/7.87 patch/s，首批输出逐位一致，梯度和 18 步轨迹通过。原配方续训优先采用 Batch 4 + Prefetch + 等价采样。Batch 8 候选用于独立的固定样本预算。
 - 局部 GRAPH O0 的显存下降，暖态未见明显提速。教师 Dense FP16 通过短测，BF16 超教师 RGB 门槛。精确裁块缓存生成计入后不适合单次使用。完成文件前后哈希核验，正式长训未启动。[复测结论与双口径费用](stage5/23-fiper-training-performance-followup.md)
 
@@ -13,7 +14,7 @@
 ## Stage5 DAT、HAT 与 FIPER 结构路线
 
 - DRCT-L-F-Small 的 L5 × M3 单卡工程验收通过。910 个官权张量精确迁移，两头的 PyTorch 前向和梯度、条带解码、0879 整图及 batch 4 的 2+30 步恢复均通过。[工程审计](verification/stage5/23-fiper/direct-capacity.json)
-- Stage A 已按原配方续到第 1,500 步，四组权重的 Y-PSNR 和教师 RGB L1 均在历史八图上改善。分解头实时与 EMA 比拼接头分别高 0.08896 和 0.06872 dB，改善 6/8 和 5/8 图。最佳分解 EMA 距官方 1.60 dB，首尾 EMA 核验和两头完整状态回读通过。建议相同配方复测第 2,000 步，历史价预算约 ¥4.5–5.6。[第 1,500 步记录](stage5/23-fiper.md#stage-a-第-1500-步观察点2026-12-07) · [逐图指标](verification/stage5/23-fiper/direct-stage-a-1500.csv)
+- Stage A 已从原检查点续到第 2,000 步。拼接和分解 EMA 分别提升 0.338 和 0.303 dB，各改善 8/8 图，实时权重均值回落。分解 EMA 领先拼接 EMA 0.034 dB，移除最大贡献图后为 −0.007 dB。最佳分解 EMA 仍距官方 1.295 dB。[第 2,000 步记录](stage5/23-fiper.md#stage-a-第-2000-步观察点2026-12-07) · [逐图指标](verification/stage5/23-fiper/direct-stage-a-2000.csv)
 - 更换 Notebook 所需的第 1,500 步完整状态、代码、教师权重和验收文件已打包。现有 DIV2K 800/8 归档与原清单一致，1,616 个 PNG 逐文件校验通过，并已在 notebook-f825 完成恢复验收。[恢复文件与顺序](stage5/23-fiper.md#更换-notebook-时恢复第-1500-步)
 
 - 第 23 轮两条 FIPER 式残差头各有 23,664 个可训练参数。Ascend 零步对齐、两步梯度和 32 步容量短测通过，24 张预留图的文件哈希已冻结。单张 32 GiB 910B4 完成各 1,000 步，4,000 个裁块逐一配对，训练峰值分配 1.37 GiB。[第 23 轮记录](stage5/23-fiper.md) · [训练审计](verification/stage5/23-fiper/formal-training.json)
