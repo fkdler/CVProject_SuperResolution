@@ -1,0 +1,36 @@
+{
+  "environment": {
+    "mindspore": "2.7.2",
+    "python": "3.11.10",
+    "machine": "aarch64",
+    "device": "Ascend",
+    "mode": "pynative",
+    "precision": "FP32 / HF32 off",
+    "conv_backend": "matmul_chunked"
+  },
+  "restored": {
+    "concat": {
+      "state_tensors_exactly_restored": 291,
+      "completed_steps": 1500,
+      "next_sample": 6000,
+      "checkpoint_sha256": "a13ba79c884c643894fd72164ac43a1a6ed0346b6740e3853074e87db2d00c5f"
+    },
+    "factorized": {
+      "state_tensors_exactly_restored": 291,
+      "completed_steps": 1500,
+      "next_sample": 6000,
+      "checkpoint_sha256": "2b0a22207972d484daeb457c506ad402b0995d9f435010800efc9da53df9d8cc"
+    }
+  },
+  "mode": "graph-heads",
+  "batch_sha256": "0cd8b484efc2fad7638de08058878f60983776a1fd9bbbc7ed790e8c6c4ca949",
+  "baseline_teacher_p50_seconds": 0.29708197084255517,
+  "comparison": {
+    "concat": {
+      "error": "The 'generators' supports 1 'comprehension' in ListComp/GeneratorExp, but got 2 comprehensions.\n\n----------------------------------------------------\n- C++ Call Stack: (For framework developers)\n----------------------------------------------------\nmindspore/ccsrc/frontend/jit/ps/parse/parse.cc:3602 ParseListComp\n\n----------------------------------------------------\n- The Traceback of Net Construct Code:\n----------------------------------------------------\n# 0 In file /home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/mindspore/ops/composite/base.py:638, 31~67\n                        return grad_(fn_, weights)(*args, **kwargs)\n                               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n# 1 In file /home/ma-user/work/fiper-bench-f825/inputs/drct_ms/src/drct_ms/training.py:77, 36~50\n            return ops.mean(ops.abs(self.model(lr) - hr))\n                                    ^~~~~~~~~~~~~~\n# 2 In file /home/ma-user/work/fiper-bench-f825/inputs/drct_ms/src/drct_ms/models/fiper_reconstruction.py:158~159, 22~59\n        blocks = tuple(self.decode_rows(hr, fields, start, min(height, start + rows))\n                      ^\n# 3 In file /home/ma-user/work/fiper-bench-f825/inputs/drct_ms/src/drct_ms/training.py:77, 36~46\n            return ops.mean(ops.abs(self.model(lr) - hr))\n                                    ^~~~~~~~~~\n# 4 In file /home/ma-user/work/fiper-bench-f825/inputs/drct_ms/src/drct_ms/models/fiper_reconstruction.py:158~159, 22~59\n        blocks = tuple(self.decode_rows(hr, fields, start, min(height, start + rows))\n                      ^\n# 5 In file /home/ma-user/work/fiper-bench-f825/inputs/drct_ms/src/drct_ms/models/fiper_reconstruction.py:158, 23~85\n        blocks = tuple(self.decode_rows(hr, fields, start, min(height, start + rows))\n                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n# 6 In file /home/ma-user/work/fiper-bench-f825/inputs/drct_ms/src/drct_ms/models/fiper_reconstruction.py:150, 50~64\n        features = combine_features(coefficients, periodic_basis(sampled, self.frequencies), self.product)\n                                                  ^~~~~~~~~~~~~~\n (See file '/home/ma-user/work/fiper-bench-f825/inputs/drct_ms/rank_0/om/analyze_fail.ir' for more details. Get instructions about `analyze_fail.ir` at https://www.mindspore.cn/search?inputValue=analyze_fail.ir)"
+    },
+    "factorized": {
+      "error": "The 'generators' supports 1 'comprehension' in ListComp/GeneratorExp, but got 2 comprehensions.\n\n----------------------------------------------------\n- C++ Call Stack: (For framework developers)\n----------------------------------------------------\nmindspore/ccsrc/frontend/jit/ps/parse/parse.cc:3602 ParseListComp\n\n----------------------------------------------------\n- The Traceback of Net Construct Code:\n----------------------------------------------------\n# 0 In file /home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/mindspore/ops/composite/base.py:638, 31~67\n                        return grad_(fn_, weights)(*args, **kwargs)\n                               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n# 1 In file /home/ma-user/work/fiper-bench-f825/inputs/drct_ms/src/drct_ms/training.py:77, 36~50\n            return ops.mean(ops.abs(self.model(lr) - hr))\n                                    ^~~~~~~~~~~~~~\n# 2 In file /home/ma-user/work/fiper-bench-f825/inputs/drct_ms/src/drct_ms/models/fiper_reconstruction.py:158~159, 22~59\n        blocks = tuple(self.decode_rows(hr, fields, start, min(height, start + rows))\n                      ^\n# 3 In file /home/ma-user/work/fiper-bench-f825/inputs/drct_ms/src/drct_ms/training.py:77, 36~46\n            return ops.mean(ops.abs(self.model(lr) - hr))\n                                    ^~~~~~~~~~\n# 4 In file /home/ma-user/work/fiper-bench-f825/inputs/drct_ms/src/drct_ms/models/fiper_reconstruction.py:158~159, 22~59\n        blocks = tuple(self.decode_rows(hr, fields, start, min(height, start + rows))\n                      ^\n# 5 In file /home/ma-user/work/fiper-bench-f825/inputs/drct_ms/src/drct_ms/models/fiper_reconstruction.py:158, 23~85\n        blocks = tuple(self.decode_rows(hr, fields, start, min(height, start + rows))\n                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n# 6 In file /home/ma-user/work/fiper-bench-f825/inputs/drct_ms/src/drct_ms/models/fiper_reconstruction.py:150, 50~64\n        features = combine_features(coefficients, periodic_basis(sampled, self.frequencies), self.product)\n                                                  ^~~~~~~~~~~~~~\n (See file '/home/ma-user/work/fiper-bench-f825/inputs/drct_ms/rank_0/om/analyze_fail.ir' for more details. Get instructions about `analyze_fail.ir` at https://www.mindspore.cn/search?inputValue=analyze_fail.ir)"
+    }
+  }
+}

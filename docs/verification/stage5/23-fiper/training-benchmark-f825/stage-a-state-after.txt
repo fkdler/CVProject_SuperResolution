@@ -1,0 +1,9 @@
+/home/ma-user/work/fiper-bench-f825/inputs/stage-a-1500/step1500/concat_ema.ckpt: OK
+/home/ma-user/work/fiper-bench-f825/inputs/stage-a-1500/step1500/concat_live.ckpt: OK
+/home/ma-user/work/fiper-bench-f825/inputs/stage-a-1500/step1500/concat_state.ckpt: OK
+/home/ma-user/work/fiper-bench-f825/inputs/stage-a-1500/step1500/concat_state.json: OK
+/home/ma-user/work/fiper-bench-f825/inputs/stage-a-1500/step1500/factorized_ema.ckpt: OK
+/home/ma-user/work/fiper-bench-f825/inputs/stage-a-1500/step1500/factorized_live.ckpt: OK
+/home/ma-user/work/fiper-bench-f825/inputs/stage-a-1500/step1500/factorized_state.ckpt: OK
+/home/ma-user/work/fiper-bench-f825/inputs/stage-a-1500/step1500/factorized_state.json: OK
+/home/ma-user/work/fiper-bench-f825/inputs/stage-a-1500/step1500/report.json: OK

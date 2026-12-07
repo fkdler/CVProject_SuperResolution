@@ -1,0 +1,46 @@
+{
+  "environment": {
+    "mindspore": "2.7.2",
+    "python": "3.11.10",
+    "machine": "aarch64",
+    "device": "Ascend",
+    "mode": "pynative",
+    "precision": "FP32 / HF32 off",
+    "conv_backend": "matmul_chunked"
+  },
+  "restored": {
+    "concat": {
+      "state_tensors_exactly_restored": 291,
+      "completed_steps": 1500,
+      "next_sample": 6000,
+      "checkpoint_sha256": "a13ba79c884c643894fd72164ac43a1a6ed0346b6740e3853074e87db2d00c5f"
+    },
+    "factorized": {
+      "state_tensors_exactly_restored": 291,
+      "completed_steps": 1500,
+      "next_sample": 6000,
+      "checkpoint_sha256": "2b0a22207972d484daeb457c506ad402b0995d9f435010800efc9da53df9d8cc"
+    }
+  },
+  "mode": "unchunked-teacher",
+  "batch_sha256": "0cd8b484efc2fad7638de08058878f60983776a1fd9bbbc7ed790e8c6c4ca949",
+  "baseline_teacher_p50_seconds": 0.2799294269643724,
+  "comparison": {
+    "cold_seconds": 0.3056402117945254,
+    "warm_p50_seconds": 0.2768820223864168,
+    "parity": [
+      {
+        "max_abs": 0.0,
+        "bitwise": true,
+        "allclose": true
+      },
+      {
+        "max_abs": 0.0,
+        "bitwise": true,
+        "allclose": true
+      }
+    ],
+    "peak_allocated_bytes": 1589396480,
+    "peak_reserved_bytes": 3548381184
+  }
+}

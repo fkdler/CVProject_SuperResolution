@@ -235,3 +235,7 @@ sha256sum -c SHA256SUMS && tar -xzf fiper-stage-a-1500-restore.tar.gz && tar -xf
 ```
 
 恢复包中的 `drct_ms/` 是源码目录，`stage-a-1500/step1500/` 是续训入口的检查点目录，`run01/parity/parity.json` 和 `holdout/manifest.json` 提供验收和清单。切换到可用的 Linux ARM64 Ascend 环境后，先核对 MindSpore 2.7.2、CANN、教师基线及两组恢复状态，再验证从第 1,501 步开始的配对更新。当前验证仅覆盖本地文件完整性，目标环境恢复待执行。
+
+### 独立训练性能基准
+
+已在 notebook-f825 恢复第 1,500 步。后续训练对话可查阅 [单卡吞吐、加速选择和成本估算](23-fiper-training-benchmark.md)。

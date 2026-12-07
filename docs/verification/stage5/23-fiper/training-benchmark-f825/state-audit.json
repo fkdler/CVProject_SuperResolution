@@ -1,0 +1,151 @@
+{
+  "batch": 4,
+  "updates_per_head": 11,
+  "atol": 1e-06,
+  "rtol": 0.0001,
+  "comparisons": {
+    "serial-repeat": {
+      "passed": true,
+      "batch_hashes_equal": true,
+      "max_abs_step_loss": 3.725290298461914e-08,
+      "state": {
+        "concat": {
+          "ema": {
+            "tensors": 72,
+            "bitwise": 8,
+            "max_abs": 5.960464477539063e-08,
+            "failed": []
+          },
+          "model": {
+            "tensors": 72,
+            "bitwise": 1,
+            "max_abs": 3.2223761081695557e-07,
+            "failed": []
+          },
+          "optimizer": {
+            "tensors": 147,
+            "bitwise": 3,
+            "max_abs": 6.780028343200684e-07,
+            "failed": []
+          }
+        },
+        "factorized": {
+          "ema": {
+            "tensors": 72,
+            "bitwise": 9,
+            "max_abs": 2.9802322387695312e-08,
+            "failed": []
+          },
+          "model": {
+            "tensors": 72,
+            "bitwise": 0,
+            "max_abs": 7.35744833946228e-07,
+            "failed": []
+          },
+          "optimizer": {
+            "tensors": 147,
+            "bitwise": 3,
+            "max_abs": 3.855675458908081e-07,
+            "failed": []
+          }
+        }
+      }
+    },
+    "prefetch": {
+      "passed": true,
+      "batch_hashes_equal": true,
+      "max_abs_step_loss": 3.0547380447387695e-07,
+      "state": {
+        "concat": {
+          "ema": {
+            "tensors": 72,
+            "bitwise": 8,
+            "max_abs": 5.960464477539063e-08,
+            "failed": []
+          },
+          "model": {
+            "tensors": 72,
+            "bitwise": 1,
+            "max_abs": 5.811452865600586e-07,
+            "failed": []
+          },
+          "optimizer": {
+            "tensors": 147,
+            "bitwise": 3,
+            "max_abs": 9.592622518539429e-07,
+            "failed": []
+          }
+        },
+        "factorized": {
+          "ema": {
+            "tensors": 72,
+            "bitwise": 10,
+            "max_abs": 2.9802322387695312e-08,
+            "failed": []
+          },
+          "model": {
+            "tensors": 72,
+            "bitwise": 1,
+            "max_abs": 7.35744833946228e-07,
+            "failed": []
+          },
+          "optimizer": {
+            "tensors": 147,
+            "bitwise": 3,
+            "max_abs": 5.131587386131287e-07,
+            "failed": []
+          }
+        }
+      }
+    },
+    "device-resident": {
+      "passed": false,
+      "batch_hashes_equal": true,
+      "max_abs_step_loss": 2.0116567611694336e-07,
+      "state": {
+        "concat": {
+          "ema": {
+            "tensors": 72,
+            "bitwise": 9,
+            "max_abs": 5.960464477539063e-08,
+            "failed": []
+          },
+          "model": {
+            "tensors": 72,
+            "bitwise": 0,
+            "max_abs": 4.4517219066619873e-07,
+            "failed": []
+          },
+          "optimizer": {
+            "tensors": 147,
+            "bitwise": 3,
+            "max_abs": 2.1401792764663696e-06,
+            "failed": [
+              "optimizer.moment1.to_rgb.weight"
+            ]
+          }
+        },
+        "factorized": {
+          "ema": {
+            "tensors": 72,
+            "bitwise": 10,
+            "max_abs": 2.9802322387695312e-08,
+            "failed": []
+          },
+          "model": {
+            "tensors": 72,
+            "bitwise": 1,
+            "max_abs": 5.140900611877441e-07,
+            "failed": []
+          },
+          "optimizer": {
+            "tensors": 147,
+            "bitwise": 3,
+            "max_abs": 4.4330954551696777e-07,
+            "failed": []
+          }
+        }
+      }
+    }
+  }
+}

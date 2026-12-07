@@ -1,0 +1,2 @@
+fiper-stage-a-1500-restore.tar.gz: OK
+div2k-800-8.tar: OK
