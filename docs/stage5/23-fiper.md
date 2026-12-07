@@ -215,3 +215,23 @@ bash docs/verification/stage5/23-fiper/run-direct.sh \
 **下一观察窗口。** 两头仍在接近官方教师，建议相同配方预热到第 2,000 步再复测八图，预计约 13–16 分钟、历史价 ¥4.5–5.6。以两头相对第 1,500 步的整图 Y-PSNR 增益、教师 RGB L1 和剩余官方差距判断继续预热的收益。本轮收于 Stage A 的第 1,500 步，24 张预留图和 Set14 继续封存。
 
 云端原始结果在 `/home/ma-user/work/stage5_23_fiper_direct/stage-a-1500`，本地备份为 `experiments/23-fiper/direct-stage-a-1500/fiper-direct-stage-a-1500.tar.gz`，SHA-256 为 `b356a7772c0c3d20f429db0d378bd807b22d208c5bf37e1a025dbe99f4d8aaeb`。归档含两头的实时权重、EMA、完整状态和审计脚本。收尾时 NPU 无计算进程。
+
+### 更换 Notebook 时恢复第 1,500 步
+
+第 1,500 步续训所需文件已在本地验齐。两头的完整状态关联同一配方和采样位置，下一个样本索引为 6,000。官方转换 EMA、代码、配方、跨框架验收报告及预留清单的哈希均与第 1,500 步报告一致。复用第 21 轮的 DIV2K 800/8 归档，清单与第 1,500 步记录一致，1,616 个 LR/HR PNG 逐文件校验通过。Stage A 读取 24 张预留图的冻结清单进行来源校验，仅使用 800 张训练图和历史八图。
+
+| 文件 | 大小 | 本地位置 |
+|---|---:|---|
+| `fiper-stage-a-1500-restore.tar.gz` | 115,813,910 字节 | `experiments/23-fiper/restore-stage-a-1500/` |
+| `div2k-800-8.tar` | 3,819,417,600 字节 | `experiments/stage5-21-transfer/` |
+| `SHA256SUMS` | — | `experiments/23-fiper/restore-stage-a-1500/` |
+
+将三份文件传到可用 Notebook 的 `/home/ma-user/work` 下同一个新目录。归档和解包数据并存需约 8 GB，另留训练输出空间。若目标已有相同清单的 DIV2K 800/8，可复用通过逐文件校验的数据。支持 SSH 并允许通过该连接传文件时，可使用 SCP/SFTP。使用 JupyterLab 上传该数据归档时，可选控制台的 OBS 中转。即使旧 Notebook 无法启动，也可从本地副本恢复。[华为云 Notebook 上传说明](https://support.huaweicloud.com/devtool-modelarts/modelarts_30_0043.html)
+
+从两份归档恢复时，在该新目录内执行以下命令。
+
+```bash
+sha256sum -c SHA256SUMS && tar -xzf fiper-stage-a-1500-restore.tar.gz && tar -xf div2k-800-8.tar
+```
+
+恢复包中的 `drct_ms/` 是源码目录，`stage-a-1500/step1500/` 是续训入口的检查点目录，`run01/parity/parity.json` 和 `holdout/manifest.json` 提供验收和清单。切换到可用的 Linux ARM64 Ascend 环境后，先核对 MindSpore 2.7.2、CANN、教师基线及两组恢复状态，再验证从第 1,501 步开始的配对更新。当前验证仅覆盖本地文件完整性，目标环境恢复待执行。
