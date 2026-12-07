@@ -143,3 +143,25 @@ bash docs/verification/stage5/23-fiper/run-direct.sh \
 
 云端原始报告、完整状态及参考数据在 `/home/ma-user/work/stage5_23_fiper_direct/run01`。对应本地备份为 `experiments/23-fiper/direct-run01/fiper-direct-run01.tar.gz`，SHA-256 为 `70ddfa42e7e2ed6fe66f7e3cd840c9cfa6faff34c4a2c4e08dbb7b74125f18b3`。
 固定批次备份 `fiper-direct-fixed32.tar.gz` 存于同目录，SHA-256 为 `9889678d5c3c74a422b11cb75bd4db9339c28135dc01fb7abc2f4b202e8f63eb`。归档后 NPU 无计算进程，正式 A/B/C/D 等待分阶段批准。[设备状态](../verification/stage5/23-fiper/direct-after-npu.log)
+
+### Stage A 第 256 步评测（2026-12-07）
+
+获批后，两组从第 32 步配对检查点继续蒸馏，冻结教师与训练配方保持一致。跨进程各逐值恢复 291 个张量，训练覆盖第 33–256 步的 224 个批次和 896 个裁块。连同短测，全部 256 步的 1,024 个裁块按全局索引连续配对，梯度均有限。第 256 步的完整状态、实时权重和 EMA 已严格回读。北京时间 10:51:53 开始，11:00:54 完成，历时 9 分 01 秒，按历史单价折合约 ¥3.13。配对暖步 p50 为 1.076 秒，训练分配峰值为 2.16 GiB，评测分配峰值为 5.35 GiB。结束时 NPU 无计算进程。[训练与检查点审计](../verification/stage5/23-fiper/direct-stage-a-0256.json)
+
+固定诊断裁块的教师 L1 在第 64 步为拼接 0.12383、分解 0.17421，第 128 步为拼接 0.08930、分解 0.06398，第 256 步为拼接 0.05359、分解 0.03612。分解头在第 128 步的检查点开始领先，并在后续两个记录点继续降低误差。[教师拟合曲线](../verification/stage5/23-fiper/direct-stage-a-0256.json)
+
+历史八图采用单视角、uint8、BT.601 Y、HR 裁 4。教师 RGB L1 在裁回后的全图浮点预测上计算。E0 的八张预测哈希与指标逐图复现历史记录。评测共享一次官方骨干前向和同一套输入，覆盖第 32 步 EMA、第 256 步实时权重及 EMA。[逐图指标](../verification/stage5/23-fiper/direct-stage-a-0256.csv)
+
+| 权重 | 八图 Y-PSNR（dB） | SSIM | 教师 RGB L1 |
+|---|---:|---:|---:|
+| E0 官方 EMA | 32.07354 | 0.90060 | — |
+| E1 拼接 · 32 EMA | 13.85983 | 0.09787 | 0.21844 |
+| E2 分解 · 32 EMA | 13.62041 | 0.51363 | 0.22245 |
+| E1 拼接 · 256 EMA | 23.90904 | 0.47024 | 0.07253 |
+| E2 分解 · 256 EMA | 22.45506 | 0.71428 | 0.08436 |
+| E1 拼接 · 256 实时 | 26.03838 | 0.61653 | 0.05127 |
+| E2 分解 · 256 实时 | 27.14777 | 0.77723 | 0.03840 |
+
+相对同组第 32 步 EMA，第 256 步分解 EMA 在八张图上的 Y-PSNR 都提高，平均 +8.83465 dB，教师 L1 平均下降 0.13809。第 256 步分解实时权重比拼接实时权重高 1.10939 dB，改善 7/8 图，去掉最大贡献图仍高 0.91792 dB。分解 EMA 的 Y-PSNR 比拼接 EMA 低 1.45398 dB。分解实时权重相对同组 EMA 的整图均值差 4.69271 dB，与学习曲线近期加速和 EMA 对较早权重的平滑相符。后续继续同时保存和评测两种权重。当前分解实时权重距官方仍有 4.92577 dB，下一次决策仍在 Stage A。建议沿同配方续到第 1,000 步再查历史八图，两个候选达到迁移预热条件后再进入真实 HR 训练。剩余 744 次配对更新按本段暖步约 13.3 分钟，含启动、归档和评测预计 18–21 分钟、约 ¥6.2–7.3。实际训练在第 256 步结束，24 张预留图和 Set14 保持封存。[配对审计](../verification/stage5/23-fiper/direct-stage-a-0256.json)
+
+云端结果在 `/home/ma-user/work/stage5_23_fiper_direct/stage-a-0256`，本地备份为 `experiments/23-fiper/direct-stage-a-0256/fiper-direct-stage-a-0256.tar.gz`，SHA-256 为 `6ed846629a8fca9ef068a9610a75d5c5833a8744845b3a837ee5882ea82f2a5b`。续训入口保留第 32 步的训练状态指纹和严格恢复校验。`train --resume ... --until-step 256` 与 `evaluate --before ... --after ...` 的实际调用保存在原始归档。[续训和整图入口](../../tools/continue_fiper_direct.py)
