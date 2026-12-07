@@ -14,7 +14,7 @@
 ## Stage5 DAT、HAT 与 FIPER 结构路线
 
 - DRCT-L-F-Small 的 L5 × M3 单卡工程验收通过。910 个官权张量精确迁移，两头的 PyTorch 前向和梯度、条带解码、0879 整图及 batch 4 的 2+30 步恢复均通过。[工程审计](verification/stage5/23-fiper/direct-capacity.json)
-- Stage A 已从原检查点续到第 2,000 步。拼接和分解 EMA 分别提升 0.338 和 0.303 dB，各改善 8/8 图，实时权重均值回落。分解 EMA 领先拼接 EMA 0.034 dB，移除最大贡献图后为 −0.007 dB。最佳分解 EMA 仍距官方 1.295 dB。[第 2,000 步记录](stage5/23-fiper.md#stage-a-第-2000-步观察点2026-12-07) · [逐图指标](verification/stage5/23-fiper/direct-stage-a-2000.csv)
+- Stage A 已配对续到第 3,000 步并保存第 2,500 步。两头实时权重和 EMA 在两个区间均改善历史 8/8 图，对教师 RGB L1 也逐图下降。最佳分解 EMA 为 31.099 dB，距官方 0.974 dB，领先拼接 EMA 0.016 dB。建议保持配方观察第 4,000 步。[第 2,500 和 3,000 步记录](stage5/23-fiper.md#stage-a-第-2500-和-3000-步观察点2026-12-07) · [逐图指标](verification/stage5/23-fiper/direct-stage-a-3000.csv)
 - 更换 Notebook 所需的第 1,500 步完整状态、代码、教师权重和验收文件已打包。现有 DIV2K 800/8 归档与原清单一致，1,616 个 PNG 逐文件校验通过，并已在 notebook-f825 完成恢复验收。[恢复文件与顺序](stage5/23-fiper.md#更换-notebook-时恢复第-1500-步)
 
 - 第 23 轮两条 FIPER 式残差头各有 23,664 个可训练参数。Ascend 零步对齐、两步梯度和 32 步容量短测通过，24 张预留图的文件哈希已冻结。单张 32 GiB 910B4 完成各 1,000 步，4,000 个裁块逐一配对，训练峰值分配 1.37 GiB。[第 23 轮记录](stage5/23-fiper.md) · [训练审计](verification/stage5/23-fiper/formal-training.json)
