@@ -8,7 +8,7 @@
 
 ## FIPER · 分解重建
 
-第 23 轮残差实验结束后，FIPER 延伸为 L5 × M3 的直接重建验证。Stage A 已到第 1,000 步。分解实时权重和 EMA 均超过拼接头，对官方教师的 RGB L1 亦更低，Y-PSNR 仍距官方约 2.08 dB。建议按原配方审批第 1,500 步观察窗口。[DRCT-L-F-Small 结果与预算](23-fiper.md#stage-a-第-1000-步观察点2026-12-07)
+第 23 轮残差实验结束后，FIPER 延伸为 L5 × M3 的直接重建验证。Stage A 已到第 1,500 步，两头的 Y-PSNR 和教师 RGB L1 都继续改善。分解头实时与 EMA 比拼接头分别高 0.089 和 0.069 dB，优势继续收窄。最佳分解 EMA 距官方约 1.60 dB，建议沿用原配方观察第 2,000 步。[DRCT-L-F-Small 结果与预算](23-fiper.md#stage-a-第-1500-步观察点2026-12-07)
 
 FIPER 的单图超分实验沿用预训练的 SwinIR、HAT、DAT、ATD 骨干，替换上采样输出层，从同一 LR 特征生成系数和多尺度基函数，再用调制后的特征重建图像。论文明确 Basis Transformer 随机初始化，并报告接入后在 ImageNet 训练 30 万步、在 DF2K 微调 20 万步。单图超分章节的公开训练说明足以确认权重来源，骨干各阶段的冻结范围仍待核实。表 1 中，同属 HAT 骨干的分解版本和近似参数量的拼接消融在 Set14 上分别为 29.65 和 29.57 dB。这组消融为 DRCT-L 提供了一个可独立验证的问题。[FIPER §4.2、§5.1、表 1 与附录 D](https://papers.nips.cc/paper_files/paper/2025/file/e4c7a2a5a3a2912431c13d05bd49b3f2-Paper-Conference.pdf)
 
