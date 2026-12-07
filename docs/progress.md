@@ -14,6 +14,7 @@
 ## Stage5 DAT、HAT 与 FIPER 结构路线
 
 - DRCT-L-F-Small 的 L5 × M3 单卡工程验收通过。910 个官权张量精确迁移，两头的 PyTorch 前向和梯度、条带解码、0879 整图及 batch 4 的 2+30 步恢复均通过。[工程审计](verification/stage5/23-fiper/direct-capacity.json)
+- 已从第 5,000 步完整状态分叉完成 B 真实 HR 试探，复测新增 500、1,000 步。第 1,000 步拼接／分解 EMA 为 31.476／31.453 dB，分别比各自分叉点提高 0.053／0.044 dB。B 的两个观察点均由拼接 EMA 领先；与继续蒸馏的等预算结果待独立 A 对照。[B 试探记录](stage5/23-fiper.md#stage-b-真实-hr-试探2026-12-07-至-12-08) · [逐图指标](verification/stage5/23-fiper/direct-stage-b-probe.csv)
 - Stage A 已从第 3,000 步配对续到第 5,000 步，并保存及评测第 4,000 步。第 5,000 步拼接 EMA 为 31.423 dB，领先分解 EMA 0.014 dB（8/8 图），距官方 0.651 dB。分解 EMA 对教师的 RGB L1 在 8/8 图更低，两组 EMA 的整图指标仍有改善，增益放缓。[第 4,000 和 5,000 步记录](stage5/23-fiper.md#stage-a-第-4000-和-5000-步观察点2026-12-07) · [逐图指标](verification/stage5/23-fiper/direct-stage-a-5000.csv)
 - 更换 Notebook 所需的第 1,500 步完整状态、代码、教师权重和验收文件已打包。现有 DIV2K 800/8 归档与原清单一致，1,616 个 PNG 逐文件校验通过，并已在 notebook-f825 完成恢复验收。[恢复文件与顺序](stage5/23-fiper.md#更换-notebook-时恢复第-1500-步)
 
