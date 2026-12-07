@@ -7,12 +7,13 @@ if [[ $# != 7 ]]; then
 fi
 project=$(realpath "$1")
 out=$(realpath -m "$2")
-python=$(realpath "$3")
-reference=$(realpath "$4")
+python="$(realpath -- "$(dirname -- "$3")")/$(basename -- "$3")"
+reference="$(realpath -- "$(dirname -- "$4")")/$(basename -- "$4")"
 dataset=$(realpath "$5")
 checkpoint=$(realpath "$6")
 holdout=$(realpath "$7")
 case "$project:$out" in /home/ma-user/work/*:/home/ma-user/work/*) ;; *) exit 2 ;; esac
+[[ -x "$python" && -x "$reference" ]] || { echo "Both Python entries must be executable" >&2; exit 2; }
 [[ "$python" != "$reference" ]] || { echo "Use separate MindSpore and PyTorch environments" >&2; exit 2; }
 cd "$project"
 exec 9>"$project/.fiper_direct.lock"

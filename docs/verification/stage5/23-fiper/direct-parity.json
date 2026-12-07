@@ -1,0 +1,162 @@
+{
+  "plan_sha256": "a07e99bbc9a3c791fd8770884631c925314919bab7957e9fb153609050d2a89c",
+  "source_sha256": {
+    "src/drct_ms/__init__.py": "0e834a505f961e124c5b25b0cebee59e819037fa768e7e9f34794272cd5e7c55",
+    "src/drct_ms/back_projection.py": "a0041ce69b688beb5fbafef4a10c2b5ad468efdaa82c078b76e770c2af89fcb1",
+    "src/drct_ms/checkpoint.py": "836f100cdd951bb8fd598e17017de3135161c48d09ebb401e27ffb6cfcd46416",
+    "src/drct_ms/evaluation.py": "6978b749cdd02df9e7c18fbb1626bac0ffa0c6124b23c30dc9994decc8854944",
+    "src/drct_ms/models/__init__.py": "81c3d471a5dbf0bf3ff2bf1a5f647c5389e226016a563f156aba31f44a20c125",
+    "src/drct_ms/models/convolution.py": "56ecc9b382e5c9f1b2a9b74d6e15f4f8625ba4a8639d6af72ade53b0b192f7fb",
+    "src/drct_ms/models/detail_residual.py": "e394698a9591349925ed023d3ec32b04440d024422a9c4039bcd306b63f8e249",
+    "src/drct_ms/models/drct.py": "1e1cf88983931d508a74be36097caa283a04b45fa0983578311f6dd259a78428",
+    "src/drct_ms/models/feature_adapter.py": "2f8064680286a65d51d2b7598fa666c54c627d17efd18c99cbfd477251b2c703",
+    "src/drct_ms/models/fiper.py": "04da19e4b0e0cadff5bde608a8b64446d1353cf5c151504ac9cfad58d717cdc0",
+    "src/drct_ms/models/fiper_reconstruction.py": "471ddd2f585cf8b251fd3c38c090b5f13d449477392733f76013d64d5a452e96",
+    "src/drct_ms/models/geometry.py": "6da312794ca75c657d0d88636add860d4f2249936ca841a64c94214e1e9c13ba",
+    "src/drct_ms/models/overlap_attention.py": "11b35fc0bc9c671c20c5be637733cbf0d190d124e4a891e1b86168772bcfcc8a",
+    "src/drct_ms/models/patch_adapter.py": "0e385a3bc6be11f0457df9b5ed53d4d47d6a29d0e98ccb6fe4e20545bdf5f764",
+    "src/drct_ms/models/pointwise_retrieval.py": "101a0ceb04d431d93c97e4425bae5772669b3bde30232cf554ed4d1509a6c3d7",
+    "src/drct_ms/models/primitives.py": "81894e18f188c8111db82c91a7c21322b0164077682466d5c560d11e85550177",
+    "src/drct_ms/models/rdg_local_mix.py": "68b9f19727703137cb1eff225020e01eeb14889d9213b991792d44528be516f8",
+    "src/drct_ms/phase_ensemble.py": "6dcc34ff3f5d11eb22dcf3290567df0914602179402add7c2e632ab358c1c157",
+    "src/drct_ms/readout_calibration.py": "a7268eb449b8041958917be1d9a3d608ebd99971932f19f1fccbc3571ef6084d",
+    "src/drct_ms/runtime.py": "1d374a0cdf808136b1b5d271c075713fc88e3c8e6039e1fcd9336ed6a68ebae0",
+    "src/drct_ms/self_ensemble.py": "6123284e41b36727d440b18ef7d1a5acf80b3eb0c2d25dacb35b1bd0bcea1237",
+    "src/drct_ms/training.py": "6acfaa213295953756b9dac561f6e821436f35834ae7e65b2b9158a16c64441b",
+    "src/drct_ms/training_data.py": "f7485a080ed745a9f9f0a6fec62232d3c8a95108925d91db80f6fa5a38b44f20",
+    "tools/experiment.py": "9a011f38a66c2a00f66da1bb878e81a0137257a5a3e1fe15a09c0ac5c5e95708",
+    "tools/experiment_data.py": "e09f0aa7d906038e2a0c5802211cdf627182d6fa9372fc28df348b37d54710d7",
+    "tools/study_fiper_direct.py": "e22160c42faa0be83873f64352d51120eab618bba8a8531074b8ae90cf09bfdb",
+    "tools/verify_fiper_direct.py": "1af3c8057c98d092a95243d790844f83216d8083518c0d5c756a42281489b1bd",
+    "tools/reference_loader.py": "2c977cf63efd900c70ea1410f4831fe1178a80643af2f7dd2e2ac0a134f91525",
+    "reference/manifest.json": "aa72213d9660c211078dda2be0cf3be1ca38988de2d2d20213762764ecd04202"
+  },
+  "architecture": {
+    "width": 64,
+    "heads": 4,
+    "window": 8,
+    "basis_channels": 16,
+    "coefficient_width": 24,
+    "rgb_width": 32,
+    "frequencies": [
+      1,
+      16
+    ]
+  },
+  "transfer": {
+    "base_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+    "inherited_tensor_count": 910,
+    "inherited_elements": 27283564,
+    "dropped": {
+      "conv_last.bias": [
+        3
+      ],
+      "conv_last.weight": [
+        3,
+        64,
+        3,
+        3
+      ],
+      "upsample.0.bias": [
+        256
+      ],
+      "upsample.0.weight": [
+        256,
+        64,
+        3,
+        3
+      ],
+      "upsample.2.bias": [
+        256
+      ],
+      "upsample.2.weight": [
+        256,
+        64,
+        3,
+        3
+      ]
+    },
+    "inherited_sha256": "c0b28ccd56b7479f9527c00e51121f9679105471ef302513a9f44b065c51930d"
+  },
+  "mindspore": "2.7.2",
+  "odd_input": [
+    1,
+    3,
+    29,
+    41
+  ],
+  "padded_input": [
+    1,
+    3,
+    32,
+    48
+  ],
+  "rgb_phase": "passed",
+  "e0_synthetic_sha256": "4e0b419ff1c1c8cf775d49bb873191b6166ed27b1713356aa8f0c48f07c2b5c1",
+  "fixture_sha256": "18ce456494e89de4ce784bb97dda5721d81d6746fac0bc7a0ea0b47e7c407cde",
+  "torch_reference": {
+    "torch": "2.7.1+cpu",
+    "on_device": "ModelArts CPU",
+    "fixture_sha256": "18ce456494e89de4ce784bb97dda5721d81d6746fac0bc7a0ea0b47e7c407cde",
+    "torch_sha256": "9a7f5d775e8605103eb260f79108cc464dff0067909dabf4a37ae97a240a1984"
+  },
+  "checks": {
+    "bicubic_output": {
+      "max_abs": 7.152557373046875e-07,
+      "relative_l2": 1.0248925625936755e-07,
+      "atol": 3e-05,
+      "relative_l2_limit": 1e-05,
+      "passed": true
+    },
+    "bicubic_gradient": {
+      "max_abs": 5.587935447692871e-09,
+      "relative_l2": 3.5442403610131647e-07,
+      "atol": 3e-06,
+      "relative_l2_limit": 0.0001,
+      "passed": true
+    },
+    "concat_head": {
+      "max_abs": 1.430511474609375e-06,
+      "relative_l2": 6.755622549878963e-07,
+      "atol": 0.0003,
+      "relative_l2_limit": 0.0001,
+      "passed": true
+    },
+    "concat_head_gradient": {
+      "max_abs": 6.316722647170536e-07,
+      "relative_l2": 0.000658311928314361,
+      "atol": 2e-06,
+      "relative_l2_limit": 0.02,
+      "passed": true
+    },
+    "concat_chunking": {
+      "max_abs": 2.980232238769531e-07,
+      "relative_l2": 5.8453053735604996e-08,
+      "atol": 3e-05,
+      "relative_l2_limit": 3e-05,
+      "passed": true
+    },
+    "factorized_head": {
+      "max_abs": 3.8743019104003906e-07,
+      "relative_l2": 1.819079908361832e-07,
+      "atol": 0.0003,
+      "relative_l2_limit": 0.0001,
+      "passed": true
+    },
+    "factorized_head_gradient": {
+      "max_abs": 2.264082468173001e-07,
+      "relative_l2": 0.0018348273390435608,
+      "atol": 2e-06,
+      "relative_l2_limit": 0.02,
+      "passed": true
+    },
+    "factorized_chunking": {
+      "max_abs": 1.341104507446289e-07,
+      "relative_l2": 2.3738734562806862e-08,
+      "atol": 3e-05,
+      "relative_l2_limit": 3e-05,
+      "passed": true
+    }
+  },
+  "passed": true
+}
