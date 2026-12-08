@@ -13,6 +13,7 @@
 | [冻结骨干监督对照](23-fiper/frozen-supervision.md) | 第 5000 步分叉的教师与真实 HR 对照，追踪至第 8000 步 |
 | [Stage C 入口投影局部解冻](23-fiper/stage-c-projection.md) | 第 8000 步分叉的冻结与局部解冻对照，追踪至第 9000 步 |
 | [Stage C 教师与真实 HR 对照](23-fiper/stage-c-supervision.md) | 第 9000 步分叉，两路各新增 1000 步 |
+| [第 10000 步后实验计划](23-fiper/post-10000-plan.md) | 0892 无训练诊断、直接头降学习率观察、官方 HR 特征周期调制与同预算对照 |
 
 ## 工程证据
 
