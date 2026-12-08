@@ -16,6 +16,10 @@ from tools.study_fiper_direct import (BACKEND, PLAN, VARIANTS, build_head, check
                                      paired_diagnostics, paired_heads)
 
 
+ORIGINAL_PROBE_SHA256 = "10cd457975ec83324b6e8de397fb072ddbb2f3d7932713e4daefa752cc12eb18"
+START_FOR_ENDPOINT = {5500: 5000, 6000: 5500, 7000: 6000, 8000: 7000}
+
+
 def fixed_diagnostics(ms, trainers, features, teacher, hr, ema_heads):
     live, ema = {}, {}
     for name, trainer in trainers.items():
@@ -99,20 +103,26 @@ def train(args):
             or fork["execution"] != {"prefetch_batches": 1, "training_sampler": "integer_lr64_full_crop",
                                      "source_sha256": execution_sources}):
         raise ValueError("The B probe must fork the audited 5,000-step Stage A pair")
+    resume = args.resume or args.fork
+    prior = read_run(resume)
+    start = prior["completed_steps"]
+    trainer_sha = sha256(__file__)
+    original_sha = prior["identity"].get("probe_source_sha256") if args.resume else trainer_sha
+    if original_sha not in (ORIGINAL_PROBE_SHA256, trainer_sha):
+        raise ValueError("The HR checkpoint was created by an unaudited probe")
+    allowed_writers = (trainer_sha, ORIGINAL_PROBE_SHA256) if start <= 6000 else (trainer_sha,)
+    if args.resume and prior["trainer_sha256"] not in allowed_writers:
+        raise ValueError("Unexpected writer for the HR checkpoint")
     identity = {
         **parent_identity, "phase": "ground_truth_hr_probe", "supervision": "ground_truth_rgb_l1",
         "fork_step": 5000, "fork_report_sha256": sha256(args.fork / "report.json"),
         "fork_checkpoints": {name: fork["artifacts"][name]["state"]["checkpoint_sha256"] for name in VARIANTS},
-        "probe_source_sha256": sha256(__file__),
+        "probe_source_sha256": original_sha,
     }
-    resume = args.resume or args.fork
-    prior = read_run(resume)
-    start = prior["completed_steps"]
-    expected_start = 5500 if args.resume else 5000
     resume_identity = identity if args.resume else parent_identity
-    if (start != expected_start or args.until_step != expected_start + 500
+    if (start != START_FOR_ENDPOINT[args.until_step] or bool(args.resume) != (start != 5000)
             or prior["identity"] != resume_identity or prior["training"] != config):
-        raise ValueError("Use the corresponding 5,000/5,500 checkpoint and advance exactly 500 updates")
+        raise ValueError("Use the checkpoint immediately preceding the requested endpoint")
     trainers = {name: Trainer(head, config) for name, head in optimized_heads(heads, plan).items()}
     restored = {}
     for name, trainer in trainers.items():
@@ -195,7 +205,7 @@ def train(args):
         "environment": environment(ms, "pynative", BACKEND), "resumed": restored, "start_step": start,
         "completed_steps": args.until_step, "paired_batches": len(elapsed), "paired_crops": len(elapsed) * config["batch_size"],
         "all_gradients_finite": True, "frozen_teacher_sha256": teacher_digest,
-        "execution": fork["execution"], "trainer_sha256": identity["probe_source_sha256"],
+        "execution": fork["execution"], "trainer_sha256": trainer_sha,
         "fixed_samples": fixed_samples, "fixed_batch_diagnostics": {start: start_live, args.until_step: final_live},
         "fixed_batch_ema_diagnostics": {start: start_ema, args.until_step: final_ema},
         "target_audit": target_audit, "ema_audit": ema_audit, "artifacts": artifacts,
@@ -211,7 +221,7 @@ def main():
     parser.add_argument("--plan", type=Path, default=PLAN)
     parser.add_argument("--pretrained", type=Path, default=OFFICIAL)
     parser.add_argument("--resume", type=Path)
-    parser.add_argument("--until-step", type=int, choices=(5500, 6000), required=True)
+    parser.add_argument("--until-step", type=int, choices=START_FOR_ENDPOINT, required=True)
     for flag in ("dataset", "holdout-manifest", "parity-report", "fork", "output"):
         parser.add_argument(f"--{flag}", type=Path, required=True)
     train(parser.parse_args())

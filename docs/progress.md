@@ -14,6 +14,7 @@
 ## Stage5 DAT、HAT 与 FIPER 结构路线
 
 - DRCT-L-F-Small 的 L5 × M3 单卡工程验收通过。910 个官权张量精确迁移，两头的 PyTorch 前向和梯度、条带解码、0879 整图及 batch 4 的 2+30 步恢复均通过。[工程审计](verification/stage5/23-fiper/direct-capacity.json)
+- A/B 从各自第 6,000 步串行续至第 8,000 步，复测第 7,000、8,000 步。两路 2,000 批、8,000 个共享裁块逐批匹配。第 8,000 步 A 的拼接和分解 EMA 分别领先同头 B 0.072、0.074 dB，均为 8/8 图。两路 EMA 都继续改善，A 的最佳拼接 EMA 为 31.638 dB，距官方 0.436 dB。[8,000 步记录](stage5/23-fiper.md#第-7000-和-8000-步-ab-串行对照2026-12-08) · [配对审计](verification/stage5/23-fiper/direct-stage-ab-8000.json)
 - Stage A 已从第 5,000 步配对续到第 6,000 步。A 与已完成的 B 真实 HR 试探逐批匹配 1,000 个批次、4,000 个裁块。第 5,500 和 6,000 步，A 的两头 EMA 在 8/8 图上都领先对应 B 模型。第 6,000 步 A 优势为拼接 0.038 dB、分解 0.046 dB，A 最佳 31.514 dB，距官方 0.560 dB。[续训和比较](stage5/23-fiper.md#stage-a-第-5500-和-6000-步及-ab-对照2026-12-08) · [逐图差值](verification/stage5/23-fiper/direct-stage-ab-6000.json)
 - B 从第 5,000 步完整状态分叉，真实 HR 监督新增 1,000 步后，拼接／分解 EMA 比各自分叉点提高 0.053／0.044 dB。[B 试探记录](stage5/23-fiper.md#stage-b-真实-hr-试探2026-12-07-至-12-08) · [逐图指标](verification/stage5/23-fiper/direct-stage-b-probe.csv)
 - 更换 Notebook 所需的第 1,500 步完整状态、代码、教师权重和验收文件已打包。现有 DIV2K 800/8 归档与原清单一致，1,616 个 PNG 逐文件校验通过，并已在 notebook-f825 完成恢复验收。[恢复文件与顺序](stage5/23-fiper.md#更换-notebook-时恢复第-1500-步)
