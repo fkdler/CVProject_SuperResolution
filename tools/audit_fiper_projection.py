@@ -50,7 +50,7 @@ def rows_for(directory, start, end, *, adapted):
     return rows
 
 
-def adapted_segment(directory, parent, start, end):
+def adapted_segment(directory, parent, start, end, *, supervision_branch=False):
     report = read_json(directory / "report.json")
     if (report["start_step"], report["completed_steps"], report["projection_params"]) != (start, end, 103744):
         raise ValueError("Stage C has an unexpected budget or trainable projection")
@@ -63,6 +63,10 @@ def adapted_segment(directory, parent, start, end):
         if (report["identity"]["fork_report_sha256"] != sha(parent / "report.json")
                 or set(report["zero_step"]) != set(HEADS)):
             raise ValueError("Missing zero-step validation of the exact Stage A fork")
+    elif supervision_branch:
+        branch = report["identity"]
+        if branch["branch_step"] != start or branch["branch_report_sha256"] != sha(parent / "report.json"):
+            raise ValueError("Incorrect parent for the new supervision branch")
     elif report["identity"] != previous["identity"]:
         raise ValueError("Stage C continuation changes experiment identity")
 

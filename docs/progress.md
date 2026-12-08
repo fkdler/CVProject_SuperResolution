@@ -13,14 +13,15 @@
 
 ## Stage5 DAT、HAT 与 FIPER 结构路线
 
-- 从 A 第 8,000 步分叉的冻结 A 与入口投影局部解冻 C 已在单卡串行续至第 9,000 步。零步对齐、两头各 302 个状态张量完整恢复、2+30 步容量及 0879 整图通过。正式两路 4,000 个裁块逐一匹配。第 9,000 步 C 拼接／分解 EMA 比各自冻结对照高 0.01994／0.01808 dB，各改善 8/8 图。最佳 31.69623 dB，距官方 0.37731 dB。24 张预留图和 Set14 继续封存。[局部解冻结果](stage5/23-fiper.md#第-8500-和-9000-步八图实测) · [逐图审计](verification/stage5/23-fiper/direct-stage-ac-9000.csv)
-- DRCT-L-F-Small 的 L5 × M3 单卡工程验收通过。910 个官权张量精确迁移，两头的 PyTorch 前向和梯度、条带解码、0879 整图及 batch 4 的 2+30 步恢复均通过。[工程审计](verification/stage5/23-fiper/direct-capacity.json)
-- A/B 从各自第 6,000 步串行续至第 8,000 步，复测第 7,000、8,000 步。两路 2,000 批、8,000 个共享裁块逐批匹配。第 8,000 步 A 的拼接和分解 EMA 分别领先同头 B 0.072、0.074 dB，均为 8/8 图。两路 EMA 都继续改善，A 的最佳拼接 EMA 为 31.638 dB，距官方 0.436 dB。[8,000 步记录](stage5/23-fiper.md#第-7000-和-8000-步-ab-串行对照2026-12-08) · [配对审计](verification/stage5/23-fiper/direct-stage-ab-8000.json)
-- Stage A 已从第 5,000 步配对续到第 6,000 步。A 与已完成的 B 真实 HR 试探逐批匹配 1,000 个批次、4,000 个裁块。第 5,500 和 6,000 步，A 的两头 EMA 在 8/8 图上都领先对应 B 模型。第 6,000 步 A 优势为拼接 0.038 dB、分解 0.046 dB，A 最佳 31.514 dB，距官方 0.560 dB。[续训和比较](stage5/23-fiper.md#stage-a-第-5500-和-6000-步及-ab-对照2026-12-08) · [逐图差值](verification/stage5/23-fiper/direct-stage-ab-6000.json)
-- B 从第 5,000 步完整状态分叉，真实 HR 监督新增 1,000 步后，拼接／分解 EMA 比各自分叉点提高 0.053／0.044 dB。[B 试探记录](stage5/23-fiper.md#stage-b-真实-hr-试探2026-12-07-至-12-08) · [逐图指标](verification/stage5/23-fiper/direct-stage-b-probe.csv)
-- 更换 Notebook 所需的第 1,500 步完整状态、代码、教师权重和验收文件已打包。现有 DIV2K 800/8 归档与原清单一致，1,616 个 PNG 逐文件校验通过，并已在 notebook-f825 完成恢复验收。[恢复文件与顺序](stage5/23-fiper.md#更换-notebook-时恢复第-1500-步)
+- FIPER 研究索引已按模型设计、工程验收和训练阶段拆分。从 C 第 9000 步分叉的教师与真实 HR 两路均通过单卡 2+2 步验收，每头完整恢复 302 个状态张量，首批实际损失匹配各自监督目标。正式两路已串行启动，各计划新增 1000 步。[FIPER 研究索引](stage5/23-fiper.md) · [本轮配对设计与验收](stage5/23-fiper/stage-c-supervision.md)
+- 从 A 第 8,000 步分叉的冻结 A 与入口投影局部解冻 C 已在单卡串行续至第 9,000 步。零步对齐、两头各 302 个状态张量完整恢复、2+30 步容量及 0879 整图通过。正式两路 4,000 个裁块逐一匹配。第 9,000 步 C 拼接／分解 EMA 比各自冻结对照高 0.01994／0.01808 dB，各改善 8/8 图。最佳 31.69623 dB，距官方 0.37731 dB。24 张预留图和 Set14 继续封存。[局部解冻结果](stage5/23-fiper/stage-c-projection.md#第-8500-和-9000-步八图实测) · [逐图审计](verification/stage5/23-fiper/direct-stage-ac-9000.csv)
+- DRCT-L-F-Small 的 L5 × M3 单卡工程验收通过。910 个官权张量精确迁移，两头的 PyTorch 前向和梯度、条带解码、0879 整图及 batch 4 的 2+30 步恢复均通过。[工程验收](stage5/23-fiper/direct-validation.md) · [工程审计](verification/stage5/23-fiper/direct-capacity.json)
+- A/B 从各自第 6,000 步串行续至第 8,000 步，复测第 7,000、8,000 步。两路 2,000 批、8,000 个共享裁块逐批匹配。第 8,000 步 A 的拼接和分解 EMA 分别领先同头 B 0.072、0.074 dB，均为 8/8 图。两路 EMA 都继续改善，A 的最佳拼接 EMA 为 31.638 dB，距官方 0.436 dB。[8,000 步记录](stage5/23-fiper/frozen-supervision.md#第-7000-和-8000-步-ab-串行对照2026-12-08) · [配对审计](verification/stage5/23-fiper/direct-stage-ab-8000.json)
+- Stage A 已从第 5,000 步配对续到第 6,000 步。A 与已完成的 B 真实 HR 试探逐批匹配 1,000 个批次、4,000 个裁块。第 5,500 和 6,000 步，A 的两头 EMA 在 8/8 图上都领先对应 B 模型。第 6,000 步 A 优势为拼接 0.038 dB、分解 0.046 dB，A 最佳 31.514 dB，距官方 0.560 dB。[续训和比较](stage5/23-fiper/frozen-supervision.md#stage-a-第-5500-和-6000-步及-ab-对照2026-12-08) · [逐图差值](verification/stage5/23-fiper/direct-stage-ab-6000.json)
+- B 从第 5,000 步完整状态分叉，真实 HR 监督新增 1,000 步后，拼接／分解 EMA 比各自分叉点提高 0.053／0.044 dB。[B 试探记录](stage5/23-fiper/frozen-supervision.md#stage-b-真实-hr-试探2026-12-07-至-12-08) · [逐图指标](verification/stage5/23-fiper/direct-stage-b-probe.csv)
+- 更换 Notebook 所需的第 1,500 步完整状态、代码、教师权重和验收文件已打包。现有 DIV2K 800/8 归档与原清单一致，1,616 个 PNG 逐文件校验通过，并已在 notebook-f825 完成恢复验收。[恢复文件与顺序](stage5/23-fiper/stage-a-warmup.md#更换-notebook-时恢复第-1500-步)
 
-- 第 23 轮两条 FIPER 式残差头各有 23,664 个可训练参数。Ascend 零步对齐、两步梯度和 32 步容量短测通过，24 张预留图的文件哈希已冻结。单张 32 GiB 910B4 完成各 1,000 步，4,000 个裁块逐一配对，训练峰值分配 1.37 GiB。[第 23 轮记录](stage5/23-fiper.md) · [训练审计](verification/stage5/23-fiper/formal-training.json)
+- 第 23 轮两条 FIPER 式残差头各有 23,664 个可训练参数。Ascend 零步对齐、两步梯度和 32 步容量短测通过，24 张预留图的文件哈希已冻结。单张 32 GiB 910B4 完成各 1,000 步，4,000 个裁块逐一配对，训练峰值分配 1.37 GiB。[第 23 轮记录](stage5/23-fiper/residual-screen.md) · [训练审计](verification/stage5/23-fiper/formal-training.json)
 - 旧残差头实验的分解 EMA 比拼接 EMA 平均高 0.000179 dB，改善 7/8 图。相对官方 EMA 平均低 0.000715 dB，改善 0/8 图。关闭残差后四组逐图精确复现官方输出。残差头止于初筛，预留验证图和 Set14 保持封存。[逐图证据](verification/stage5/23-fiper/per-image.csv) · [路线图](stage5/dat-hat-fiper-roadmap.md)
 
 ## Stage5 第 22 轮 RDG 组内局部特征混合

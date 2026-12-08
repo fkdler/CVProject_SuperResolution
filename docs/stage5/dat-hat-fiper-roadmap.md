@@ -8,7 +8,7 @@
 
 ## FIPER · 分解重建
 
-第 23 轮残差实验结束后，FIPER 延伸为 L5 × M3 的直接重建验证。Stage A 已到第 6,000 步，与从第 5,000 步分叉的真实 HR 试探对照完成。继续蒸馏的两组 EMA 在同预算下逐图领先，拼接和分解分别高 0.038 和 0.046 dB。最佳结果距官方 0.560 dB。局部解冻或联合训练时再评估运行效率。[DRCT-L-F-Small 等预算结果](23-fiper.md#stage-a-第-5500-和-6000-步及-ab-对照2026-12-08)
+第 23 轮残差实验结束后，FIPER 延伸为 L5 × M3 的直接重建验证。冻结骨干阶段比较了教师和真实 HR 监督，随后在同一教师下验证入口投影局部解冻。第 9000 步两头均从局部解冻获益，最佳 EMA 距官方 0.37731 dB。后续从该状态对照继续蒸馏和切换真实 HR。[FIPER 研究索引](23-fiper.md) · [局部解冻结果](23-fiper/stage-c-projection.md)
 
 FIPER 的单图超分实验沿用预训练的 SwinIR、HAT、DAT、ATD 骨干，替换上采样输出层，从同一 LR 特征生成系数和多尺度基函数，再用调制后的特征重建图像。论文明确 Basis Transformer 随机初始化，并报告接入后在 ImageNet 训练 30 万步、在 DF2K 微调 20 万步。单图超分章节的公开训练说明足以确认权重来源，骨干各阶段的冻结范围仍待核实。表 1 中，同属 HAT 骨干的分解版本和近似参数量的拼接消融在 Set14 上分别为 29.65 和 29.57 dB。这组消融为 DRCT-L 提供了一个可独立验证的问题。[FIPER §4.2、§5.1、表 1 与附录 D](https://papers.nips.cc/paper_files/paper/2025/file/e4c7a2a5a3a2912431c13d05bd49b3f2-Paper-Conference.pdf)
 
@@ -69,6 +69,6 @@ DAT 在相邻块中交替使用空间和通道自注意力，并以 AIM 连接�
 
 | 日期（北京时间） | 路线 | 状态与决定 | 证据 |
 |---|---|---|---|
-| 2026-12-07 | FIPER | 原单卡完成千步配对。分解 EMA 比拼接 EMA 高 0.000179 dB、改善 7/8 图，比官方 EMA 低 0.000715 dB、改善 0/8 图。本轮止于初筛，24 张预留图保留至达标方案 | [第 23 轮结果](23-fiper.md#千步正式初筛2026-12-07) · [配对审计](../verification/stage5/23-fiper/comparison.json) |
+| 2026-12-07 | FIPER | 原单卡完成千步配对。分解 EMA 比拼接 EMA 高 0.000179 dB、改善 7/8 图，比官方 EMA 低 0.000715 dB、改善 0/8 图。本轮止于初筛，24 张预留图保留至达标方案 | [第 23 轮结果](23-fiper/residual-screen.md#千步正式初筛2026-12-07) · [配对审计](../verification/stage5/23-fiper/comparison.json) |
 | 2026-12-06 | HAT | 已规划。首测第 12 个 RDG 第 1 块的 HAB 式卷积通道门控 | [已有重叠注意力](20-single-overlap-attention.md) |
 | 2026-12-06 | DAT | 已规划。首测单块内的动态通道自注意力与静态通道混合 | [官方实现](https://github.com/zhengchen1999/DAT/blob/main/basicsr/archs/dat_arch.py) |

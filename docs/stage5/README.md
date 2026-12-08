@@ -6,7 +6,7 @@
 
 已完成原版短训基线、01–20 轮实验及原有 21 个固定条件的 Set14 补测。第 14 轮官方四起点在 Set14 达到 **29.65427 dB / 0.80201529**，PSNR 最高。第 17 轮真实邻域双权重融合达到 **29.65079 dB / 0.80209489**，SSIM 最高。两组均先在 DIV2K 验证，再冻结到 Set14。[Set14 补测](set14-frozen-comparison.md) · [四起点归一化](14-multi-origin-fusion.md) · [等预算融合替换](17-neighborhood-fusion.md)
 
-第 23 轮 FIPER 已完成千步配对。分解 EMA 在固定 DIV2K 八图上比拼接 EMA 高 0.000179 dB，仍比官方 EMA 低 0.000715 dB，止于初筛。下一项为单处 HAT 式门控。[第 23 轮 FIPER](23-fiper.md) · [DAT、HAT 与 FIPER 路线图](dat-hat-fiper-roadmap.md)
+FIPER 从第 23 轮残差首筛延伸到直接重建和入口投影局部解冻。第 9000 步最佳 EMA 为 31.69623 dB，距历史八图上的官方基线 0.37731 dB。模型设计、工程验收及各阶段对照均可从研究索引进入。[FIPER 研究索引](23-fiper.md) · [DAT、HAT 与 FIPER 路线图](dat-hat-fiper-roadmap.md)
 
 ## 方法与证据索引
 

@@ -22,7 +22,11 @@ from tools.study_fiper_direct import (
 
 
 FORK_STEP = 8000
+SUPERVISION_FORK_STEP = 9000
+ORIGINAL_PROJECTION_SHA256 = "7fdb5519bb418750e4c5a4ee9f23de86926157077950f4dd8af8587009969bbd"
+SUPERVISION_FORK_SHA256 = "daf69075d75c3c9334aec7dc9d279c8ca156500cedee4f7c2eec3de4af1ead79"
 PROJECTION_RATE = 1e-5
+SUPERVISION = {"teacher": "official_teacher_rgb_l1", "hr": "ground_truth_rgb_l1"}
 VALID_IMAGES = ("0801", "0814", "0827", "0840", "0853", "0866", "0879", "0892")
 KINDS = ("live", "ema")
 
@@ -144,17 +148,37 @@ def context(args):
     identity = {"fork": report["identity"], "fork_step": FORK_STEP, "fork_report_sha256": sha256(args.fork / "report.json"),
                 "fork_checkpoints": {variant: report["artifacts"][variant]["state"]["checkpoint_sha256"] for variant in VARIANTS},
                 "implementation_sha256": sha256(__file__), "projection_lr": PROJECTION_RATE,
-                "supervision": "official_teacher_rgb_l1"}
+                "supervision": SUPERVISION["teacher"]}
+    parent = None
+    if args.branch_from is not None:
+        parent = read_run(args.branch_from)
+        if (sha256(args.branch_from / "report.json") != SUPERVISION_FORK_SHA256
+                or parent["identity"] != original_projection_identity(identity)
+                or parent["completed_steps"] != SUPERVISION_FORK_STEP or parent["training"] != plan["training"]):
+            raise ValueError("The supervision branches require the audited Stage C step 9000")
+        identity = {**identity, "supervision": SUPERVISION[args.supervision], "branch_step": SUPERVISION_FORK_STEP,
+                    "branch_report_sha256": SUPERVISION_FORK_SHA256,
+                    "branch_checkpoints": {variant: {
+                        group: saved["state"]["checkpoint_sha256"]
+                        for group, saved in artifacts.items()}
+                        for variant, artifacts in parent["artifacts"].items()}}
+    elif args.supervision != "teacher":
+        raise ValueError("Real HR supervision requires the audited adapted fork")
     ms, teacher, info = load_model(args.pretrained, "pynative", plan["training"]["seed"], BACKEND)
     if (info["kind"], info["checkpoint_sha256"], ms.__version__) != (
             "official_conversion", report["identity"]["base_sha256"], "2.7.2"):
         raise ValueError("Expected the audited original teacher and MindSpore 2.7.2")
     for parameter in teacher.get_parameters():
         parameter.requires_grad = False
-    return ms, teacher, plan, dataset, report, identity
+    return ms, teacher, plan, dataset, report, identity, parent
 
 
-def restore_pair(args, variant, pair, fork, previous, identity):
+def original_projection_identity(identity):
+    # Existing projection checkpoints retain the source identity recorded when they were created.
+    return {**identity, "implementation_sha256": ORIGINAL_PROJECTION_SHA256}
+
+
+def restore_pair(args, variant, pair, fork, previous, previous_path):
     if previous is None:
         restored = pair.head.restore(args.fork / f"{variant}_state.ckpt", {**fork["identity"], "variant": variant})
         if (restored["completed_steps"], restored["state_tensors_exactly_restored"], pair.projection.step) != (FORK_STEP, 291, 0):
@@ -163,8 +187,8 @@ def restore_pair(args, variant, pair, fork, previous, identity):
 
     results = {}
     for name, trainer in pair.groups.items():
-        metadata = {**identity, "variant": variant, "group": name}
-        result = trainer.restore(args.resume / f"{variant}_{name}_state.ckpt", metadata)
+        metadata = {**previous["identity"], "variant": variant, "group": name}
+        result = trainer.restore(previous_path / f"{variant}_{name}_state.ckpt", metadata)
         if result["checkpoint_sha256"] != previous["artifacts"][variant][name]["state"]["checkpoint_sha256"]:
             raise ValueError("Stage C parent checkpoint hash differs")
         results[name] = result
@@ -172,6 +196,27 @@ def restore_pair(args, variant, pair, fork, previous, identity):
     if (pair.head.step, pair.projection.step) != (expected, expected - FORK_STEP):
         raise ValueError("Stage C head/projection counter mismatch")
     return results
+
+
+def compare_targets(ms, pairs, x, rgb, hr, supervision):
+    import numpy as np
+
+    teacher = rgb.asnumpy()
+    if (hr.shape != teacher.shape or hr.dtype != np.float32 or not np.isfinite(hr).all()
+            or np.min(hr) < 0 or np.max(hr) > 1 or np.array_equal(hr, teacher)):
+        raise AssertionError("Expected distinct normalized real HR and teacher crops")
+    targets = {"teacher": teacher, "hr": hr}
+    digests = {name: hashlib.sha256(value.tobytes()).hexdigest() for name, value in targets.items()}
+    audit = {"supervision": supervision, "shape": list(hr.shape), "dtype": str(hr.dtype),
+             "target_sha256": digests[supervision], "candidate_sha256": digests, "heads": {}}
+    for name, pair in pairs.items():
+        for trainer in pair.groups.values():
+            trainer.model.set_train(True)
+        sr = pair.head.model(pair.projection.model(x)).asnumpy()
+        audit["heads"][name] = {"prediction_sha256": hashlib.sha256(sr.tobytes()).hexdigest(),
+                                "rgb_l1": {key: float(np.mean(np.abs(sr - value), dtype=np.float64))
+                                           for key, value in targets.items()}}
+    return audit
 
 
 def diagnostic_models(ms, plan, teacher, variant, pair):
@@ -239,22 +284,26 @@ def save_pair(ms, output, variant, pair, identity, plan, teacher):
 
 def train(args):
     import numpy as np
+    from drct_ms.checkpoint import sha256
 
-    ms, teacher, plan, dataset, fork, identity = context(args)
+    ms, teacher, plan, dataset, fork, identity, parent = context(args)
     config = plan["training"]
     if args.resume is not None:
         previous = read_run(args.resume)
-        if previous["identity"] != identity:
+        previous_path = args.resume
+        if args.branch_from is None and previous["identity"] == original_projection_identity(identity):
+            identity = previous["identity"]
+        elif previous["identity"] != identity:
             raise ValueError("Cannot resume a different Stage C experiment")
     else:
-        previous = None
+        previous, previous_path = parent, args.branch_from
     start = previous["completed_steps"] if previous else FORK_STEP
     if args.until_step <= start:
         raise ValueError("Specify a later checkpoint")
     heads = optimized_heads(paired_heads(ms, plan, plan["capacity"]["train_chunk_rows"]), plan)
     pairs = {name: ProjectionPair(ms, head, new_projection(ms, teacher.conv_before_upsample), config)
              for name, head in heads.items()}
-    restored = {name: restore_pair(args, name, pair, fork, previous, identity) for name, pair in pairs.items()}
+    restored = {name: restore_pair(args, name, pair, fork, previous, previous_path) for name, pair in pairs.items()}
     fixed_lr, fixed_hr, fixed_samples = dataset.batch(0, config)
     fixed_x, target = frozen_targets(ms, teacher, fixed_lr)
     fixed_rgb = target.asnumpy()
@@ -298,12 +347,22 @@ def train(args):
                 expected, _ = teacher.forward_with_features(ms.Tensor(lr, ms.float32))
                 if not np.array_equal(rgb.asnumpy(), expected.asnumpy()):
                     raise AssertionError("First target differs from the official teacher")
-            updates = {name: pair.update(x, rgb, observed) for name, pair in pairs.items()}
+            target_audit = (compare_targets(ms, pairs, x, rgb, hr, args.supervision)
+                            if step == start + 1 and parent is not None else None)
+            supervision = rgb if args.supervision == "teacher" else ms.Tensor(hr, ms.float32)
+            updates = {name: pair.update(x, supervision, observed) for name, pair in pairs.items()}
+            if target_audit is not None:
+                for name, update in updates.items():
+                    expected = target_audit["heads"][name]["rgb_l1"]
+                    actual = update["loss_l1"]
+                    alternate = expected["hr" if args.supervision == "teacher" else "teacher"]
+                    if abs(actual - expected[args.supervision]) > 1e-6 or abs(actual - alternate) < 1e-5:
+                        raise AssertionError(f"Selected first-batch supervision was not verified for {name}")
             ms.runtime.synchronize()
             times.append(time.perf_counter() - started)
             row = {"step": step, "samples": samples, "batch_sha256": batch_hash((lr, hr)), "paired_seconds": times[-1],
                    "teacher_sha256": hashlib.sha256(rgb.asnumpy().tobytes()).hexdigest() if step == start + 1 else None,
-                   "variants": updates}
+                   "target_audit": target_audit, "variants": updates}
             log.write(json.dumps(row, allow_nan=False) + "\n")
             log.flush()
             if observed or step % 32 == 0:
@@ -315,7 +374,7 @@ def train(args):
     artifacts = {name: save_pair(ms, output, name, pair, identity, plan, teacher) for name, pair in pairs.items()}
     projection_params = sum(p.size for p in pairs[VARIANTS[0]].projection.model.get_parameters())
     write_json(output / "report.json", {
-        "identity": identity, "completed_steps": args.until_step, "start_step": start,
+        "identity": identity, "trainer_sha256": sha256(__file__), "completed_steps": args.until_step, "start_step": start,
         "environment": environment(ms, "pynative", BACKEND), "training": config, "frozen_teacher_sha256": frozen_digest,
         "training_wall_seconds": seconds, "warm_pair_p50_seconds": statistics.median(times[2:] or times),
         "training_peak_bytes": peaks, "projection_params": projection_params, "zero_step": zero,
@@ -329,17 +388,20 @@ def evaluate(args):
     from drct_ms.evaluation import input_from_bgr, metrics, reflect_pad_to_window, to_bgr_uint8, unpad_output
     from tools.fetch_set14 import png_header
 
-    ms, teacher, plan, dataset, _, identity = context(args)
+    ms, teacher, plan, dataset, _, identity, _ = context(args)
     baseline = read_json(args.fork.parent / "evaluation/report.json")
     if (not baseline["complete"] or tuple(r["id"] for r in baseline["rows"]) != VALID_IMAGES
             or [p["id"] for p in dataset.valid_pairs] != list(VALID_IMAGES)):
         raise ValueError("Stage C evaluation must use the historical eight")
     original = {row["id"]: row for row in baseline["rows"]}
     models, checkpoints = {}, {}
+    evaluation_identity = None
     for directory in args.checkpoints:
         report = read_run(directory)
-        if report["identity"] != identity:
+        accepted = (identity, original_projection_identity(identity)) if args.branch_from is None else (identity,)
+        if report["identity"] not in accepted or (evaluation_identity is not None and report["identity"] != evaluation_identity):
             raise ValueError("Evaluation checkpoint identity differs from the Stage C fork")
+        evaluation_identity = report["identity"]
         for variant in VARIANTS:
             for kind in KINDS:
                 label = f"{variant}_{kind}_{report['completed_steps']}"
@@ -394,7 +456,8 @@ def evaluate(args):
         print(f"evaluated {key}  {timings[-1]:.3f} seconds", flush=True)
         write_json(output / "partial.json", {"rows": rows})
     write_json(output / "report.json", {
-        "complete": True, "identity": identity, "protocol": baseline["protocol"], "teacher_protocol": baseline["teacher_protocol"],
+        "complete": True, "identity": evaluation_identity, "evaluator_sha256": sha256(__file__),
+        "protocol": baseline["protocol"], "teacher_protocol": baseline["teacher_protocol"],
         "environment": environment(ms, "pynative", BACKEND), "official_exact": True, "rows": sorted(rows, key=lambda r: r["id"]),
         "checkpoints": checkpoints, "wall_seconds": time.perf_counter() - began, "image_seconds": timings,
         "peak_bytes": {"allocated": ms.runtime.max_memory_allocated(), "reserved": ms.runtime.max_memory_reserved()},
@@ -412,6 +475,8 @@ def main():
         command.add_argument("--pretrained", type=Path, default=OFFICIAL)
         for flag in ("dataset", "holdout-manifest", "parity-report", "output", "fork"):
             command.add_argument(f"--{flag}", type=Path, required=True)
+        command.add_argument("--branch-from", type=Path, help="Audited Stage C step 9000 checkpoint directory")
+        command.add_argument("--supervision", choices=tuple(SUPERVISION), default="teacher")
         if name == "train":
             command.add_argument("--resume", type=Path)
             command.add_argument("--until-step", type=int, required=True)
