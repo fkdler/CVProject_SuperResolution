@@ -13,7 +13,7 @@
 
 ## Stage5 DAT、HAT 与 FIPER 结构路线
 
-- FIPER 研究索引已按模型设计、工程验收和训练阶段拆分。从 C 第 9000 步分叉的教师与真实 HR 两路均通过单卡 2+2 步验收，每头完整恢复 302 个状态张量，首批实际损失匹配各自监督目标。正式两路已串行启动，各计划新增 1000 步。[FIPER 研究索引](stage5/23-fiper.md) · [本轮配对设计与验收](stage5/23-fiper/stage-c-supervision.md)
+- FIPER 研究索引已按模型设计、工程验收和训练阶段拆分。从 C 第 9000 步分叉的教师与真实 HR 两路通过单卡短测并串行各续训 1000 步，4000 个裁块逐一匹配。第 10000 步，教师路拼接／分解 EMA 分别领先同头真实 HR 路 0.02172／0.02838 dB，均改善 8/8 图。最佳 31.73087 dB，距官方 0.34267 dB。[FIPER 研究索引](stage5/23-fiper.md) · [本轮对照结果](stage5/23-fiper/stage-c-supervision.md)
 - 从 A 第 8,000 步分叉的冻结 A 与入口投影局部解冻 C 已在单卡串行续至第 9,000 步。零步对齐、两头各 302 个状态张量完整恢复、2+30 步容量及 0879 整图通过。正式两路 4,000 个裁块逐一匹配。第 9,000 步 C 拼接／分解 EMA 比各自冻结对照高 0.01994／0.01808 dB，各改善 8/8 图。最佳 31.69623 dB，距官方 0.37731 dB。24 张预留图和 Set14 继续封存。[局部解冻结果](stage5/23-fiper/stage-c-projection.md#第-8500-和-9000-步八图实测) · [逐图审计](verification/stage5/23-fiper/direct-stage-ac-9000.csv)
 - DRCT-L-F-Small 的 L5 × M3 单卡工程验收通过。910 个官权张量精确迁移，两头的 PyTorch 前向和梯度、条带解码、0879 整图及 batch 4 的 2+30 步恢复均通过。[工程验收](stage5/23-fiper/direct-validation.md) · [工程审计](verification/stage5/23-fiper/direct-capacity.json)
 - A/B 从各自第 6,000 步串行续至第 8,000 步，复测第 7,000、8,000 步。两路 2,000 批、8,000 个共享裁块逐批匹配。第 8,000 步 A 的拼接和分解 EMA 分别领先同头 B 0.072、0.074 dB，均为 8/8 图。两路 EMA 都继续改善，A 的最佳拼接 EMA 为 31.638 dB，距官方 0.436 dB。[8,000 步记录](stage5/23-fiper/frozen-supervision.md#第-7000-和-8000-步-ab-串行对照2026-12-08) · [配对审计](verification/stage5/23-fiper/direct-stage-ab-8000.json)

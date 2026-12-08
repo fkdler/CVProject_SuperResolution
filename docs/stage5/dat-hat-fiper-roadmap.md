@@ -8,7 +8,7 @@
 
 ## FIPER · 分解重建
 
-第 23 轮残差实验结束后，FIPER 延伸为 L5 × M3 的直接重建验证。冻结骨干阶段比较了教师和真实 HR 监督，随后在同一教师下验证入口投影局部解冻。第 9000 步两头均从局部解冻获益，最佳 EMA 距官方 0.37731 dB。后续从该状态对照继续蒸馏和切换真实 HR。[FIPER 研究索引](23-fiper.md) · [局部解冻结果](23-fiper/stage-c-projection.md)
+第 23 轮残差实验结束后，FIPER 延伸为 L5 × M3 的直接重建验证。冻结骨干阶段比较了教师和真实 HR 监督，随后在同一教师下验证入口投影局部解冻。第 9000 步两头均从局部解冻获益。从该状态分叉续至第 10000 步后，继续蒸馏的两头 EMA 均逐图领先对应真实 HR 路，最佳 EMA 距官方 0.34267 dB。[FIPER 研究索引](23-fiper.md) · [局部解冻监督对照](23-fiper/stage-c-supervision.md)
 
 FIPER 的单图超分实验沿用预训练的 SwinIR、HAT、DAT、ATD 骨干，替换上采样输出层，从同一 LR 特征生成系数和多尺度基函数，再用调制后的特征重建图像。论文明确 Basis Transformer 随机初始化，并报告接入后在 ImageNet 训练 30 万步、在 DF2K 微调 20 万步。单图超分章节的公开训练说明足以确认权重来源，骨干各阶段的冻结范围仍待核实。表 1 中，同属 HAT 骨干的分解版本和近似参数量的拼接消融在 Set14 上分别为 29.65 和 29.57 dB。这组消融为 DRCT-L 提供了一个可独立验证的问题。[FIPER §4.2、§5.1、表 1 与附录 D](https://papers.nips.cc/paper_files/paper/2025/file/e4c7a2a5a3a2912431c13d05bd49b3f2-Paper-Conference.pdf)
 
