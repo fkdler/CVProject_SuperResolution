@@ -1,0 +1,720 @@
+{
+  "complete": true,
+  "notebook": "notebook-f825",
+  "cloud_root": "/home/ma-user/work/fiper-bench-f825/fiper-official-modulation-formal-r01",
+  "identity": {
+    "official_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+    "dataset_manifest_sha256": "d1992c960188f3ee0f9d6552438d1b8a51b9be6b26c22047c96cdee5f9c04642",
+    "holdout_manifest_sha256": "855cd59b5bd193b8e2299dd2d58883e79578f2f483e0cb33f66ef03112a85497",
+    "baseline_sha256": "c66e91b8ffdaf08f3c8d0cebb2c7a907d03830e81e9adf71e6847f12b00ab949",
+    "plan_sha256": "a07e99bbc9a3c791fd8770884631c925314919bab7957e9fb153609050d2a89c",
+    "source_sha256": {
+      "src/drct_ms/models/drct.py": "1e1cf88983931d508a74be36097caa283a04b45fa0983578311f6dd259a78428",
+      "src/drct_ms/models/fiper_reconstruction.py": "471ddd2f585cf8b251fd3c38c090b5f13d449477392733f76013d64d5a452e96",
+      "src/drct_ms/models/fiper_modulation.py": "10f3ee781fadafe8d40da366dabed6e66bf5aeb6f74a1d77233aac6ae62372bb",
+      "src/drct_ms/training.py": "6acfaa213295953756b9dac561f6e821436f35834ae7e65b2b9158a16c64441b",
+      "tools/study_fiper_modulation.py": "b770a8b1300110318740691d50107fb7a016089b553b068dbfe0ef6a6eafc876"
+    },
+    "architecture": {
+      "width": 64,
+      "heads": 4,
+      "window": 8,
+      "basis_channels": 16,
+      "frequencies": [
+        1,
+        16
+      ],
+      "chunk_rows": 64
+    },
+    "backend": "matmul_chunked",
+    "ema_decay": 0.99,
+    "schedule": {
+      "first_lr": {
+        "inherited": 1e-05,
+        "added": 0.0001
+      },
+      "end_fraction": 0.2,
+      "updates": 2000
+    },
+    "objective": "ground_truth_rgb_l1"
+  },
+  "zero_report_sha256": "ac36030dd382039a1e9444e1226a927c75f435daaa31f1ca8ebf6634849112c7",
+  "pause_report_sha256": "3801da211aeda93c456da83933054978d124f80bb517cfd263ec5724ea4cb4ad",
+  "historical_official_exact": true,
+  "resumed_from": 1000,
+  "completed_steps_per_arm": 2000,
+  "paired_batches_full": 2000,
+  "paired_crops_full": 8000,
+  "paired_batches_resumed": 1000,
+  "paired_crops_resumed": 4000,
+  "runs": {
+    "official": {
+      "500": {
+        "training_seconds": 198.15666774008423,
+        "first_step_seconds": 16.116491082124412,
+        "warm_step_p50_seconds": 0.3569815866649151,
+        "training_peak_bytes": {
+          "allocated": 1761978880,
+          "reserved": 2550136832
+        },
+        "frozen_conv_last_ema_exact": true,
+        "frozen_conv_last_sha256": "0076f12a311c03b8da99a4f0f8a09e2a5a796cf760f923012f2fd5c318e0591b",
+        "frozen_official_sha256": "d72d83a2d2e93a5fe66388462c51affded1966fd80f9dd34e6a53b42cd9002f4",
+        "report_sha256": "6c42a339c616df1dcd9b82b57d4d7c5c8ea46b3bc8e7eb4e4a42875b8f92ed95",
+        "log_sha256": "f80dcfeca0a20c6064dcbb1a1dd76263ebfd31afd4a81c384f47725fc97c69ae",
+        "states": {
+          "inherited": {
+            "state_tensors": 31,
+            "readback": {
+              "state_tensors_exactly_restored": 31,
+              "completed_steps": 500,
+              "next_sample": 2000,
+              "checkpoint_sha256": "cd973594cd269da3f7cfbd197ad370cc2f0cffddb15998a4fdc1321c96e28e12"
+            },
+            "files": {
+              "state": "cd973594cd269da3f7cfbd197ad370cc2f0cffddb15998a4fdc1321c96e28e12",
+              "live": "55b4dea93d60ad6059f133225ed2ee1cb33968de8ff5780af124d8f633ed0f7a",
+              "ema": "38f8ffa8f5bc3e7e689c73bee33b4356452aca2a8aaa8f1447136ea1038faa12"
+            }
+          }
+        },
+        "observed": {
+          "1": {
+            "loss_l1": 0.017777178436517715,
+            "groups": {
+              "inherited": {
+                "learning_rate": 9.999999747378752e-06,
+                "ema": {
+                  "tensors_checked": 8,
+                  "max_abs_error_post_optimizer": 3.725290298461914e-09,
+                  "max_abs_error_pre_optimizer": 4.76837158203125e-07
+                }
+              }
+            }
+          },
+          "500": {
+            "loss_l1": 0.01632755622267723,
+            "groups": {
+              "inherited": {
+                "learning_rate": 8.831759259919636e-06,
+                "ema": {
+                  "tensors_checked": 8,
+                  "max_abs_error_post_optimizer": 3.725290298461914e-09,
+                  "max_abs_error_pre_optimizer": 4.76837158203125e-07
+                }
+              }
+            }
+          }
+        },
+        "restored": {}
+      },
+      "1000": {
+        "training_seconds": 202.04487059870735,
+        "first_step_seconds": 16.959932050667703,
+        "warm_step_p50_seconds": 0.3622416849248111,
+        "training_peak_bytes": {
+          "allocated": 1764768768,
+          "reserved": 2550136832
+        },
+        "frozen_conv_last_ema_exact": true,
+        "frozen_conv_last_sha256": "0076f12a311c03b8da99a4f0f8a09e2a5a796cf760f923012f2fd5c318e0591b",
+        "frozen_official_sha256": "d72d83a2d2e93a5fe66388462c51affded1966fd80f9dd34e6a53b42cd9002f4",
+        "report_sha256": "69fa33f09620bfc19721f7e102ad1f992c48dfc7f0c6601c747e6c75e19fda31",
+        "log_sha256": "c9017232781ee6ea9349bea01a680a0657fa3b0caed32da5112dcd6dc4714086",
+        "states": {
+          "inherited": {
+            "state_tensors": 31,
+            "readback": {
+              "state_tensors_exactly_restored": 31,
+              "completed_steps": 1000,
+              "next_sample": 4000,
+              "checkpoint_sha256": "131f525ed01203511b7cf2bd861747a9c8644595b9e7b4f1f602caa1219becaa"
+            },
+            "files": {
+              "state": "131f525ed01203511b7cf2bd861747a9c8644595b9e7b4f1f602caa1219becaa",
+              "live": "e617a2eadc11ba2d794592661076a99ebb6df272943c9c833dafedf0f253d8e8",
+              "ema": "6afd76af15f77330b214f3aabafcca69fec547fc08b1537578cdf162e4eb5849"
+            }
+          }
+        },
+        "observed": {
+          "501": {
+            "loss_l1": 0.01643841713666916,
+            "groups": {
+              "inherited": {
+                "learning_rate": 8.827315468806773e-06,
+                "ema": {
+                  "tensors_checked": 8,
+                  "max_abs_error_post_optimizer": 3.725290298461914e-09,
+                  "max_abs_error_pre_optimizer": 4.76837158203125e-07
+                }
+              }
+            }
+          },
+          "1000": {
+            "loss_l1": 0.029086558148264885,
+            "groups": {
+              "inherited": {
+                "learning_rate": 6.003142971167108e-06,
+                "ema": {
+                  "tensors_checked": 8,
+                  "max_abs_error_post_optimizer": 3.725290298461914e-09,
+                  "max_abs_error_pre_optimizer": 2.384185791015625e-07
+                }
+              }
+            }
+          }
+        },
+        "restored": {
+          "inherited": {
+            "state_tensors_exactly_restored": 31,
+            "completed_steps": 500,
+            "next_sample": 2000,
+            "checkpoint_sha256": "cd973594cd269da3f7cfbd197ad370cc2f0cffddb15998a4fdc1321c96e28e12"
+          }
+        }
+      },
+      "2000": {
+        "training_seconds": 410.77553856000304,
+        "first_step_seconds": 52.04389723204076,
+        "warm_step_p50_seconds": 0.3506987299770117,
+        "training_peak_bytes": {
+          "allocated": 1761978880,
+          "reserved": 2550136832
+        },
+        "frozen_conv_last_ema_exact": true,
+        "frozen_conv_last_sha256": "0076f12a311c03b8da99a4f0f8a09e2a5a796cf760f923012f2fd5c318e0591b",
+        "frozen_official_sha256": "d72d83a2d2e93a5fe66388462c51affded1966fd80f9dd34e6a53b42cd9002f4",
+        "report_sha256": "64580f1f84dc0a97f8969c7cd02f4468018be95ff1b4873ccf89e18257ab6f66",
+        "log_sha256": "f2b02756bb62009039a4a02aa872e98b7228bcaff97de0290ee29239235b0c1c",
+        "states": {
+          "inherited": {
+            "state_tensors": 31,
+            "readback": {
+              "state_tensors_exactly_restored": 31,
+              "completed_steps": 2000,
+              "next_sample": 8000,
+              "checkpoint_sha256": "ce5280b52f3ecce9b2b6b5e2f331cb69957c1c69ce7e02e1b5e3debcb88f5abf"
+            },
+            "files": {
+              "state": "ce5280b52f3ecce9b2b6b5e2f331cb69957c1c69ce7e02e1b5e3debcb88f5abf",
+              "live": "80b005018ad920242a50638939985eed27b58900aa63c7e9574e2540acb25121",
+              "ema": "4d2d305e31206b4c5fc6b5d93c6215ad929047abb773731054782e427ba17bb2"
+            }
+          }
+        },
+        "observed": {
+          "1001": {
+            "loss_l1": 0.030917879194021225,
+            "groups": {
+              "inherited": {
+                "learning_rate": 5.9968565437884536e-06,
+                "ema": {
+                  "tensors_checked": 8,
+                  "max_abs_error_post_optimizer": 3.725290298461914e-09,
+                  "max_abs_error_pre_optimizer": 1.1920928955078125e-07
+                }
+              }
+            }
+          },
+          "2000": {
+            "loss_l1": 0.012576648965477943,
+            "groups": {
+              "inherited": {
+                "learning_rate": 1.9999999949504854e-06,
+                "ema": {
+                  "tensors_checked": 8,
+                  "max_abs_error_post_optimizer": 3.725290298461914e-09,
+                  "max_abs_error_pre_optimizer": 2.384185791015625e-07
+                }
+              }
+            }
+          }
+        },
+        "restored": {
+          "inherited": {
+            "state_tensors_exactly_restored": 31,
+            "completed_steps": 1000,
+            "next_sample": 4000,
+            "checkpoint_sha256": "131f525ed01203511b7cf2bd861747a9c8644595b9e7b4f1f602caa1219becaa"
+          }
+        }
+      }
+    },
+    "modulated": {
+      "500": {
+        "training_seconds": 252.93666496081278,
+        "first_step_seconds": 22.594199075829238,
+        "warm_step_p50_seconds": 0.4519803966395557,
+        "training_peak_bytes": {
+          "allocated": 2338722304,
+          "reserved": 3045064704
+        },
+        "frozen_conv_last_ema_exact": true,
+        "frozen_conv_last_sha256": "0076f12a311c03b8da99a4f0f8a09e2a5a796cf760f923012f2fd5c318e0591b",
+        "frozen_official_sha256": "d72d83a2d2e93a5fe66388462c51affded1966fd80f9dd34e6a53b42cd9002f4",
+        "report_sha256": "ba5bb3cec9815de86214d42a4edf4cc06b08211ff28f57c00de4971c434e585a",
+        "log_sha256": "b5d26681aaf2c05b3c7994281fff142536efe88a2d25404ca708d37dcdb4bfd7",
+        "states": {
+          "inherited": {
+            "state_tensors": 31,
+            "readback": {
+              "state_tensors_exactly_restored": 31,
+              "completed_steps": 500,
+              "next_sample": 2000,
+              "checkpoint_sha256": "e3013c3a69905741aedf6d7975637e1cd80551d1c7247c087d8d38c57ea364a7"
+            },
+            "files": {
+              "state": "e3013c3a69905741aedf6d7975637e1cd80551d1c7247c087d8d38c57ea364a7",
+              "live": "616cc7666c89c62f7720cef67f51f07296944aee3e29039b078eaa0405e0d35a",
+              "ema": "2eaddd0cf40bd0ffd5fdfacd1be2333ad413a40caa8cfd01d8098e11537c6407"
+            }
+          },
+          "added": {
+            "state_tensors": 259,
+            "readback": {
+              "state_tensors_exactly_restored": 259,
+              "completed_steps": 500,
+              "next_sample": 2000,
+              "checkpoint_sha256": "aab6da0977e589df3bd128813a69f1678672c0b4a042e5db912412f54f64439d"
+            },
+            "files": {
+              "state": "aab6da0977e589df3bd128813a69f1678672c0b4a042e5db912412f54f64439d",
+              "live": "5d990443012f55e707b0cd7137d2283e928d109aaa0b835cd9b55da19c204ea6",
+              "ema": "8ce2ead8f50c01096f696245936594a9717fc83c97ba799ef68f62d942c1ebbf"
+            }
+          }
+        },
+        "observed": {
+          "1": {
+            "loss_l1": 0.017777178436517715,
+            "groups": {
+              "inherited": {
+                "learning_rate": 9.999999747378752e-06,
+                "ema": {
+                  "tensors_checked": 8,
+                  "max_abs_error_post_optimizer": 3.725290298461914e-09,
+                  "max_abs_error_pre_optimizer": 4.76837158203125e-07
+                }
+              },
+              "added": {
+                "learning_rate": 9.999999747378752e-05,
+                "ema": {
+                  "tensors_checked": 64,
+                  "max_abs_error_post_optimizer": 0.0,
+                  "max_abs_error_pre_optimizer": 9.999943131333566e-07
+                }
+              }
+            }
+          },
+          "500": {
+            "loss_l1": 0.01635526493191719,
+            "groups": {
+              "inherited": {
+                "learning_rate": 8.831759259919636e-06,
+                "ema": {
+                  "tensors_checked": 8,
+                  "max_abs_error_post_optimizer": 3.725290298461914e-09,
+                  "max_abs_error_pre_optimizer": 2.384185791015625e-07
+                }
+              },
+              "added": {
+                "learning_rate": 8.831758896121755e-05,
+                "ema": {
+                  "tensors_checked": 64,
+                  "max_abs_error_post_optimizer": 0.0,
+                  "max_abs_error_pre_optimizer": 9.182840585708618e-07
+                }
+              }
+            }
+          }
+        },
+        "restored": {}
+      },
+      "1000": {
+        "training_seconds": 237.46704718610272,
+        "first_step_seconds": 22.4814070770517,
+        "warm_step_p50_seconds": 0.4149533500894904,
+        "training_peak_bytes": {
+          "allocated": 2341512192,
+          "reserved": 3087007744
+        },
+        "frozen_conv_last_ema_exact": true,
+        "frozen_conv_last_sha256": "0076f12a311c03b8da99a4f0f8a09e2a5a796cf760f923012f2fd5c318e0591b",
+        "frozen_official_sha256": "d72d83a2d2e93a5fe66388462c51affded1966fd80f9dd34e6a53b42cd9002f4",
+        "report_sha256": "bf75369831a0a169e623a608103e0b55f97dfe7d7334a901eb105bf3744297b7",
+        "log_sha256": "19067eab40996e5ed4743d3ef5ca386cf44bb1f5a7c938236930b7a8f79b15a6",
+        "states": {
+          "inherited": {
+            "state_tensors": 31,
+            "readback": {
+              "state_tensors_exactly_restored": 31,
+              "completed_steps": 1000,
+              "next_sample": 4000,
+              "checkpoint_sha256": "0f10344e33e27d9659a22a0c0c485464523d575e13c340d68ca4f8856b427620"
+            },
+            "files": {
+              "state": "0f10344e33e27d9659a22a0c0c485464523d575e13c340d68ca4f8856b427620",
+              "live": "88b2fd1a0f76ff359f16b15f224f334babbb424fc3ae501e84c55196e0b24c84",
+              "ema": "bc769de97cdd91ecfc1786cc9a22d450b91db343db3b579b2788c08d190ac290"
+            }
+          },
+          "added": {
+            "state_tensors": 259,
+            "readback": {
+              "state_tensors_exactly_restored": 259,
+              "completed_steps": 1000,
+              "next_sample": 4000,
+              "checkpoint_sha256": "ba07078c1538d481475b990580a5cd5ede74277282550c2834522ebd11eacfc6"
+            },
+            "files": {
+              "state": "ba07078c1538d481475b990580a5cd5ede74277282550c2834522ebd11eacfc6",
+              "live": "636eb0804183b565c237439c5c977d91af400ab955de535ae8dfc003813078aa",
+              "ema": "8a186a5035a72a98d407eff45773534c1a4ba7f3308f3be2dc7a56209ab0618a"
+            }
+          }
+        },
+        "observed": {
+          "501": {
+            "loss_l1": 0.016442585736513138,
+            "groups": {
+              "inherited": {
+                "learning_rate": 8.827315468806773e-06,
+                "ema": {
+                  "tensors_checked": 8,
+                  "max_abs_error_post_optimizer": 3.725290298461914e-09,
+                  "max_abs_error_pre_optimizer": 2.384185791015625e-07
+                }
+              },
+              "added": {
+                "learning_rate": 8.827315468806773e-05,
+                "ema": {
+                  "tensors_checked": 64,
+                  "max_abs_error_post_optimizer": 0.0,
+                  "max_abs_error_pre_optimizer": 8.535571396350861e-07
+                }
+              }
+            }
+          },
+          "1000": {
+            "loss_l1": 0.02909925952553749,
+            "groups": {
+              "inherited": {
+                "learning_rate": 6.003142971167108e-06,
+                "ema": {
+                  "tensors_checked": 8,
+                  "max_abs_error_post_optimizer": 3.725290298461914e-09,
+                  "max_abs_error_pre_optimizer": 2.384185791015625e-07
+                }
+              },
+              "added": {
+                "learning_rate": 6.003143062116578e-05,
+                "ema": {
+                  "tensors_checked": 64,
+                  "max_abs_error_post_optimizer": 0.0,
+                  "max_abs_error_pre_optimizer": 4.284083843231201e-07
+                }
+              }
+            }
+          }
+        },
+        "restored": {
+          "inherited": {
+            "state_tensors_exactly_restored": 31,
+            "completed_steps": 500,
+            "next_sample": 2000,
+            "checkpoint_sha256": "e3013c3a69905741aedf6d7975637e1cd80551d1c7247c087d8d38c57ea364a7"
+          },
+          "added": {
+            "state_tensors_exactly_restored": 259,
+            "completed_steps": 500,
+            "next_sample": 2000,
+            "checkpoint_sha256": "aab6da0977e589df3bd128813a69f1678672c0b4a042e5db912412f54f64439d"
+          }
+        }
+      },
+      "2000": {
+        "training_seconds": 529.1539309620857,
+        "first_step_seconds": 87.18940425664186,
+        "warm_step_p50_seconds": 0.4287123829126358,
+        "training_peak_bytes": {
+          "allocated": 2341512192,
+          "reserved": 3036676096
+        },
+        "frozen_conv_last_ema_exact": true,
+        "frozen_conv_last_sha256": "0076f12a311c03b8da99a4f0f8a09e2a5a796cf760f923012f2fd5c318e0591b",
+        "frozen_official_sha256": "d72d83a2d2e93a5fe66388462c51affded1966fd80f9dd34e6a53b42cd9002f4",
+        "report_sha256": "d2f253f779d40f6fa1474cdf95fba5bdbc78bed8b8e6228d044a2c1e6a291b28",
+        "log_sha256": "4f6c4dcdae92b2c189936e9e71321f0d2b235b65212e2a93e7fc7eab7b586691",
+        "states": {
+          "inherited": {
+            "state_tensors": 31,
+            "readback": {
+              "state_tensors_exactly_restored": 31,
+              "completed_steps": 2000,
+              "next_sample": 8000,
+              "checkpoint_sha256": "cab8e65b28efc16c7c1c61aaf7354d71477f9470a6b507de88a849a9a1a70e31"
+            },
+            "files": {
+              "state": "cab8e65b28efc16c7c1c61aaf7354d71477f9470a6b507de88a849a9a1a70e31",
+              "live": "d30c44d7757a39ee2827cee6f230ad6fc6a7c95f3159ebc43c1c8c8872021c57",
+              "ema": "fd398ae7f5751fc8a0f36ec3b429ccffc4211a531053640b0d148f90eb7b5673"
+            }
+          },
+          "added": {
+            "state_tensors": 259,
+            "readback": {
+              "state_tensors_exactly_restored": 259,
+              "completed_steps": 2000,
+              "next_sample": 8000,
+              "checkpoint_sha256": "61fa5cd2a1cfcb3717a960a881e176f3a9f36a6a55e2908661c2d34135622cb4"
+            },
+            "files": {
+              "state": "61fa5cd2a1cfcb3717a960a881e176f3a9f36a6a55e2908661c2d34135622cb4",
+              "live": "968e3cb6184aa1466f968f0baf1cb7121f2bcff771a8fb2fcdb1b710b6c591e7",
+              "ema": "eb23b6f63dd3ee8efd40a5ff700527ed7457d1ad09c7e33bdaef6755989803c1"
+            }
+          }
+        },
+        "observed": {
+          "1001": {
+            "loss_l1": 0.030918695032596588,
+            "groups": {
+              "inherited": {
+                "learning_rate": 5.9968565437884536e-06,
+                "ema": {
+                  "tensors_checked": 8,
+                  "max_abs_error_post_optimizer": 3.725290298461914e-09,
+                  "max_abs_error_pre_optimizer": 2.384185791015625e-07
+                }
+              },
+              "added": {
+                "learning_rate": 5.996856634737924e-05,
+                "ema": {
+                  "tensors_checked": 64,
+                  "max_abs_error_post_optimizer": 0.0,
+                  "max_abs_error_pre_optimizer": 3.986060619354248e-07
+                }
+              }
+            }
+          },
+          "2000": {
+            "loss_l1": 0.01257752813398838,
+            "groups": {
+              "inherited": {
+                "learning_rate": 1.9999999949504854e-06,
+                "ema": {
+                  "tensors_checked": 8,
+                  "max_abs_error_post_optimizer": 3.725290298461914e-09,
+                  "max_abs_error_pre_optimizer": 2.384185791015625e-07
+                }
+              },
+              "added": {
+                "learning_rate": 1.9999999494757503e-05,
+                "ema": {
+                  "tensors_checked": 64,
+                  "max_abs_error_post_optimizer": 0.0,
+                  "max_abs_error_pre_optimizer": 1.398220774717629e-07
+                }
+              }
+            }
+          }
+        },
+        "restored": {
+          "inherited": {
+            "state_tensors_exactly_restored": 31,
+            "completed_steps": 1000,
+            "next_sample": 4000,
+            "checkpoint_sha256": "0f10344e33e27d9659a22a0c0c485464523d575e13c340d68ca4f8856b427620"
+          },
+          "added": {
+            "state_tensors_exactly_restored": 259,
+            "completed_steps": 1000,
+            "next_sample": 4000,
+            "checkpoint_sha256": "ba07078c1538d481475b990580a5cd5ede74277282550c2834522ebd11eacfc6"
+          }
+        }
+      }
+    }
+  },
+  "averages": {
+    "static": {
+      "psnr": 32.07353761951037,
+      "ssim": 0.9005994313044233
+    },
+    "official_live_500": {
+      "psnr": 32.0737249332713,
+      "ssim": 0.900690398435229,
+      "teacher_rgb_l1": 0.00034769610390685316
+    },
+    "official_ema_500": {
+      "psnr": 32.073784307021064,
+      "ssim": 0.9006824403748845,
+      "teacher_rgb_l1": 0.00031876269623997284
+    },
+    "official_live_1000": {
+      "psnr": 32.07440011449314,
+      "ssim": 0.9006619136088413,
+      "teacher_rgb_l1": 0.0003796000125126343
+    },
+    "official_ema_1000": {
+      "psnr": 32.07433237539292,
+      "ssim": 0.9006691910806579,
+      "teacher_rgb_l1": 0.0003895539622325766
+    },
+    "official_live_2000": {
+      "psnr": 32.07443338439782,
+      "ssim": 0.9006685176123111,
+      "teacher_rgb_l1": 0.00042649480894298825
+    },
+    "official_ema_2000": {
+      "psnr": 32.07438740718716,
+      "ssim": 0.9006693999153189,
+      "teacher_rgb_l1": 0.00042889211711440167
+    },
+    "modulated_live_500": {
+      "psnr": 32.07249423421764,
+      "ssim": 0.9007087180705867,
+      "teacher_rgb_l1": 0.0005187703445851038
+    },
+    "modulated_ema_500": {
+      "psnr": 32.07376935728906,
+      "ssim": 0.9006834724898589,
+      "teacher_rgb_l1": 0.0003365651042219642
+    },
+    "modulated_live_1000": {
+      "psnr": 32.07415120336705,
+      "ssim": 0.9006792363619427,
+      "teacher_rgb_l1": 0.00045984762193423295
+    },
+    "modulated_ema_1000": {
+      "psnr": 32.07446016996028,
+      "ssim": 0.9006761154375322,
+      "teacher_rgb_l1": 0.00038777541044110946
+    },
+    "modulated_live_2000": {
+      "psnr": 32.07450283805541,
+      "ssim": 0.9006804606446994,
+      "teacher_rgb_l1": 0.0004269800308770545
+    },
+    "modulated_ema_2000": {
+      "psnr": 32.0744372266586,
+      "ssim": 0.9006785449224552,
+      "teacher_rgb_l1": 0.00042673277862606605
+    }
+  },
+  "comparison": {
+    "500": {
+      "official": {
+        "mean_delta": -1.4949732008329164e-05,
+        "improved_images": 3,
+        "mean_without_best": -0.00010746217622273743,
+        "per_image": {
+          "0801": -1.999224037518843e-05,
+          "0814": 1.612681239748781e-05,
+          "0827": -0.0001473314167910189,
+          "0840": -4.270908473458235e-05,
+          "0853": -0.0006128379230219139,
+          "0866": 5.646960390848221e-05,
+          "0879": -1.9609849424284675e-06,
+          "0892": 0.0006326373774925287
+        }
+      },
+      "static": {
+        "mean_delta": 0.00023173777868823464,
+        "improved_images": 2,
+        "mean_without_best": -0.0008794431280157207,
+        "per_image": {
+          "0801": -0.0013468528782745182,
+          "0814": -0.0022522882391164956,
+          "0827": 0.0020969155906058745,
+          "0840": -0.0005050483683000095,
+          "0853": -0.0029929767407779195,
+          "0866": -0.0002880721738343084,
+          "0879": -0.0008677790864126678,
+          "0892": 0.008010004125615922
+        }
+      }
+    },
+    "1000": {
+      "official": {
+        "mean_delta": 0.0001277945673594516,
+        "improved_images": 5,
+        "mean_without_best": 4.4625350977664115e-05,
+        "per_image": {
+          "0801": -1.756837361810426e-05,
+          "0814": -2.3039881611452984e-06,
+          "0827": 0.00014226055048283115,
+          "0840": 6.406103629075233e-05,
+          "0853": -9.529384239925776e-05,
+          "0866": 0.00018298519219328568,
+          "0879": 3.823688205528697e-05,
+          "0892": 0.000709979082031964
+        }
+      },
+      "static": {
+        "mean_delta": 0.0009225504499124071,
+        "improved_images": 2,
+        "mean_without_best": -0.000975153795411846,
+        "per_image": {
+          "0801": -0.001624921995997397,
+          "0814": -0.0016665190793219153,
+          "0827": 0.002823436109373745,
+          "0840": -0.0008029383936900558,
+          "0853": -0.0037212792498877434,
+          "0866": -0.00045819467766250455,
+          "0879": -0.0013756592806970502,
+          "0892": 0.014206480167182178
+        }
+      }
+    },
+    "2000": {
+      "official": {
+        "mean_delta": 4.9819471443779406e-05,
+        "improved_images": 4,
+        "mean_without_best": -1.4962755463341995e-05,
+        "per_image": {
+          "0801": -0.00018536615338504703,
+          "0814": -0.0001658766426011482,
+          "0827": 0.00021950858423025466,
+          "0840": -3.896858962804117e-05,
+          "0853": -2.136895775350922e-05,
+          "0866": 3.144993547010699e-05,
+          "0879": 5.588253542399002e-05,
+          "0892": 0.0005032950597936292
+        }
+      },
+      "static": {
+        "mean_delta": 0.0008996071482352264,
+        "improved_images": 2,
+        "mean_without_best": -0.0011661631906585107,
+        "per_image": {
+          "0801": -0.0021998122706037293,
+          "0814": -0.002298364766527783,
+          "0827": 0.0036882271575322534,
+          "0840": -0.0012721745399986162,
+          "0853": -0.0036698784587088085,
+          "0866": -0.0007119426410184815,
+          "0879": -0.0016991968152844095,
+          "0892": 0.015359999520491385
+        }
+      }
+    }
+  },
+  "gate_checks": {
+    "consecutive_positive_vs_matched": true,
+    "final_matched_gain_at_least_001": false,
+    "final_static_gain_at_least_001": false,
+    "final_matched_improved_at_least_five": false,
+    "final_static_improved_at_least_five": false,
+    "final_matched_without_best_positive": false,
+    "final_static_without_best_positive": false
+  },
+  "passed": false,
+  "evaluation_report_sha256": "b125cbb2fca33910a2d3385698b63ab1ffaca8d0b296f30c3f7d3eeb127d53c4",
+  "evaluation_wall_seconds": 282.6812920887023,
+  "resumed_workflow_wall_seconds": 1364.0,
+  "historical_hourly_cny": 20.828,
+  "resumed_estimated_cny": 7.8914977777777775,
+  "archive_sha256": "6233550a814ba019f65aebfeb68fc7c6cb6175a7bb6b8a4cb732ec81600eab2c"
+}

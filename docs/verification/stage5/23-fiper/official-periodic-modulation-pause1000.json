@@ -1,0 +1,1226 @@
+{
+  "saved": true,
+  "mode": "paused_at_1000",
+  "notebook": "notebook-f825",
+  "cloud_root": "/home/ma-user/work/fiper-bench-f825/fiper-official-modulation-formal-r01",
+  "identity": {
+    "official_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+    "dataset_manifest_sha256": "d1992c960188f3ee0f9d6552438d1b8a51b9be6b26c22047c96cdee5f9c04642",
+    "holdout_manifest_sha256": "855cd59b5bd193b8e2299dd2d58883e79578f2f483e0cb33f66ef03112a85497",
+    "baseline_sha256": "c66e91b8ffdaf08f3c8d0cebb2c7a907d03830e81e9adf71e6847f12b00ab949",
+    "plan_sha256": "a07e99bbc9a3c791fd8770884631c925314919bab7957e9fb153609050d2a89c",
+    "source_sha256": {
+      "src/drct_ms/models/drct.py": "1e1cf88983931d508a74be36097caa283a04b45fa0983578311f6dd259a78428",
+      "src/drct_ms/models/fiper_reconstruction.py": "471ddd2f585cf8b251fd3c38c090b5f13d449477392733f76013d64d5a452e96",
+      "src/drct_ms/models/fiper_modulation.py": "10f3ee781fadafe8d40da366dabed6e66bf5aeb6f74a1d77233aac6ae62372bb",
+      "src/drct_ms/training.py": "6acfaa213295953756b9dac561f6e821436f35834ae7e65b2b9158a16c64441b",
+      "tools/study_fiper_modulation.py": "b770a8b1300110318740691d50107fb7a016089b553b068dbfe0ef6a6eafc876"
+    },
+    "architecture": {
+      "width": 64,
+      "heads": 4,
+      "window": 8,
+      "basis_channels": 16,
+      "frequencies": [
+        1,
+        16
+      ],
+      "chunk_rows": 64
+    },
+    "backend": "matmul_chunked",
+    "ema_decay": 0.99,
+    "schedule": {
+      "first_lr": {
+        "inherited": 1e-05,
+        "added": 0.0001
+      },
+      "end_fraction": 0.2,
+      "updates": 2000
+    },
+    "objective": "ground_truth_rgb_l1"
+  },
+  "zero_report_sha256": "ac36030dd382039a1e9444e1226a927c75f435daaa31f1ca8ebf6634849112c7",
+  "shared_batches": 1000,
+  "shared_crops": 4000,
+  "next_global_sample": 4000,
+  "first_loss": {
+    "official": 0.017777178436517715,
+    "modulated": 0.017777178436517715
+  },
+  "runs": {
+    "official": {
+      "500": {
+        "initial": {
+          "inherited": "4775bba4f29c198e1d10c3e3b5782d1736e630631baad467a3ba43a6be7b562e"
+        },
+        "restored": {},
+        "training_seconds": 198.15666774008423,
+        "first_step_seconds": 16.116491082124412,
+        "warm_step_p50_seconds": 0.3569815866649151,
+        "training_peak_bytes": {
+          "allocated": 1761978880,
+          "reserved": 2550136832
+        },
+        "frozen_official_sha256": "d72d83a2d2e93a5fe66388462c51affded1966fd80f9dd34e6a53b42cd9002f4",
+        "frozen_conv_last_sha256": "0076f12a311c03b8da99a4f0f8a09e2a5a796cf760f923012f2fd5c318e0591b",
+        "frozen_conv_last_ema_exact": true,
+        "state": {
+          "inherited": {
+            "state": {
+              "format": 1,
+              "completed_steps": 500,
+              "next_sample": 2000,
+              "config": {
+                "seed": 0,
+                "mode": "pynative",
+                "lr_patch_size": 64,
+                "batch_size": 4,
+                "learning_rate": 1e-05,
+                "betas": [
+                  0.9,
+                  0.99
+                ],
+                "eps": 1e-08,
+                "weight_decay": 0.0,
+                "milestones": [],
+                "gamma": 0.5,
+                "ema_decay": 0.99,
+                "hflip": true,
+                "rotation": true,
+                "cosine_updates": 2000,
+                "end_fraction": 0.2
+              },
+              "identity": {
+                "official_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+                "dataset_manifest_sha256": "d1992c960188f3ee0f9d6552438d1b8a51b9be6b26c22047c96cdee5f9c04642",
+                "holdout_manifest_sha256": "855cd59b5bd193b8e2299dd2d58883e79578f2f483e0cb33f66ef03112a85497",
+                "baseline_sha256": "c66e91b8ffdaf08f3c8d0cebb2c7a907d03830e81e9adf71e6847f12b00ab949",
+                "plan_sha256": "a07e99bbc9a3c791fd8770884631c925314919bab7957e9fb153609050d2a89c",
+                "source_sha256": {
+                  "src/drct_ms/models/drct.py": "1e1cf88983931d508a74be36097caa283a04b45fa0983578311f6dd259a78428",
+                  "src/drct_ms/models/fiper_reconstruction.py": "471ddd2f585cf8b251fd3c38c090b5f13d449477392733f76013d64d5a452e96",
+                  "src/drct_ms/models/fiper_modulation.py": "10f3ee781fadafe8d40da366dabed6e66bf5aeb6f74a1d77233aac6ae62372bb",
+                  "src/drct_ms/training.py": "6acfaa213295953756b9dac561f6e821436f35834ae7e65b2b9158a16c64441b",
+                  "tools/study_fiper_modulation.py": "b770a8b1300110318740691d50107fb7a016089b553b068dbfe0ef6a6eafc876"
+                },
+                "architecture": {
+                  "width": 64,
+                  "heads": 4,
+                  "window": 8,
+                  "basis_channels": 16,
+                  "frequencies": [
+                    1,
+                    16
+                  ],
+                  "chunk_rows": 64
+                },
+                "backend": "matmul_chunked",
+                "ema_decay": 0.99,
+                "schedule": {
+                  "first_lr": {
+                    "inherited": 1e-05,
+                    "added": 0.0001
+                  },
+                  "end_fraction": 0.2,
+                  "updates": 2000
+                },
+                "objective": "ground_truth_rgb_l1",
+                "phase": "formal",
+                "arm": "official",
+                "zero_sha256": "ac36030dd382039a1e9444e1226a927c75f435daaa31f1ca8ebf6634849112c7",
+                "group": "inherited"
+              },
+              "checkpoint_sha256": "cd973594cd269da3f7cfbd197ad370cc2f0cffddb15998a4fdc1321c96e28e12",
+              "state_tensors": 31,
+              "rng_resume": "sampler exact; stochastic DropPath stream not guaranteed"
+            },
+            "readback": {
+              "state_tensors_exactly_restored": 31,
+              "completed_steps": 500,
+              "next_sample": 2000,
+              "checkpoint_sha256": "cd973594cd269da3f7cfbd197ad370cc2f0cffddb15998a4fdc1321c96e28e12"
+            },
+            "live_sha256": "55b4dea93d60ad6059f133225ed2ee1cb33968de8ff5780af124d8f633ed0f7a",
+            "ema_sha256": "38f8ffa8f5bc3e7e689c73bee33b4356452aca2a8aaa8f1447136ea1038faa12"
+          }
+        },
+        "checkpoints": {
+          "inherited": {
+            "state": {
+              "format": 1,
+              "completed_steps": 500,
+              "next_sample": 2000,
+              "config": {
+                "seed": 0,
+                "mode": "pynative",
+                "lr_patch_size": 64,
+                "batch_size": 4,
+                "learning_rate": 1e-05,
+                "betas": [
+                  0.9,
+                  0.99
+                ],
+                "eps": 1e-08,
+                "weight_decay": 0.0,
+                "milestones": [],
+                "gamma": 0.5,
+                "ema_decay": 0.99,
+                "hflip": true,
+                "rotation": true,
+                "cosine_updates": 2000,
+                "end_fraction": 0.2
+              },
+              "identity": {
+                "official_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+                "dataset_manifest_sha256": "d1992c960188f3ee0f9d6552438d1b8a51b9be6b26c22047c96cdee5f9c04642",
+                "holdout_manifest_sha256": "855cd59b5bd193b8e2299dd2d58883e79578f2f483e0cb33f66ef03112a85497",
+                "baseline_sha256": "c66e91b8ffdaf08f3c8d0cebb2c7a907d03830e81e9adf71e6847f12b00ab949",
+                "plan_sha256": "a07e99bbc9a3c791fd8770884631c925314919bab7957e9fb153609050d2a89c",
+                "source_sha256": {
+                  "src/drct_ms/models/drct.py": "1e1cf88983931d508a74be36097caa283a04b45fa0983578311f6dd259a78428",
+                  "src/drct_ms/models/fiper_reconstruction.py": "471ddd2f585cf8b251fd3c38c090b5f13d449477392733f76013d64d5a452e96",
+                  "src/drct_ms/models/fiper_modulation.py": "10f3ee781fadafe8d40da366dabed6e66bf5aeb6f74a1d77233aac6ae62372bb",
+                  "src/drct_ms/training.py": "6acfaa213295953756b9dac561f6e821436f35834ae7e65b2b9158a16c64441b",
+                  "tools/study_fiper_modulation.py": "b770a8b1300110318740691d50107fb7a016089b553b068dbfe0ef6a6eafc876"
+                },
+                "architecture": {
+                  "width": 64,
+                  "heads": 4,
+                  "window": 8,
+                  "basis_channels": 16,
+                  "frequencies": [
+                    1,
+                    16
+                  ],
+                  "chunk_rows": 64
+                },
+                "backend": "matmul_chunked",
+                "ema_decay": 0.99,
+                "schedule": {
+                  "first_lr": {
+                    "inherited": 1e-05,
+                    "added": 0.0001
+                  },
+                  "end_fraction": 0.2,
+                  "updates": 2000
+                },
+                "objective": "ground_truth_rgb_l1",
+                "phase": "formal",
+                "arm": "official",
+                "zero_sha256": "ac36030dd382039a1e9444e1226a927c75f435daaa31f1ca8ebf6634849112c7",
+                "group": "inherited"
+              },
+              "checkpoint_sha256": "cd973594cd269da3f7cfbd197ad370cc2f0cffddb15998a4fdc1321c96e28e12",
+              "state_tensors": 31,
+              "rng_resume": "sampler exact; stochastic DropPath stream not guaranteed"
+            },
+            "readback": {
+              "state_tensors_exactly_restored": 31,
+              "completed_steps": 500,
+              "next_sample": 2000,
+              "checkpoint_sha256": "cd973594cd269da3f7cfbd197ad370cc2f0cffddb15998a4fdc1321c96e28e12"
+            },
+            "live": "55b4dea93d60ad6059f133225ed2ee1cb33968de8ff5780af124d8f633ed0f7a",
+            "ema": "38f8ffa8f5bc3e7e689c73bee33b4356452aca2a8aaa8f1447136ea1038faa12"
+          }
+        },
+        "report_sha256": "6c42a339c616df1dcd9b82b57d4d7c5c8ea46b3bc8e7eb4e4a42875b8f92ed95",
+        "log_sha256": "f80dcfeca0a20c6064dcbb1a1dd76263ebfd31afd4a81c384f47725fc97c69ae",
+        "boundary_audit": {
+          "1": {
+            "inherited": {
+              "learning_rate": 9.999999747378752e-06,
+              "ema": {
+                "tensors_checked": 8,
+                "max_abs_error_post_optimizer": 3.725290298461914e-09,
+                "max_abs_error_pre_optimizer": 4.76837158203125e-07
+              }
+            }
+          },
+          "500": {
+            "inherited": {
+              "learning_rate": 8.831759259919636e-06,
+              "ema": {
+                "tensors_checked": 8,
+                "max_abs_error_post_optimizer": 3.725290298461914e-09,
+                "max_abs_error_pre_optimizer": 4.76837158203125e-07
+              }
+            }
+          }
+        }
+      },
+      "1000": {
+        "initial": {
+          "inherited": "4775bba4f29c198e1d10c3e3b5782d1736e630631baad467a3ba43a6be7b562e"
+        },
+        "restored": {
+          "inherited": {
+            "state_tensors_exactly_restored": 31,
+            "completed_steps": 500,
+            "next_sample": 2000,
+            "checkpoint_sha256": "cd973594cd269da3f7cfbd197ad370cc2f0cffddb15998a4fdc1321c96e28e12"
+          }
+        },
+        "training_seconds": 202.04487059870735,
+        "first_step_seconds": 16.959932050667703,
+        "warm_step_p50_seconds": 0.3622416849248111,
+        "training_peak_bytes": {
+          "allocated": 1764768768,
+          "reserved": 2550136832
+        },
+        "frozen_official_sha256": "d72d83a2d2e93a5fe66388462c51affded1966fd80f9dd34e6a53b42cd9002f4",
+        "frozen_conv_last_sha256": "0076f12a311c03b8da99a4f0f8a09e2a5a796cf760f923012f2fd5c318e0591b",
+        "frozen_conv_last_ema_exact": true,
+        "state": {
+          "inherited": {
+            "state": {
+              "format": 1,
+              "completed_steps": 1000,
+              "next_sample": 4000,
+              "config": {
+                "seed": 0,
+                "mode": "pynative",
+                "lr_patch_size": 64,
+                "batch_size": 4,
+                "learning_rate": 1e-05,
+                "betas": [
+                  0.9,
+                  0.99
+                ],
+                "eps": 1e-08,
+                "weight_decay": 0.0,
+                "milestones": [],
+                "gamma": 0.5,
+                "ema_decay": 0.99,
+                "hflip": true,
+                "rotation": true,
+                "cosine_updates": 2000,
+                "end_fraction": 0.2
+              },
+              "identity": {
+                "official_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+                "dataset_manifest_sha256": "d1992c960188f3ee0f9d6552438d1b8a51b9be6b26c22047c96cdee5f9c04642",
+                "holdout_manifest_sha256": "855cd59b5bd193b8e2299dd2d58883e79578f2f483e0cb33f66ef03112a85497",
+                "baseline_sha256": "c66e91b8ffdaf08f3c8d0cebb2c7a907d03830e81e9adf71e6847f12b00ab949",
+                "plan_sha256": "a07e99bbc9a3c791fd8770884631c925314919bab7957e9fb153609050d2a89c",
+                "source_sha256": {
+                  "src/drct_ms/models/drct.py": "1e1cf88983931d508a74be36097caa283a04b45fa0983578311f6dd259a78428",
+                  "src/drct_ms/models/fiper_reconstruction.py": "471ddd2f585cf8b251fd3c38c090b5f13d449477392733f76013d64d5a452e96",
+                  "src/drct_ms/models/fiper_modulation.py": "10f3ee781fadafe8d40da366dabed6e66bf5aeb6f74a1d77233aac6ae62372bb",
+                  "src/drct_ms/training.py": "6acfaa213295953756b9dac561f6e821436f35834ae7e65b2b9158a16c64441b",
+                  "tools/study_fiper_modulation.py": "b770a8b1300110318740691d50107fb7a016089b553b068dbfe0ef6a6eafc876"
+                },
+                "architecture": {
+                  "width": 64,
+                  "heads": 4,
+                  "window": 8,
+                  "basis_channels": 16,
+                  "frequencies": [
+                    1,
+                    16
+                  ],
+                  "chunk_rows": 64
+                },
+                "backend": "matmul_chunked",
+                "ema_decay": 0.99,
+                "schedule": {
+                  "first_lr": {
+                    "inherited": 1e-05,
+                    "added": 0.0001
+                  },
+                  "end_fraction": 0.2,
+                  "updates": 2000
+                },
+                "objective": "ground_truth_rgb_l1",
+                "phase": "formal",
+                "arm": "official",
+                "zero_sha256": "ac36030dd382039a1e9444e1226a927c75f435daaa31f1ca8ebf6634849112c7",
+                "group": "inherited"
+              },
+              "checkpoint_sha256": "131f525ed01203511b7cf2bd861747a9c8644595b9e7b4f1f602caa1219becaa",
+              "state_tensors": 31,
+              "rng_resume": "sampler exact; stochastic DropPath stream not guaranteed"
+            },
+            "readback": {
+              "state_tensors_exactly_restored": 31,
+              "completed_steps": 1000,
+              "next_sample": 4000,
+              "checkpoint_sha256": "131f525ed01203511b7cf2bd861747a9c8644595b9e7b4f1f602caa1219becaa"
+            },
+            "live_sha256": "e617a2eadc11ba2d794592661076a99ebb6df272943c9c833dafedf0f253d8e8",
+            "ema_sha256": "6afd76af15f77330b214f3aabafcca69fec547fc08b1537578cdf162e4eb5849"
+          }
+        },
+        "checkpoints": {
+          "inherited": {
+            "state": {
+              "format": 1,
+              "completed_steps": 1000,
+              "next_sample": 4000,
+              "config": {
+                "seed": 0,
+                "mode": "pynative",
+                "lr_patch_size": 64,
+                "batch_size": 4,
+                "learning_rate": 1e-05,
+                "betas": [
+                  0.9,
+                  0.99
+                ],
+                "eps": 1e-08,
+                "weight_decay": 0.0,
+                "milestones": [],
+                "gamma": 0.5,
+                "ema_decay": 0.99,
+                "hflip": true,
+                "rotation": true,
+                "cosine_updates": 2000,
+                "end_fraction": 0.2
+              },
+              "identity": {
+                "official_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+                "dataset_manifest_sha256": "d1992c960188f3ee0f9d6552438d1b8a51b9be6b26c22047c96cdee5f9c04642",
+                "holdout_manifest_sha256": "855cd59b5bd193b8e2299dd2d58883e79578f2f483e0cb33f66ef03112a85497",
+                "baseline_sha256": "c66e91b8ffdaf08f3c8d0cebb2c7a907d03830e81e9adf71e6847f12b00ab949",
+                "plan_sha256": "a07e99bbc9a3c791fd8770884631c925314919bab7957e9fb153609050d2a89c",
+                "source_sha256": {
+                  "src/drct_ms/models/drct.py": "1e1cf88983931d508a74be36097caa283a04b45fa0983578311f6dd259a78428",
+                  "src/drct_ms/models/fiper_reconstruction.py": "471ddd2f585cf8b251fd3c38c090b5f13d449477392733f76013d64d5a452e96",
+                  "src/drct_ms/models/fiper_modulation.py": "10f3ee781fadafe8d40da366dabed6e66bf5aeb6f74a1d77233aac6ae62372bb",
+                  "src/drct_ms/training.py": "6acfaa213295953756b9dac561f6e821436f35834ae7e65b2b9158a16c64441b",
+                  "tools/study_fiper_modulation.py": "b770a8b1300110318740691d50107fb7a016089b553b068dbfe0ef6a6eafc876"
+                },
+                "architecture": {
+                  "width": 64,
+                  "heads": 4,
+                  "window": 8,
+                  "basis_channels": 16,
+                  "frequencies": [
+                    1,
+                    16
+                  ],
+                  "chunk_rows": 64
+                },
+                "backend": "matmul_chunked",
+                "ema_decay": 0.99,
+                "schedule": {
+                  "first_lr": {
+                    "inherited": 1e-05,
+                    "added": 0.0001
+                  },
+                  "end_fraction": 0.2,
+                  "updates": 2000
+                },
+                "objective": "ground_truth_rgb_l1",
+                "phase": "formal",
+                "arm": "official",
+                "zero_sha256": "ac36030dd382039a1e9444e1226a927c75f435daaa31f1ca8ebf6634849112c7",
+                "group": "inherited"
+              },
+              "checkpoint_sha256": "131f525ed01203511b7cf2bd861747a9c8644595b9e7b4f1f602caa1219becaa",
+              "state_tensors": 31,
+              "rng_resume": "sampler exact; stochastic DropPath stream not guaranteed"
+            },
+            "readback": {
+              "state_tensors_exactly_restored": 31,
+              "completed_steps": 1000,
+              "next_sample": 4000,
+              "checkpoint_sha256": "131f525ed01203511b7cf2bd861747a9c8644595b9e7b4f1f602caa1219becaa"
+            },
+            "live": "e617a2eadc11ba2d794592661076a99ebb6df272943c9c833dafedf0f253d8e8",
+            "ema": "6afd76af15f77330b214f3aabafcca69fec547fc08b1537578cdf162e4eb5849"
+          }
+        },
+        "report_sha256": "69fa33f09620bfc19721f7e102ad1f992c48dfc7f0c6601c747e6c75e19fda31",
+        "log_sha256": "c9017232781ee6ea9349bea01a680a0657fa3b0caed32da5112dcd6dc4714086",
+        "boundary_audit": {
+          "501": {
+            "inherited": {
+              "learning_rate": 8.827315468806773e-06,
+              "ema": {
+                "tensors_checked": 8,
+                "max_abs_error_post_optimizer": 3.725290298461914e-09,
+                "max_abs_error_pre_optimizer": 4.76837158203125e-07
+              }
+            }
+          },
+          "1000": {
+            "inherited": {
+              "learning_rate": 6.003142971167108e-06,
+              "ema": {
+                "tensors_checked": 8,
+                "max_abs_error_post_optimizer": 3.725290298461914e-09,
+                "max_abs_error_pre_optimizer": 2.384185791015625e-07
+              }
+            }
+          }
+        }
+      }
+    },
+    "modulated": {
+      "500": {
+        "initial": {
+          "inherited": "4775bba4f29c198e1d10c3e3b5782d1736e630631baad467a3ba43a6be7b562e",
+          "added": "1920c72b2d072438bf6048672999a55eb23d9382b676eb23c14ed2cfdcd1e22f"
+        },
+        "restored": {},
+        "training_seconds": 252.93666496081278,
+        "first_step_seconds": 22.594199075829238,
+        "warm_step_p50_seconds": 0.4519803966395557,
+        "training_peak_bytes": {
+          "allocated": 2338722304,
+          "reserved": 3045064704
+        },
+        "frozen_official_sha256": "d72d83a2d2e93a5fe66388462c51affded1966fd80f9dd34e6a53b42cd9002f4",
+        "frozen_conv_last_sha256": "0076f12a311c03b8da99a4f0f8a09e2a5a796cf760f923012f2fd5c318e0591b",
+        "frozen_conv_last_ema_exact": true,
+        "state": {
+          "inherited": {
+            "state": {
+              "format": 1,
+              "completed_steps": 500,
+              "next_sample": 2000,
+              "config": {
+                "seed": 0,
+                "mode": "pynative",
+                "lr_patch_size": 64,
+                "batch_size": 4,
+                "learning_rate": 1e-05,
+                "betas": [
+                  0.9,
+                  0.99
+                ],
+                "eps": 1e-08,
+                "weight_decay": 0.0,
+                "milestones": [],
+                "gamma": 0.5,
+                "ema_decay": 0.99,
+                "hflip": true,
+                "rotation": true,
+                "cosine_updates": 2000,
+                "end_fraction": 0.2
+              },
+              "identity": {
+                "official_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+                "dataset_manifest_sha256": "d1992c960188f3ee0f9d6552438d1b8a51b9be6b26c22047c96cdee5f9c04642",
+                "holdout_manifest_sha256": "855cd59b5bd193b8e2299dd2d58883e79578f2f483e0cb33f66ef03112a85497",
+                "baseline_sha256": "c66e91b8ffdaf08f3c8d0cebb2c7a907d03830e81e9adf71e6847f12b00ab949",
+                "plan_sha256": "a07e99bbc9a3c791fd8770884631c925314919bab7957e9fb153609050d2a89c",
+                "source_sha256": {
+                  "src/drct_ms/models/drct.py": "1e1cf88983931d508a74be36097caa283a04b45fa0983578311f6dd259a78428",
+                  "src/drct_ms/models/fiper_reconstruction.py": "471ddd2f585cf8b251fd3c38c090b5f13d449477392733f76013d64d5a452e96",
+                  "src/drct_ms/models/fiper_modulation.py": "10f3ee781fadafe8d40da366dabed6e66bf5aeb6f74a1d77233aac6ae62372bb",
+                  "src/drct_ms/training.py": "6acfaa213295953756b9dac561f6e821436f35834ae7e65b2b9158a16c64441b",
+                  "tools/study_fiper_modulation.py": "b770a8b1300110318740691d50107fb7a016089b553b068dbfe0ef6a6eafc876"
+                },
+                "architecture": {
+                  "width": 64,
+                  "heads": 4,
+                  "window": 8,
+                  "basis_channels": 16,
+                  "frequencies": [
+                    1,
+                    16
+                  ],
+                  "chunk_rows": 64
+                },
+                "backend": "matmul_chunked",
+                "ema_decay": 0.99,
+                "schedule": {
+                  "first_lr": {
+                    "inherited": 1e-05,
+                    "added": 0.0001
+                  },
+                  "end_fraction": 0.2,
+                  "updates": 2000
+                },
+                "objective": "ground_truth_rgb_l1",
+                "phase": "formal",
+                "arm": "modulated",
+                "zero_sha256": "ac36030dd382039a1e9444e1226a927c75f435daaa31f1ca8ebf6634849112c7",
+                "group": "inherited"
+              },
+              "checkpoint_sha256": "e3013c3a69905741aedf6d7975637e1cd80551d1c7247c087d8d38c57ea364a7",
+              "state_tensors": 31,
+              "rng_resume": "sampler exact; stochastic DropPath stream not guaranteed"
+            },
+            "readback": {
+              "state_tensors_exactly_restored": 31,
+              "completed_steps": 500,
+              "next_sample": 2000,
+              "checkpoint_sha256": "e3013c3a69905741aedf6d7975637e1cd80551d1c7247c087d8d38c57ea364a7"
+            },
+            "live_sha256": "616cc7666c89c62f7720cef67f51f07296944aee3e29039b078eaa0405e0d35a",
+            "ema_sha256": "2eaddd0cf40bd0ffd5fdfacd1be2333ad413a40caa8cfd01d8098e11537c6407"
+          },
+          "added": {
+            "state": {
+              "format": 1,
+              "completed_steps": 500,
+              "next_sample": 2000,
+              "config": {
+                "seed": 0,
+                "mode": "pynative",
+                "lr_patch_size": 64,
+                "batch_size": 4,
+                "learning_rate": 0.0001,
+                "betas": [
+                  0.9,
+                  0.99
+                ],
+                "eps": 1e-08,
+                "weight_decay": 0.0,
+                "milestones": [],
+                "gamma": 0.5,
+                "ema_decay": 0.99,
+                "hflip": true,
+                "rotation": true,
+                "cosine_updates": 2000,
+                "end_fraction": 0.2
+              },
+              "identity": {
+                "official_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+                "dataset_manifest_sha256": "d1992c960188f3ee0f9d6552438d1b8a51b9be6b26c22047c96cdee5f9c04642",
+                "holdout_manifest_sha256": "855cd59b5bd193b8e2299dd2d58883e79578f2f483e0cb33f66ef03112a85497",
+                "baseline_sha256": "c66e91b8ffdaf08f3c8d0cebb2c7a907d03830e81e9adf71e6847f12b00ab949",
+                "plan_sha256": "a07e99bbc9a3c791fd8770884631c925314919bab7957e9fb153609050d2a89c",
+                "source_sha256": {
+                  "src/drct_ms/models/drct.py": "1e1cf88983931d508a74be36097caa283a04b45fa0983578311f6dd259a78428",
+                  "src/drct_ms/models/fiper_reconstruction.py": "471ddd2f585cf8b251fd3c38c090b5f13d449477392733f76013d64d5a452e96",
+                  "src/drct_ms/models/fiper_modulation.py": "10f3ee781fadafe8d40da366dabed6e66bf5aeb6f74a1d77233aac6ae62372bb",
+                  "src/drct_ms/training.py": "6acfaa213295953756b9dac561f6e821436f35834ae7e65b2b9158a16c64441b",
+                  "tools/study_fiper_modulation.py": "b770a8b1300110318740691d50107fb7a016089b553b068dbfe0ef6a6eafc876"
+                },
+                "architecture": {
+                  "width": 64,
+                  "heads": 4,
+                  "window": 8,
+                  "basis_channels": 16,
+                  "frequencies": [
+                    1,
+                    16
+                  ],
+                  "chunk_rows": 64
+                },
+                "backend": "matmul_chunked",
+                "ema_decay": 0.99,
+                "schedule": {
+                  "first_lr": {
+                    "inherited": 1e-05,
+                    "added": 0.0001
+                  },
+                  "end_fraction": 0.2,
+                  "updates": 2000
+                },
+                "objective": "ground_truth_rgb_l1",
+                "phase": "formal",
+                "arm": "modulated",
+                "zero_sha256": "ac36030dd382039a1e9444e1226a927c75f435daaa31f1ca8ebf6634849112c7",
+                "group": "added"
+              },
+              "checkpoint_sha256": "aab6da0977e589df3bd128813a69f1678672c0b4a042e5db912412f54f64439d",
+              "state_tensors": 259,
+              "rng_resume": "sampler exact; stochastic DropPath stream not guaranteed"
+            },
+            "readback": {
+              "state_tensors_exactly_restored": 259,
+              "completed_steps": 500,
+              "next_sample": 2000,
+              "checkpoint_sha256": "aab6da0977e589df3bd128813a69f1678672c0b4a042e5db912412f54f64439d"
+            },
+            "live_sha256": "5d990443012f55e707b0cd7137d2283e928d109aaa0b835cd9b55da19c204ea6",
+            "ema_sha256": "8ce2ead8f50c01096f696245936594a9717fc83c97ba799ef68f62d942c1ebbf"
+          }
+        },
+        "checkpoints": {
+          "inherited": {
+            "state": {
+              "format": 1,
+              "completed_steps": 500,
+              "next_sample": 2000,
+              "config": {
+                "seed": 0,
+                "mode": "pynative",
+                "lr_patch_size": 64,
+                "batch_size": 4,
+                "learning_rate": 1e-05,
+                "betas": [
+                  0.9,
+                  0.99
+                ],
+                "eps": 1e-08,
+                "weight_decay": 0.0,
+                "milestones": [],
+                "gamma": 0.5,
+                "ema_decay": 0.99,
+                "hflip": true,
+                "rotation": true,
+                "cosine_updates": 2000,
+                "end_fraction": 0.2
+              },
+              "identity": {
+                "official_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+                "dataset_manifest_sha256": "d1992c960188f3ee0f9d6552438d1b8a51b9be6b26c22047c96cdee5f9c04642",
+                "holdout_manifest_sha256": "855cd59b5bd193b8e2299dd2d58883e79578f2f483e0cb33f66ef03112a85497",
+                "baseline_sha256": "c66e91b8ffdaf08f3c8d0cebb2c7a907d03830e81e9adf71e6847f12b00ab949",
+                "plan_sha256": "a07e99bbc9a3c791fd8770884631c925314919bab7957e9fb153609050d2a89c",
+                "source_sha256": {
+                  "src/drct_ms/models/drct.py": "1e1cf88983931d508a74be36097caa283a04b45fa0983578311f6dd259a78428",
+                  "src/drct_ms/models/fiper_reconstruction.py": "471ddd2f585cf8b251fd3c38c090b5f13d449477392733f76013d64d5a452e96",
+                  "src/drct_ms/models/fiper_modulation.py": "10f3ee781fadafe8d40da366dabed6e66bf5aeb6f74a1d77233aac6ae62372bb",
+                  "src/drct_ms/training.py": "6acfaa213295953756b9dac561f6e821436f35834ae7e65b2b9158a16c64441b",
+                  "tools/study_fiper_modulation.py": "b770a8b1300110318740691d50107fb7a016089b553b068dbfe0ef6a6eafc876"
+                },
+                "architecture": {
+                  "width": 64,
+                  "heads": 4,
+                  "window": 8,
+                  "basis_channels": 16,
+                  "frequencies": [
+                    1,
+                    16
+                  ],
+                  "chunk_rows": 64
+                },
+                "backend": "matmul_chunked",
+                "ema_decay": 0.99,
+                "schedule": {
+                  "first_lr": {
+                    "inherited": 1e-05,
+                    "added": 0.0001
+                  },
+                  "end_fraction": 0.2,
+                  "updates": 2000
+                },
+                "objective": "ground_truth_rgb_l1",
+                "phase": "formal",
+                "arm": "modulated",
+                "zero_sha256": "ac36030dd382039a1e9444e1226a927c75f435daaa31f1ca8ebf6634849112c7",
+                "group": "inherited"
+              },
+              "checkpoint_sha256": "e3013c3a69905741aedf6d7975637e1cd80551d1c7247c087d8d38c57ea364a7",
+              "state_tensors": 31,
+              "rng_resume": "sampler exact; stochastic DropPath stream not guaranteed"
+            },
+            "readback": {
+              "state_tensors_exactly_restored": 31,
+              "completed_steps": 500,
+              "next_sample": 2000,
+              "checkpoint_sha256": "e3013c3a69905741aedf6d7975637e1cd80551d1c7247c087d8d38c57ea364a7"
+            },
+            "live": "616cc7666c89c62f7720cef67f51f07296944aee3e29039b078eaa0405e0d35a",
+            "ema": "2eaddd0cf40bd0ffd5fdfacd1be2333ad413a40caa8cfd01d8098e11537c6407"
+          },
+          "added": {
+            "state": {
+              "format": 1,
+              "completed_steps": 500,
+              "next_sample": 2000,
+              "config": {
+                "seed": 0,
+                "mode": "pynative",
+                "lr_patch_size": 64,
+                "batch_size": 4,
+                "learning_rate": 0.0001,
+                "betas": [
+                  0.9,
+                  0.99
+                ],
+                "eps": 1e-08,
+                "weight_decay": 0.0,
+                "milestones": [],
+                "gamma": 0.5,
+                "ema_decay": 0.99,
+                "hflip": true,
+                "rotation": true,
+                "cosine_updates": 2000,
+                "end_fraction": 0.2
+              },
+              "identity": {
+                "official_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+                "dataset_manifest_sha256": "d1992c960188f3ee0f9d6552438d1b8a51b9be6b26c22047c96cdee5f9c04642",
+                "holdout_manifest_sha256": "855cd59b5bd193b8e2299dd2d58883e79578f2f483e0cb33f66ef03112a85497",
+                "baseline_sha256": "c66e91b8ffdaf08f3c8d0cebb2c7a907d03830e81e9adf71e6847f12b00ab949",
+                "plan_sha256": "a07e99bbc9a3c791fd8770884631c925314919bab7957e9fb153609050d2a89c",
+                "source_sha256": {
+                  "src/drct_ms/models/drct.py": "1e1cf88983931d508a74be36097caa283a04b45fa0983578311f6dd259a78428",
+                  "src/drct_ms/models/fiper_reconstruction.py": "471ddd2f585cf8b251fd3c38c090b5f13d449477392733f76013d64d5a452e96",
+                  "src/drct_ms/models/fiper_modulation.py": "10f3ee781fadafe8d40da366dabed6e66bf5aeb6f74a1d77233aac6ae62372bb",
+                  "src/drct_ms/training.py": "6acfaa213295953756b9dac561f6e821436f35834ae7e65b2b9158a16c64441b",
+                  "tools/study_fiper_modulation.py": "b770a8b1300110318740691d50107fb7a016089b553b068dbfe0ef6a6eafc876"
+                },
+                "architecture": {
+                  "width": 64,
+                  "heads": 4,
+                  "window": 8,
+                  "basis_channels": 16,
+                  "frequencies": [
+                    1,
+                    16
+                  ],
+                  "chunk_rows": 64
+                },
+                "backend": "matmul_chunked",
+                "ema_decay": 0.99,
+                "schedule": {
+                  "first_lr": {
+                    "inherited": 1e-05,
+                    "added": 0.0001
+                  },
+                  "end_fraction": 0.2,
+                  "updates": 2000
+                },
+                "objective": "ground_truth_rgb_l1",
+                "phase": "formal",
+                "arm": "modulated",
+                "zero_sha256": "ac36030dd382039a1e9444e1226a927c75f435daaa31f1ca8ebf6634849112c7",
+                "group": "added"
+              },
+              "checkpoint_sha256": "aab6da0977e589df3bd128813a69f1678672c0b4a042e5db912412f54f64439d",
+              "state_tensors": 259,
+              "rng_resume": "sampler exact; stochastic DropPath stream not guaranteed"
+            },
+            "readback": {
+              "state_tensors_exactly_restored": 259,
+              "completed_steps": 500,
+              "next_sample": 2000,
+              "checkpoint_sha256": "aab6da0977e589df3bd128813a69f1678672c0b4a042e5db912412f54f64439d"
+            },
+            "live": "5d990443012f55e707b0cd7137d2283e928d109aaa0b835cd9b55da19c204ea6",
+            "ema": "8ce2ead8f50c01096f696245936594a9717fc83c97ba799ef68f62d942c1ebbf"
+          }
+        },
+        "report_sha256": "ba5bb3cec9815de86214d42a4edf4cc06b08211ff28f57c00de4971c434e585a",
+        "log_sha256": "b5d26681aaf2c05b3c7994281fff142536efe88a2d25404ca708d37dcdb4bfd7",
+        "boundary_audit": {
+          "1": {
+            "inherited": {
+              "learning_rate": 9.999999747378752e-06,
+              "ema": {
+                "tensors_checked": 8,
+                "max_abs_error_post_optimizer": 3.725290298461914e-09,
+                "max_abs_error_pre_optimizer": 4.76837158203125e-07
+              }
+            },
+            "added": {
+              "learning_rate": 9.999999747378752e-05,
+              "ema": {
+                "tensors_checked": 64,
+                "max_abs_error_post_optimizer": 0.0,
+                "max_abs_error_pre_optimizer": 9.999943131333566e-07
+              }
+            }
+          },
+          "500": {
+            "inherited": {
+              "learning_rate": 8.831759259919636e-06,
+              "ema": {
+                "tensors_checked": 8,
+                "max_abs_error_post_optimizer": 3.725290298461914e-09,
+                "max_abs_error_pre_optimizer": 2.384185791015625e-07
+              }
+            },
+            "added": {
+              "learning_rate": 8.831758896121755e-05,
+              "ema": {
+                "tensors_checked": 64,
+                "max_abs_error_post_optimizer": 0.0,
+                "max_abs_error_pre_optimizer": 9.182840585708618e-07
+              }
+            }
+          }
+        }
+      },
+      "1000": {
+        "initial": {
+          "inherited": "4775bba4f29c198e1d10c3e3b5782d1736e630631baad467a3ba43a6be7b562e",
+          "added": "1920c72b2d072438bf6048672999a55eb23d9382b676eb23c14ed2cfdcd1e22f"
+        },
+        "restored": {
+          "inherited": {
+            "state_tensors_exactly_restored": 31,
+            "completed_steps": 500,
+            "next_sample": 2000,
+            "checkpoint_sha256": "e3013c3a69905741aedf6d7975637e1cd80551d1c7247c087d8d38c57ea364a7"
+          },
+          "added": {
+            "state_tensors_exactly_restored": 259,
+            "completed_steps": 500,
+            "next_sample": 2000,
+            "checkpoint_sha256": "aab6da0977e589df3bd128813a69f1678672c0b4a042e5db912412f54f64439d"
+          }
+        },
+        "training_seconds": 237.46704718610272,
+        "first_step_seconds": 22.4814070770517,
+        "warm_step_p50_seconds": 0.4149533500894904,
+        "training_peak_bytes": {
+          "allocated": 2341512192,
+          "reserved": 3087007744
+        },
+        "frozen_official_sha256": "d72d83a2d2e93a5fe66388462c51affded1966fd80f9dd34e6a53b42cd9002f4",
+        "frozen_conv_last_sha256": "0076f12a311c03b8da99a4f0f8a09e2a5a796cf760f923012f2fd5c318e0591b",
+        "frozen_conv_last_ema_exact": true,
+        "state": {
+          "inherited": {
+            "state": {
+              "format": 1,
+              "completed_steps": 1000,
+              "next_sample": 4000,
+              "config": {
+                "seed": 0,
+                "mode": "pynative",
+                "lr_patch_size": 64,
+                "batch_size": 4,
+                "learning_rate": 1e-05,
+                "betas": [
+                  0.9,
+                  0.99
+                ],
+                "eps": 1e-08,
+                "weight_decay": 0.0,
+                "milestones": [],
+                "gamma": 0.5,
+                "ema_decay": 0.99,
+                "hflip": true,
+                "rotation": true,
+                "cosine_updates": 2000,
+                "end_fraction": 0.2
+              },
+              "identity": {
+                "official_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+                "dataset_manifest_sha256": "d1992c960188f3ee0f9d6552438d1b8a51b9be6b26c22047c96cdee5f9c04642",
+                "holdout_manifest_sha256": "855cd59b5bd193b8e2299dd2d58883e79578f2f483e0cb33f66ef03112a85497",
+                "baseline_sha256": "c66e91b8ffdaf08f3c8d0cebb2c7a907d03830e81e9adf71e6847f12b00ab949",
+                "plan_sha256": "a07e99bbc9a3c791fd8770884631c925314919bab7957e9fb153609050d2a89c",
+                "source_sha256": {
+                  "src/drct_ms/models/drct.py": "1e1cf88983931d508a74be36097caa283a04b45fa0983578311f6dd259a78428",
+                  "src/drct_ms/models/fiper_reconstruction.py": "471ddd2f585cf8b251fd3c38c090b5f13d449477392733f76013d64d5a452e96",
+                  "src/drct_ms/models/fiper_modulation.py": "10f3ee781fadafe8d40da366dabed6e66bf5aeb6f74a1d77233aac6ae62372bb",
+                  "src/drct_ms/training.py": "6acfaa213295953756b9dac561f6e821436f35834ae7e65b2b9158a16c64441b",
+                  "tools/study_fiper_modulation.py": "b770a8b1300110318740691d50107fb7a016089b553b068dbfe0ef6a6eafc876"
+                },
+                "architecture": {
+                  "width": 64,
+                  "heads": 4,
+                  "window": 8,
+                  "basis_channels": 16,
+                  "frequencies": [
+                    1,
+                    16
+                  ],
+                  "chunk_rows": 64
+                },
+                "backend": "matmul_chunked",
+                "ema_decay": 0.99,
+                "schedule": {
+                  "first_lr": {
+                    "inherited": 1e-05,
+                    "added": 0.0001
+                  },
+                  "end_fraction": 0.2,
+                  "updates": 2000
+                },
+                "objective": "ground_truth_rgb_l1",
+                "phase": "formal",
+                "arm": "modulated",
+                "zero_sha256": "ac36030dd382039a1e9444e1226a927c75f435daaa31f1ca8ebf6634849112c7",
+                "group": "inherited"
+              },
+              "checkpoint_sha256": "0f10344e33e27d9659a22a0c0c485464523d575e13c340d68ca4f8856b427620",
+              "state_tensors": 31,
+              "rng_resume": "sampler exact; stochastic DropPath stream not guaranteed"
+            },
+            "readback": {
+              "state_tensors_exactly_restored": 31,
+              "completed_steps": 1000,
+              "next_sample": 4000,
+              "checkpoint_sha256": "0f10344e33e27d9659a22a0c0c485464523d575e13c340d68ca4f8856b427620"
+            },
+            "live_sha256": "88b2fd1a0f76ff359f16b15f224f334babbb424fc3ae501e84c55196e0b24c84",
+            "ema_sha256": "bc769de97cdd91ecfc1786cc9a22d450b91db343db3b579b2788c08d190ac290"
+          },
+          "added": {
+            "state": {
+              "format": 1,
+              "completed_steps": 1000,
+              "next_sample": 4000,
+              "config": {
+                "seed": 0,
+                "mode": "pynative",
+                "lr_patch_size": 64,
+                "batch_size": 4,
+                "learning_rate": 0.0001,
+                "betas": [
+                  0.9,
+                  0.99
+                ],
+                "eps": 1e-08,
+                "weight_decay": 0.0,
+                "milestones": [],
+                "gamma": 0.5,
+                "ema_decay": 0.99,
+                "hflip": true,
+                "rotation": true,
+                "cosine_updates": 2000,
+                "end_fraction": 0.2
+              },
+              "identity": {
+                "official_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+                "dataset_manifest_sha256": "d1992c960188f3ee0f9d6552438d1b8a51b9be6b26c22047c96cdee5f9c04642",
+                "holdout_manifest_sha256": "855cd59b5bd193b8e2299dd2d58883e79578f2f483e0cb33f66ef03112a85497",
+                "baseline_sha256": "c66e91b8ffdaf08f3c8d0cebb2c7a907d03830e81e9adf71e6847f12b00ab949",
+                "plan_sha256": "a07e99bbc9a3c791fd8770884631c925314919bab7957e9fb153609050d2a89c",
+                "source_sha256": {
+                  "src/drct_ms/models/drct.py": "1e1cf88983931d508a74be36097caa283a04b45fa0983578311f6dd259a78428",
+                  "src/drct_ms/models/fiper_reconstruction.py": "471ddd2f585cf8b251fd3c38c090b5f13d449477392733f76013d64d5a452e96",
+                  "src/drct_ms/models/fiper_modulation.py": "10f3ee781fadafe8d40da366dabed6e66bf5aeb6f74a1d77233aac6ae62372bb",
+                  "src/drct_ms/training.py": "6acfaa213295953756b9dac561f6e821436f35834ae7e65b2b9158a16c64441b",
+                  "tools/study_fiper_modulation.py": "b770a8b1300110318740691d50107fb7a016089b553b068dbfe0ef6a6eafc876"
+                },
+                "architecture": {
+                  "width": 64,
+                  "heads": 4,
+                  "window": 8,
+                  "basis_channels": 16,
+                  "frequencies": [
+                    1,
+                    16
+                  ],
+                  "chunk_rows": 64
+                },
+                "backend": "matmul_chunked",
+                "ema_decay": 0.99,
+                "schedule": {
+                  "first_lr": {
+                    "inherited": 1e-05,
+                    "added": 0.0001
+                  },
+                  "end_fraction": 0.2,
+                  "updates": 2000
+                },
+                "objective": "ground_truth_rgb_l1",
+                "phase": "formal",
+                "arm": "modulated",
+                "zero_sha256": "ac36030dd382039a1e9444e1226a927c75f435daaa31f1ca8ebf6634849112c7",
+                "group": "added"
+              },
+              "checkpoint_sha256": "ba07078c1538d481475b990580a5cd5ede74277282550c2834522ebd11eacfc6",
+              "state_tensors": 259,
+              "rng_resume": "sampler exact; stochastic DropPath stream not guaranteed"
+            },
+            "readback": {
+              "state_tensors_exactly_restored": 259,
+              "completed_steps": 1000,
+              "next_sample": 4000,
+              "checkpoint_sha256": "ba07078c1538d481475b990580a5cd5ede74277282550c2834522ebd11eacfc6"
+            },
+            "live_sha256": "636eb0804183b565c237439c5c977d91af400ab955de535ae8dfc003813078aa",
+            "ema_sha256": "8a186a5035a72a98d407eff45773534c1a4ba7f3308f3be2dc7a56209ab0618a"
+          }
+        },
+        "checkpoints": {
+          "inherited": {
+            "state": {
+              "format": 1,
+              "completed_steps": 1000,
+              "next_sample": 4000,
+              "config": {
+                "seed": 0,
+                "mode": "pynative",
+                "lr_patch_size": 64,
+                "batch_size": 4,
+                "learning_rate": 1e-05,
+                "betas": [
+                  0.9,
+                  0.99
+                ],
+                "eps": 1e-08,
+                "weight_decay": 0.0,
+                "milestones": [],
+                "gamma": 0.5,
+                "ema_decay": 0.99,
+                "hflip": true,
+                "rotation": true,
+                "cosine_updates": 2000,
+                "end_fraction": 0.2
+              },
+              "identity": {
+                "official_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+                "dataset_manifest_sha256": "d1992c960188f3ee0f9d6552438d1b8a51b9be6b26c22047c96cdee5f9c04642",
+                "holdout_manifest_sha256": "855cd59b5bd193b8e2299dd2d58883e79578f2f483e0cb33f66ef03112a85497",
+                "baseline_sha256": "c66e91b8ffdaf08f3c8d0cebb2c7a907d03830e81e9adf71e6847f12b00ab949",
+                "plan_sha256": "a07e99bbc9a3c791fd8770884631c925314919bab7957e9fb153609050d2a89c",
+                "source_sha256": {
+                  "src/drct_ms/models/drct.py": "1e1cf88983931d508a74be36097caa283a04b45fa0983578311f6dd259a78428",
+                  "src/drct_ms/models/fiper_reconstruction.py": "471ddd2f585cf8b251fd3c38c090b5f13d449477392733f76013d64d5a452e96",
+                  "src/drct_ms/models/fiper_modulation.py": "10f3ee781fadafe8d40da366dabed6e66bf5aeb6f74a1d77233aac6ae62372bb",
+                  "src/drct_ms/training.py": "6acfaa213295953756b9dac561f6e821436f35834ae7e65b2b9158a16c64441b",
+                  "tools/study_fiper_modulation.py": "b770a8b1300110318740691d50107fb7a016089b553b068dbfe0ef6a6eafc876"
+                },
+                "architecture": {
+                  "width": 64,
+                  "heads": 4,
+                  "window": 8,
+                  "basis_channels": 16,
+                  "frequencies": [
+                    1,
+                    16
+                  ],
+                  "chunk_rows": 64
+                },
+                "backend": "matmul_chunked",
+                "ema_decay": 0.99,
+                "schedule": {
+                  "first_lr": {
+                    "inherited": 1e-05,
+                    "added": 0.0001
+                  },
+                  "end_fraction": 0.2,
+                  "updates": 2000
+                },
+                "objective": "ground_truth_rgb_l1",
+                "phase": "formal",
+                "arm": "modulated",
+                "zero_sha256": "ac36030dd382039a1e9444e1226a927c75f435daaa31f1ca8ebf6634849112c7",
+                "group": "inherited"
+              },
+              "checkpoint_sha256": "0f10344e33e27d9659a22a0c0c485464523d575e13c340d68ca4f8856b427620",
+              "state_tensors": 31,
+              "rng_resume": "sampler exact; stochastic DropPath stream not guaranteed"
+            },
+            "readback": {
+              "state_tensors_exactly_restored": 31,
+              "completed_steps": 1000,
+              "next_sample": 4000,
+              "checkpoint_sha256": "0f10344e33e27d9659a22a0c0c485464523d575e13c340d68ca4f8856b427620"
+            },
+            "live": "88b2fd1a0f76ff359f16b15f224f334babbb424fc3ae501e84c55196e0b24c84",
+            "ema": "bc769de97cdd91ecfc1786cc9a22d450b91db343db3b579b2788c08d190ac290"
+          },
+          "added": {
+            "state": {
+              "format": 1,
+              "completed_steps": 1000,
+              "next_sample": 4000,
+              "config": {
+                "seed": 0,
+                "mode": "pynative",
+                "lr_patch_size": 64,
+                "batch_size": 4,
+                "learning_rate": 0.0001,
+                "betas": [
+                  0.9,
+                  0.99
+                ],
+                "eps": 1e-08,
+                "weight_decay": 0.0,
+                "milestones": [],
+                "gamma": 0.5,
+                "ema_decay": 0.99,
+                "hflip": true,
+                "rotation": true,
+                "cosine_updates": 2000,
+                "end_fraction": 0.2
+              },
+              "identity": {
+                "official_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+                "dataset_manifest_sha256": "d1992c960188f3ee0f9d6552438d1b8a51b9be6b26c22047c96cdee5f9c04642",
+                "holdout_manifest_sha256": "855cd59b5bd193b8e2299dd2d58883e79578f2f483e0cb33f66ef03112a85497",
+                "baseline_sha256": "c66e91b8ffdaf08f3c8d0cebb2c7a907d03830e81e9adf71e6847f12b00ab949",
+                "plan_sha256": "a07e99bbc9a3c791fd8770884631c925314919bab7957e9fb153609050d2a89c",
+                "source_sha256": {
+                  "src/drct_ms/models/drct.py": "1e1cf88983931d508a74be36097caa283a04b45fa0983578311f6dd259a78428",
+                  "src/drct_ms/models/fiper_reconstruction.py": "471ddd2f585cf8b251fd3c38c090b5f13d449477392733f76013d64d5a452e96",
+                  "src/drct_ms/models/fiper_modulation.py": "10f3ee781fadafe8d40da366dabed6e66bf5aeb6f74a1d77233aac6ae62372bb",
+                  "src/drct_ms/training.py": "6acfaa213295953756b9dac561f6e821436f35834ae7e65b2b9158a16c64441b",
+                  "tools/study_fiper_modulation.py": "b770a8b1300110318740691d50107fb7a016089b553b068dbfe0ef6a6eafc876"
+                },
+                "architecture": {
+                  "width": 64,
+                  "heads": 4,
+                  "window": 8,
+                  "basis_channels": 16,
+                  "frequencies": [
+                    1,
+                    16
+                  ],
+                  "chunk_rows": 64
+                },
+                "backend": "matmul_chunked",
+                "ema_decay": 0.99,
+                "schedule": {
+                  "first_lr": {
+                    "inherited": 1e-05,
+                    "added": 0.0001
+                  },
+                  "end_fraction": 0.2,
+                  "updates": 2000
+                },
+                "objective": "ground_truth_rgb_l1",
+                "phase": "formal",
+                "arm": "modulated",
+                "zero_sha256": "ac36030dd382039a1e9444e1226a927c75f435daaa31f1ca8ebf6634849112c7",
+                "group": "added"
+              },
+              "checkpoint_sha256": "ba07078c1538d481475b990580a5cd5ede74277282550c2834522ebd11eacfc6",
+              "state_tensors": 259,
+              "rng_resume": "sampler exact; stochastic DropPath stream not guaranteed"
+            },
+            "readback": {
+              "state_tensors_exactly_restored": 259,
+              "completed_steps": 1000,
+              "next_sample": 4000,
+              "checkpoint_sha256": "ba07078c1538d481475b990580a5cd5ede74277282550c2834522ebd11eacfc6"
+            },
+            "live": "636eb0804183b565c237439c5c977d91af400ab955de535ae8dfc003813078aa",
+            "ema": "8a186a5035a72a98d407eff45773534c1a4ba7f3308f3be2dc7a56209ab0618a"
+          }
+        },
+        "report_sha256": "bf75369831a0a169e623a608103e0b55f97dfe7d7334a901eb105bf3744297b7",
+        "log_sha256": "19067eab40996e5ed4743d3ef5ca386cf44bb1f5a7c938236930b7a8f79b15a6",
+        "boundary_audit": {
+          "501": {
+            "inherited": {
+              "learning_rate": 8.827315468806773e-06,
+              "ema": {
+                "tensors_checked": 8,
+                "max_abs_error_post_optimizer": 3.725290298461914e-09,
+                "max_abs_error_pre_optimizer": 2.384185791015625e-07
+              }
+            },
+            "added": {
+              "learning_rate": 8.827315468806773e-05,
+              "ema": {
+                "tensors_checked": 64,
+                "max_abs_error_post_optimizer": 0.0,
+                "max_abs_error_pre_optimizer": 8.535571396350861e-07
+              }
+            }
+          },
+          "1000": {
+            "inherited": {
+              "learning_rate": 6.003142971167108e-06,
+              "ema": {
+                "tensors_checked": 8,
+                "max_abs_error_post_optimizer": 3.725290298461914e-09,
+                "max_abs_error_pre_optimizer": 2.384185791015625e-07
+              }
+            },
+            "added": {
+              "learning_rate": 6.003143062116578e-05,
+              "ema": {
+                "tensors_checked": 64,
+                "max_abs_error_post_optimizer": 0.0,
+                "max_abs_error_pre_optimizer": 4.284083843231201e-07
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "archive_sha256": "a6d32eb3041e60394e917668a7eafb28e216129f270d4ef0c1ca695994f4a7f5",
+  "cloud_elapsed_seconds": 1057.0,
+  "historical_hourly_cny": 20.828,
+  "estimated_compute_cny": 6.115332222222222
+}

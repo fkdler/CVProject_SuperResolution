@@ -1,0 +1,117 @@
+{
+  "image": "0879",
+  "checkpoint_step": 32,
+  "weight_kind": "ema",
+  "scope": "padded Tensor input through complete backbone and reconstruction to FP32 host tensor",
+  "identity": {
+    "official_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+    "dataset_manifest_sha256": "d1992c960188f3ee0f9d6552438d1b8a51b9be6b26c22047c96cdee5f9c04642",
+    "holdout_manifest_sha256": "855cd59b5bd193b8e2299dd2d58883e79578f2f483e0cb33f66ef03112a85497",
+    "baseline_sha256": "c66e91b8ffdaf08f3c8d0cebb2c7a907d03830e81e9adf71e6847f12b00ab949",
+    "plan_sha256": "a07e99bbc9a3c791fd8770884631c925314919bab7957e9fb153609050d2a89c",
+    "source_sha256": {
+      "src/drct_ms/models/drct.py": "1e1cf88983931d508a74be36097caa283a04b45fa0983578311f6dd259a78428",
+      "src/drct_ms/models/fiper_reconstruction.py": "471ddd2f585cf8b251fd3c38c090b5f13d449477392733f76013d64d5a452e96",
+      "src/drct_ms/models/fiper_modulation.py": "10f3ee781fadafe8d40da366dabed6e66bf5aeb6f74a1d77233aac6ae62372bb",
+      "src/drct_ms/training.py": "6acfaa213295953756b9dac561f6e821436f35834ae7e65b2b9158a16c64441b",
+      "tools/study_fiper_modulation.py": "b770a8b1300110318740691d50107fb7a016089b553b068dbfe0ef6a6eafc876"
+    },
+    "architecture": {
+      "width": 64,
+      "heads": 4,
+      "window": 8,
+      "basis_channels": 16,
+      "frequencies": [
+        1,
+        16
+      ],
+      "chunk_rows": 64
+    },
+    "backend": "matmul_chunked",
+    "ema_decay": 0.99,
+    "schedule": {
+      "first_lr": {
+        "inherited": 1e-05,
+        "added": 0.0001
+      },
+      "end_fraction": 0.2,
+      "updates": 2000
+    },
+    "objective": "ground_truth_rgb_l1"
+  },
+  "arms": {
+    "official": {
+      "seconds": [
+        14.533863778691739,
+        4.254689588211477,
+        4.245738233905286,
+        4.2478584330528975
+      ],
+      "peak_bytes": [
+        {
+          "allocated": 5745044992,
+          "reserved": 8220835840
+        },
+        {
+          "allocated": 5931424256,
+          "reserved": 8220835840
+        },
+        {
+          "allocated": 5931424256,
+          "reserved": 8220835840
+        },
+        {
+          "allocated": 5931424256,
+          "reserved": 8220835840
+        }
+      ],
+      "prediction_sha256": [
+        "d82b715a99ae8ee0750c10dd09c5d9858ae363eae4d3320bd2fde3a16d7dfafd",
+        "d82b715a99ae8ee0750c10dd09c5d9858ae363eae4d3320bd2fde3a16d7dfafd",
+        "d82b715a99ae8ee0750c10dd09c5d9858ae363eae4d3320bd2fde3a16d7dfafd",
+        "d82b715a99ae8ee0750c10dd09c5d9858ae363eae4d3320bd2fde3a16d7dfafd"
+      ],
+      "weights": {
+        "inherited": "064a41e68e91106beef230e4353cf8fac4ecde60be02d172ac207822f275b2bd"
+      },
+      "warm_p50_seconds": 4.2478584330528975
+    },
+    "modulated": {
+      "seconds": [
+        5.9751787832938135,
+        5.090662979986519,
+        5.093294069170952,
+        5.098244772292674
+      ],
+      "peak_bytes": [
+        {
+          "allocated": 5928524288,
+          "reserved": 8220835840
+        },
+        {
+          "allocated": 5931424256,
+          "reserved": 8220835840
+        },
+        {
+          "allocated": 5931424256,
+          "reserved": 8220835840
+        },
+        {
+          "allocated": 5931424256,
+          "reserved": 8220835840
+        }
+      ],
+      "prediction_sha256": [
+        "d42ba579b72fea8bc42d4cd5d9d4143692b857c0e3e6bb0321b1d0755ecfa40c",
+        "d42ba579b72fea8bc42d4cd5d9d4143692b857c0e3e6bb0321b1d0755ecfa40c",
+        "d42ba579b72fea8bc42d4cd5d9d4143692b857c0e3e6bb0321b1d0755ecfa40c",
+        "d42ba579b72fea8bc42d4cd5d9d4143692b857c0e3e6bb0321b1d0755ecfa40c"
+      ],
+      "weights": {
+        "inherited": "665752ea6f7d30d81a09a61fc30d9cbd6d0d0b6ad8857d5d87326d6d1abea370",
+        "added": "97a1e52b26be9326c0eeac1bd730cf802c9a252bb1ddd745b57ff7f90fbab735"
+      },
+      "warm_p50_seconds": 5.093294069170952
+    }
+  }
+}
