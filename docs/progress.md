@@ -1,8 +1,12 @@
 # 开发进度
 
+## Stage5 第 25 轮整图几何自蒸馏
+
+- 已拟定离线四旋转／D4 教师测速、200 图 LR96 MSE 双臂探针和训后权重插值。按 DIV2K 归档图像尺寸估算，800 图单套 FP16 教师缓存约 12.46 GiB。首个执行边界为 24 图验收及 LR96 容量测量。[执行计划](stage5/25-full-image-distillation-plan.md)
+
 ## Stage5 第 24 轮 RGB MSE 收尾短筛
 
-- 单卡 910B3 的原版全网 L1／MSE 短筛已完成。两臂从第 8 步各恢复 3,667 个状态张量，总计配对 500 批、2,000 个裁块。第 500 步 MSE EMA 比 L1 EMA 低 0.000013 dB，比静态官方高 0.000601 dB、改善 4/8 图，未过预设门槛。MSE 实时权重比 L1 实时权重高 0.005212 dB、改善 6/8 图。续训、评测及审计用时 53 分 58 秒。[结果与归档](stage5/24-l2-finishing-probe.md#第-500-步结果) · [逐图证据](verification/stage5/24-l2-finishing-probe/comparison.csv)
+- 单卡 910B3 的原版全网 L1／MSE 短筛到第 500 步收尾，结束 LR64 真实 HR MSE 续训。两臂从第 8 步各恢复 3,667 个状态张量，总计配对 500 批、2,000 个裁块。MSE EMA 比 L1 EMA 低 0.000013 dB，比静态官方高 0.000601 dB、改善 4/8 图，未过预设门槛。MSE 实时权重比 L1 实时权重高 0.005212 dB、改善 6/8 图。续训、评测及审计用时 53 分 58 秒。[结果与归档](stage5/24-l2-finishing-probe.md#第-500-步结果) · [逐图证据](verification/stage5/24-l2-finishing-probe/comparison.csv)
 
 ## Stage5 FIPER Stage A 单卡训练性能
 
