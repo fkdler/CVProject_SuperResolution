@@ -1,0 +1,28 @@
+{
+  "verified": true,
+  "reused_images": 24,
+  "generated_images": 176,
+  "total_images": 200,
+  "new_forward_count": 704,
+  "new_bytes": 2953191808,
+  "total_bytes": 3357261760,
+  "dtype_counts_total": {
+    "float16": 200
+  },
+  "strata_counts_total": {
+    "1": 50,
+    "2": 50,
+    "3": 50,
+    "4": 50
+  },
+  "worst_fp16_psnr_abs_delta": 0.0008539702988912268,
+  "worst_fp16_rgb_rmse": 0.00013562399118066307,
+  "peak_allocated_bytes_new": 6230414848,
+  "active_wall_seconds": 2172.0,
+  "generation_invocation_seconds": 2137.4858366949484,
+  "started": "2026-12-10T00:31:31+08:00",
+  "finished": "2026-12-10T01:07:43+08:00",
+  "dataset_manifest_sha256": "d1992c960188f3ee0f9d6552438d1b8a51b9be6b26c22047c96cdee5f9c04642",
+  "official_ema_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+  "teacher_manifest_sha256": "121b7cffd0928b338e2f15357ff91054490be06fd90137ca3700e2f6e8a76f23"
+}

@@ -36,7 +36,7 @@ FIPER 从第 23 轮残差首筛延伸到直接重建和入口投影局部解冻�
 | [21 · 全量微调学习率对照](21-full-finetune-learning-rate.md) | 两组各 1,000 步，9 组整图评测通过配对审计 | [比较摘要](../verification/stage5/21-full-finetune-learning-rate/comparison.json) · [逐图对照](../verification/stage5/21-full-finetune-learning-rate/comparison.csv) |
 | [22 · RDG 组内局部特征混合](22-rdg-local-mix.md) | 三组各 256 步，空间组未通过配对初筛 | [统计](../verification/stage5/22-rdg-local-mix/comparison.json) · [逐图干预](../verification/stage5/22-rdg-local-mix/comparison.csv) |
 | [24 · RGB MSE 收尾短筛](24-l2-finishing-probe.md) | 两臂各 500 步，MSE EMA 未通过双对照门槛 | [汇总](../verification/stage5/24-l2-finishing-probe/comparison.json) · [逐图差值](../verification/stage5/24-l2-finishing-probe/comparison.csv) |
-| [25 · 整图几何自蒸馏](25-full-image-distillation-plan.md) | 完成 24 图四旋转与 LR96 容量、恢复验收 | [首片实测](25-full-image-distillation-plan.md#第一片实测2026-12-10) · [审计摘要](../verification/stage5/25-full-image-distillation/slice1-summary.json) |
+| [25 · 整图几何自蒸馏](25-full-image-distillation-plan.md) | 完成 LR96 容量、恢复验收和 200 图四旋转缓存 | [首片实测](25-full-image-distillation-plan.md#第一片实测2026-12-10) · [第二片审计](../verification/stage5/25-full-image-distillation/slice2-summary.json) |
 | [Set14 已有方案补测](set14-frozen-comparison.md) | 21 个固定条件均完成 14 张全图评测，历史单视角与 D4 逐图一致 | [汇总 JSON](../verification/stage5/set14-frozen-comparison/summary.json) · [逐图 CSV](../verification/stage5/set14-frozen-comparison/per_image.csv) |
 
 ## 共用基线与评测口径

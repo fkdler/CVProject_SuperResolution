@@ -36,4 +36,10 @@
 
 batch 2 在独立进程逐项恢复 3,667 个状态张量，第 5 步 LR、教师和真实 HR 的批次哈希与第 4 步保存的预期值一致。11 次更新各有 916 个有限梯度，三个检查点的 SHA-256 均复核。batch 4 证据覆盖三步，第三片仍以 batch 2 为默认。[容量审计](../verification/stage5/25-full-image-distillation/slice1-summary.json)
 
-第一片墙钟 13 分 09 秒，按历史同规格价约 ¥6.48。第二片尚需 176 图，按四档实测暖态均值估算约 35 分 28 秒、约 ¥17.47，启动与数据检查另计。第二片可从同一云端目录将 `--count` 提高到中间数量或 `200`，按校验结果复用首片。教师和检查点均留在 `/home/ma-user/work/stage5-25-full-image-r01`。本地小型原始归档为 `experiments/stage5-25-full-image-r01/slice1-records.tar.gz`，SHA-256 为 `c37a73dd8852c88d7d757a0abfeaa910a4ef1dcd8a1b81396c3e3e36dd71f417`。
+第一片墙钟 13 分 09 秒，按历史同规格价约 ¥6.48。首片四档实测暖态均值外推，补齐剩余 176 图约需 35 分 28 秒、约 ¥17.47，启动与数据检查另计。教师和检查点均留在 `/home/ma-user/work/stage5-25-full-image-r01`。本地小型原始归档为 `experiments/stage5-25-full-image-r01/slice1-records.tar.gz`，SHA-256 为 `c37a73dd8852c88d7d757a0abfeaa910a4ef1dcd8a1b81396c3e3e36dd71f417`。
+
+## 第二片实测（2026-12-10）
+
+同一 910B3 上以 `teacher --count 200` 从首片续跑。首片 24 张记录逐项一致，新生成 176 张，共 704 次整图前向。最终四个面积档各 50 张，200 张全部为 FP16，共 3.13 GiB。逐图核对了选样顺序、官方 EMA 与 LR 哈希、`4H×4W` 输出尺寸、dtype 和缓存文件 SHA-256。最大 FP16 RGB RMSE 为 `1.36e-4`，最大量化 PSNR 差为 `0.000854 dB`。[第二片审计](../verification/stage5/25-full-image-distillation/slice2-summary.json)
+
+北京时间 00:31:31 至 01:07:43，第二片生成工作流墙钟 36 分 12 秒，按历史参考价约 ¥17.83。200 图清单位于 `/home/ma-user/work/stage5-25-full-image-r01/teachers-200.json`，SHA-256 为 `121b7cffd0928b338e2f15357ff91054490be06fd90137ca3700e2f6e8a76f23`。本地 `experiments/stage5-25-full-image-r01/slice2-records.tar.gz` 保存原始清单和日志，SHA-256 为 `b3025f57d6142b589e4dbca2e9d522a5a1f7b75b4536f6877555ca991641bebb`。NPU 退出后空闲，第三片待启动。
