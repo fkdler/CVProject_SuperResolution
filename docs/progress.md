@@ -1,5 +1,9 @@
 # 开发进度
 
+## Stage5 第 24 轮 RGB MSE 收尾短筛
+
+- 从同一官方 EMA 开出原版全量微调的 RGB L1 和 RGB MSE 两臂。单卡 910B3 上各完成 8 步，32 个裁块逐项匹配，两臂每步 916 个梯度张量均有限，完整状态均已保存。当前短筛上限为每臂 500 步。[方案和实测](stage5/24-l2-finishing-probe.md) · [8 步审计](verification/stage5/24-l2-finishing-probe/pilot-audit.json)
+
 ## Stage5 FIPER Stage A 单卡训练性能
 
 - 已在正式续训入口启用单批预取和 LR64／HR256 整块训练的等价采样，验证配对恢复、首 18 步数值和回退路径。正式稳态 6.00 个共享裁块／秒。单卡性能专项收尾，后续训练沿用 batch 4、PYNATIVE FP32。[接入与短测](stage5/23-fiper-training-performance-followup.md#接入-stage-a)

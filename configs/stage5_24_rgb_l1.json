@@ -1,0 +1,20 @@
+{
+  "dataset_selection": "configs/div2k_stage6_formal_selection.json",
+  "total_steps": 500,
+  "training": {
+    "seed": 0,
+    "mode": "pynative",
+    "lr_patch_size": 64,
+    "batch_size": 4,
+    "learning_rate": 3e-06,
+    "betas": [0.9, 0.99],
+    "eps": 1e-08,
+    "weight_decay": 0.0,
+    "milestones": [],
+    "gamma": 0.5,
+    "ema_decay": 0.999,
+    "hflip": true,
+    "rotation": true,
+    "pixel_loss": "l1"
+  }
+}

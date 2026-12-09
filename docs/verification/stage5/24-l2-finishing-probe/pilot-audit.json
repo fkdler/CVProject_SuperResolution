@@ -1,0 +1,20 @@
+{
+  "pilot": {
+    "l1": {
+      "warm_wall_median_seconds": 2.518013322725892,
+      "warm_wall_mean_seconds": 2.518647765740752,
+      "training_wall_seconds": 188.30279945675284,
+      "training_allocator_peak_bytes": 22533809664,
+      "save_and_export_seconds": 2.65412553306669,
+      "restore_seconds": null
+    },
+    "mse": {
+      "warm_wall_median_seconds": 2.568796389736235,
+      "warm_wall_mean_seconds": 2.5636506718583405,
+      "training_wall_seconds": 68.34400424733758,
+      "training_allocator_peak_bytes": 22533809664,
+      "save_and_export_seconds": 2.8261215183883905,
+      "restore_seconds": null
+    }
+  }
+}

@@ -63,6 +63,11 @@ class MultiStepLR(LearningRateSchedule):
 class Trainer:
     def __init__(self, model, config):
         self.model, self.config = model, config
+        pixel_loss = config.get("pixel_loss", "l1")
+        if pixel_loss not in ("l1", "mse"):
+            raise ValueError("pixel_loss must be l1 or mse")
+        self.loss_key = "loss_l1" if pixel_loss == "l1" else "loss_mse"
+        reduction = ops.abs if pixel_loss == "l1" else ops.square
         self.schedule = MultiStepLR(config["learning_rate"], config["milestones"], config["gamma"])
         if config["weight_decay"] != 0.0:
             raise ValueError("The reference Adam adapter currently implements the released zero-weight-decay recipe")
@@ -74,7 +79,7 @@ class Trainer:
         self.step = 0
 
         def forward_loss(lr, hr):
-            return ops.mean(ops.abs(self.model(lr) - hr))
+            return ops.mean(reduction(self.model(lr) - hr))
 
         self.grad_fn = ms.value_and_grad(forward_loss, grad_position=None, weights=self.optimizer.parameters)
 
@@ -121,7 +126,7 @@ class Trainer:
             maximum = max(maximum, delta)
         if changed == 0:
             raise AssertionError("No parameters changed")
-        return {"step": self.step, "loss_l1": loss_value, "learning_rate": rate,
+        return {"step": self.step, self.loss_key: loss_value, "learning_rate": rate,
                 "all_gradients_finite": finite, "gradient_tensors": len(grads),
                 "changed_parameter_tensors": changed, "max_parameter_abs_update": maximum,
                 "audited_update_seconds": elapsed,

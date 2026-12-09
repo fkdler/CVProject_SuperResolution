@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "mindspore": "2.7.2",
+  "results": {
+    "default": {
+      "loss_key": "loss_l1",
+      "loss": 0.36666667461395264,
+      "gradient": 0.3333333432674408,
+      "expected_loss": 0.36666667461395264,
+      "expected_gradient": 0.3333333432674408
+    },
+    "l1": {
+      "loss_key": "loss_l1",
+      "loss": 0.36666667461395264,
+      "gradient": 0.3333333432674408,
+      "expected_loss": 0.36666667461395264,
+      "expected_gradient": 0.3333333432674408
+    },
+    "mse": {
+      "loss_key": "loss_mse",
+      "loss": 0.1783333122730255,
+      "gradient": 0.3999999761581421,
+      "expected_loss": 0.1783333271741867,
+      "expected_gradient": 0.3999999761581421
+    }
+  }
+}
