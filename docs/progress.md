@@ -2,7 +2,7 @@
 
 ## Stage5 第 24 轮 RGB MSE 收尾短筛
 
-- 从同一官方 EMA 开出原版全量微调的 RGB L1 和 RGB MSE 两臂。单卡 910B3 上各完成 8 步，32 个裁块逐项匹配，两臂每步 916 个梯度张量均有限，完整状态均已保存。当前短筛上限为每臂 500 步。[方案和实测](stage5/24-l2-finishing-probe.md) · [8 步审计](verification/stage5/24-l2-finishing-probe/pilot-audit.json)
+- 单卡 910B3 的原版全网 L1／MSE 短筛已完成。两臂从第 8 步各恢复 3,667 个状态张量，总计配对 500 批、2,000 个裁块。第 500 步 MSE EMA 比 L1 EMA 低 0.000013 dB，比静态官方高 0.000601 dB、改善 4/8 图，未过预设门槛。MSE 实时权重比 L1 实时权重高 0.005212 dB、改善 6/8 图。续训、评测及审计用时 53 分 58 秒。[结果与归档](stage5/24-l2-finishing-probe.md#第-500-步结果) · [逐图证据](verification/stage5/24-l2-finishing-probe/comparison.csv)
 
 ## Stage5 FIPER Stage A 单卡训练性能
 
