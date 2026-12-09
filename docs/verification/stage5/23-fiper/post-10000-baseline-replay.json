@@ -1,0 +1,85 @@
+{
+  "notebook": "notebook-f825",
+  "scope": "stage_1_full_image_baseline_replay",
+  "historical_exact": true,
+  "protocol": {
+    "channel": "BT.601 Y",
+    "crop_border_hr": 4,
+    "quantization": "uint8 before metrics"
+  },
+  "report_root": "/home/ma-user/work/fiper-bench-f825/post-10000-diagnostics-r01",
+  "rows": [
+    {
+      "id": "0892",
+      "lr_hw": [
+        321,
+        510
+      ],
+      "lr_padded_hw": [
+        336,
+        512
+      ],
+      "hr_original_hw": [
+        1284,
+        2040
+      ],
+      "hr_padded_hw": [
+        1344,
+        2048
+      ],
+      "lr_sha256": "e95aebc62748c232bfc5942ad506e5d2d31323b7d10cb977a10287065293ce0b",
+      "hr_sha256": "7fb05e491f00963e64b53a0f3f7a3d1af51f1434e7fd4898d4b84c479e1f66f9",
+      "report_sha256": "69c9056511f7a4c122c00596539b375ca820220097bd5317b556b55abd8f9856",
+      "official": {
+        "psnr": 34.40615475187321,
+        "ssim": 0.952727837806608,
+        "prediction_sha256": "a0a4f0720ceb7baa7d23a8e5763a43182ee53080c4c8b8803e929c5330dbe1da"
+      },
+      "factorized_ema": {
+        "psnr": 33.01912317569738,
+        "ssim": 0.9388917886256866,
+        "teacher_l1": 0.009523028500378207
+      },
+      "checkpoint_sha256": {
+        "head": "07d03f5edc2f8b435fe7a9a3ed31872cdfd9b1cedc017b0a2fa74601e98d4d05",
+        "projection": "82aab5d3e09f71e9d011c0068c1084f6e4cdcc7f96148cd3628db9fbd92604d2"
+      }
+    },
+    {
+      "id": "0879",
+      "lr_hw": [
+        468,
+        510
+      ],
+      "lr_padded_hw": [
+        480,
+        512
+      ],
+      "hr_original_hw": [
+        1872,
+        2040
+      ],
+      "hr_padded_hw": [
+        1920,
+        2048
+      ],
+      "lr_sha256": "b780839639a80e9a163ab82f8e9849b119f6d23dd971cce9383c0d870359e00f",
+      "hr_sha256": "ad5eb9637c891994c00f44358cf0a5238f642b8796b5cacaa8b59ba8bb51553a",
+      "report_sha256": "16b2c6d95d4e4d13e2c4c3ed42b68d526049157b4d5f646ee8037ac04c326561",
+      "official": {
+        "psnr": 29.59626780147235,
+        "ssim": 0.8992431291252495,
+        "prediction_sha256": "ecec5998aad1456797074cea0b31cad41b0aafc4edc98015d08f780a3dda337b"
+      },
+      "factorized_ema": {
+        "psnr": 29.42097072642654,
+        "ssim": 0.8930087711802267,
+        "teacher_l1": 0.0056200609576103466
+      },
+      "checkpoint_sha256": {
+        "head": "07d03f5edc2f8b435fe7a9a3ed31872cdfd9b1cedc017b0a2fa74601e98d4d05",
+        "projection": "82aab5d3e09f71e9d011c0068c1084f6e4cdcc7f96148cd3628db9fbd92604d2"
+      }
+    }
+  ]
+}
