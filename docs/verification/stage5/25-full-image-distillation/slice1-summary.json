@@ -1,0 +1,81 @@
+{
+  "teachers": {
+    "count": 24,
+    "forward_count": 96,
+    "bytes": 404069952,
+    "invocation_seconds": 320.3379238685593,
+    "file_dtypes": {
+      "float16": 24
+    },
+    "worst_fp16_rmse": 0.00013133463947334395,
+    "worst_fp16_psnr_abs_delta": 0.0001781616327463098,
+    "peak_allocated_bytes": 6230218240,
+    "warm_image_mean_seconds_by_area_quartile": [
+      10.405287712626158,
+      11.961142760701478,
+      12.023880180281898,
+      13.966315469704568
+    ],
+    "projected_warm_seconds": {
+      "176": 2127.6915494258205,
+      "200": 2417.831306165705,
+      "800": 9671.32522466282
+    },
+    "ids": [
+      "0656",
+      "0305",
+      "0430",
+      "0738",
+      "0105",
+      "0227",
+      "0630",
+      "0716",
+      "0017",
+      "0276",
+      "0530",
+      "0361",
+      "0352",
+      "0288",
+      "0671",
+      "0005",
+      "0182",
+      "0241",
+      "0691",
+      "0679",
+      "0175",
+      "0275",
+      "0440",
+      "0188"
+    ]
+  },
+  "batch4": "passed",
+  "capacity": {
+    "batch2/step004": {
+      "steady_step_seconds": 2.7083372585475445,
+      "peak_allocated_bytes": 25165308416,
+      "peak_reserved_bytes": 27841789952,
+      "wall_seconds": 173.12029158882797,
+      "resume": null
+    },
+    "batch2/step008": {
+      "steady_step_seconds": 2.7465738505125046,
+      "peak_allocated_bytes": 25165308416,
+      "peak_reserved_bytes": 27816624128,
+      "wall_seconds": 64.27473365049809,
+      "resume": {
+        "state_tensors_exactly_restored": 3667,
+        "completed_steps": 4,
+        "next_sample": 8,
+        "checkpoint_sha256": "aa6f635f48455c737e7ecaffe1b496b54c134ea195ab265d682695af89aae628"
+      }
+    },
+    "batch4/step003": {
+      "steady_step_seconds": 3.0781892389059067,
+      "peak_allocated_bytes": 49759545856,
+      "peak_reserved_bytes": 53720645632,
+      "wall_seconds": 58.205687552690506,
+      "resume": null
+    }
+  },
+  "elapsed_seconds": 789.284251
+}
