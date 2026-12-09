@@ -2,6 +2,12 @@
 
 Derived from ming053l/DRCT c0a8b51, MIT, Copyright (c) 2024 Chia-Ming Lee.
 See THIRD_PARTY_NOTICES.md. This implementation requires cloud validation.
+
+``learnable_scales`` (default False) enables the opt-in Direction-A variant: a
+learnable RDG residual gate, per-channel LayerScale on both residual branches and
+a per-head attention temperature. Every knob is initialised at the official
+value, so the variant reproduces the baseline output bit for bit before training.
+It is an improvement variant, not part of the faithful reproduction.
 """
 
 import math
@@ -47,7 +53,7 @@ class DropPath(nn.Cell):
 
 class WindowAttention(nn.Cell):
     def __init__(self, dim, window_size, num_heads, qkv_bias=True, qk_scale=None,
-                 attn_drop=0.0, proj_drop=0.0):
+                 attn_drop=0.0, proj_drop=0.0, learnable_temperature=False):
         super().__init__()
         if isinstance(window_size, (tuple, list)):
             if len(window_size) != 2 or window_size[0] != window_size[1]:
@@ -69,13 +75,20 @@ class WindowAttention(nn.Cell):
         self.proj = nn.Dense(dim, dim)
         self.proj_drop = nn.Dropout(p=proj_drop)
         self.softmax = nn.Softmax(axis=-1)
+        # Optional Direction-A knob. exp(0) == 1 exactly in float32, so enabling it
+        # reproduces the baseline output bit for bit until fine-tuning moves it.
+        self.temperature = (Parameter(ops.zeros((num_heads,), ms.float32), name="temperature")
+                            if learnable_temperature else None)
 
     def construct(self, x, mask=None):
         b, n, c = x.shape
         qkv = self.qkv(x).reshape((b, n, 3, self.num_heads, c // self.num_heads))
         qkv = ops.transpose(qkv, (2, 0, 3, 1, 4))
         q, k, v = qkv[0], qkv[1], qkv[2]
-        attention = ops.matmul(q * self.scale, ops.transpose(k, (0, 1, 3, 2)))
+        query = q * self.scale
+        if self.temperature is not None:
+            query = query * ops.exp(self.temperature).reshape((1, -1, 1, 1))
+        attention = ops.matmul(query, ops.transpose(k, (0, 1, 3, 2)))
         bias = ops.gather(self.relative_position_bias_table, self.relative_position_index.reshape((-1,)), 0)
         bias = ops.transpose(bias.reshape((n, n, self.num_heads)), (2, 0, 1))
         attention = attention + ops.expand_dims(bias, 0)
@@ -92,7 +105,7 @@ class WindowAttention(nn.Cell):
 class SwinTransformerBlock(nn.Cell):
     def __init__(self, dim, input_resolution, num_heads, window_size=16, shift_size=0,
                  mlp_ratio=2.0, qkv_bias=True, qk_scale=None, drop=0.0,
-                 attn_drop=0.0, drop_path=0.0):
+                 attn_drop=0.0, drop_path=0.0, layer_scale=False):
         super().__init__()
         self.dim = dim
         self.input_resolution = tuple(input_resolution)
@@ -106,10 +119,14 @@ class SwinTransformerBlock(nn.Cell):
         if not 0 <= self.shift_size < self.window_size:
             raise ValueError("shift must be in [0, window_size)")
         self.norm1 = nn.LayerNorm((dim,), epsilon=1e-5)
-        self.attn = WindowAttention(dim, self.window_size, num_heads, qkv_bias, qk_scale, attn_drop, drop)
+        self.attn = WindowAttention(dim, self.window_size, num_heads, qkv_bias, qk_scale, attn_drop, drop,
+                                    learnable_temperature=layer_scale)
         self.drop_path = DropPath(drop_path)
         self.norm2 = nn.LayerNorm((dim,), epsilon=1e-5)
         self.mlp = Mlp(dim, int(dim * mlp_ratio), drop=drop)
+        # LayerScale stays at 1.0, so enabling it is exactly the identity transform.
+        self.gamma1 = Parameter(ops.ones((dim,), ms.float32), name="gamma1") if layer_scale else None
+        self.gamma2 = Parameter(ops.ones((dim,), ms.float32), name="gamma2") if layer_scale else None
         self.attn_mask = None
         if self.shift_size:
             self.attn_mask = Tensor(shifted_window_mask(*self.input_resolution, self.window_size, self.shift_size))
@@ -145,14 +162,16 @@ class SwinTransformerBlock(nn.Cell):
         x = window_reverse(windows, self.window_size, h, w)
         if self.shift_size:
             x = cyclic_shift_bhwc(x, self.shift_size, self.shift_size)
-        x = shortcut + self.drop_path(x.reshape((b, h * w, c)))
-        return x + self.drop_path(self.mlp(self.norm2(x)))
+        branch = self.drop_path(x.reshape((b, h * w, c)))
+        x = shortcut + (branch * self.gamma1 if self.gamma1 is not None else branch)
+        branch = self.drop_path(self.mlp(self.norm2(x)))
+        return x + (branch * self.gamma2 if self.gamma2 is not None else branch)
 
 
 class RDG(nn.Cell):
     def __init__(self, dim, input_resolution, num_heads, window_size=16, mlp_ratio=2.0,
                  qkv_bias=True, qk_scale=None, drop=0.0, attn_drop=0.0, drop_path=0.0, gc=32,
-                 conv_backend="matmul"):
+                 conv_backend="matmul", learnable_scales=False):
         super().__init__()
         # Keep original names for strict checkpoint name/shape auditing.
         for i in range(5):
@@ -160,12 +179,16 @@ class RDG(nn.Cell):
             heads = num_heads if i == 0 else num_heads - channels % num_heads
             block = SwinTransformerBlock(
                 channels, input_resolution, heads, window_size, 0 if i % 2 == 0 else window_size // 2,
-                mlp_ratio if i < 3 else 1, qkv_bias, qk_scale, drop, attn_drop, drop_path)
+                mlp_ratio if i < 3 else 1, qkv_bias, qk_scale, drop, attn_drop, drop_path,
+                layer_scale=learnable_scales)
             setattr(self, f"swin{i + 1}", block)
             setattr(self, f"adjust{i + 1}", conv2d(channels, gc if i < 4 else dim, 1, conv_backend))
         self.lrelu = nn.LeakyReLU(alpha=0.2)
         self.pe = PatchEmbed(dim, patch_norm=False)
         self.pue = PatchUnEmbed()
+        # Direction-A residual gate, initialised to the official hard-coded 0.2.
+        self.alpha = (Parameter(ms.Tensor([0.2], ms.float32), name="alpha")
+                      if learnable_scales else None)
 
     def construct(self, x, x_size):
         x1 = self.pe(self.lrelu(self.adjust1(self.pue(self.swin1(x, x_size), x_size))))
@@ -173,7 +196,7 @@ class RDG(nn.Cell):
         x3 = self.pe(self.lrelu(self.adjust3(self.pue(self.swin3(ops.concat((x, x1, x2), -1), x_size), x_size))))
         x4 = self.pe(self.lrelu(self.adjust4(self.pue(self.swin4(ops.concat((x, x1, x2, x3), -1), x_size), x_size))))
         x5 = self.pe(self.adjust5(self.pue(self.swin5(ops.concat((x, x1, x2, x3, x4), -1), x_size), x_size)))
-        return x5 * 0.2 + x
+        return x5 * (self.alpha if self.alpha is not None else 0.2) + x
 
 
 class Upsample(nn.SequentialCell):
@@ -202,7 +225,7 @@ class DRCT(nn.Cell):
                  attn_drop_rate=0.0, drop_path_rate=0.1, ape=False, patch_norm=True,
                  upscale=4, img_range=1.0, upsampler="pixelshuffle", resi_connection="1conv",
                  compress_ratio=3, squeeze_factor=30, conv_scale=0.01, overlap_ratio=0.5,
-                 conv_backend="matmul"):
+                 conv_backend="matmul", learnable_scales=False):
         super().__init__()
         if patch_size != 1 or ape:
             raise ValueError("Official DRCT-L baseline requires patch_size=1 and ape=False")
@@ -220,6 +243,7 @@ class DRCT(nn.Cell):
         self.in_chans = in_chans
         self.img_range = float(img_range)
         self.conv_backend = conv_backend
+        self.learnable_scales = bool(learnable_scales)
         if self.img_range <= 0:
             raise ValueError("img_range must be positive")
         mean = (0.4488, 0.4371, 0.4040) if in_chans == 3 else (0.0,) * in_chans
@@ -233,7 +257,8 @@ class DRCT(nn.Cell):
         layers, offset = [], 0
         for depth, heads in zip(depths, num_heads):
             layers.append(RDG(embed_dim, self.img_size, heads, window_size, mlp_ratio, qkv_bias,
-                              qk_scale, drop_rate, attn_drop_rate, float(rates[offset]), gc, conv_backend))
+                              qk_scale, drop_rate, attn_drop_rate, float(rates[offset]), gc, conv_backend,
+                              learnable_scales=self.learnable_scales))
             offset += depth
         self.layers = nn.CellList(layers)
         self.norm = nn.LayerNorm((embed_dim,), epsilon=1e-5)

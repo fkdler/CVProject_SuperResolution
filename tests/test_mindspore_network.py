@@ -38,6 +38,45 @@ def test_full_large_parameter_shapes():
         assert len({b.drop_path.drop_prob for b in blocks}) == 1
 
 
+def test_direction_a_parameter_audit():
+    """The learnable-scale variant adds exactly the declared tensors and nothing else."""
+    baseline = json.loads((ROOT / "configs/drct_l_x4.json").read_text())["network_g"]
+    config = json.loads((ROOT / "configs/drct_l_x4_abl_a.json").read_text())["network_g"]
+    reference = set(DRCT(**baseline).parameters_dict())
+    net = DRCT(**config)
+    params = net.parameters_dict()
+    added = sorted(set(params) - reference)
+    assert len(added) == 192
+    assert sum(int(params[name].size) for name in added) == 29556
+    assert len(net.trainable_params()) == 1108
+    assert sum(int(p.size) for p in net.trainable_params()) == 27610275
+    assert sorted(n for n in added if n.endswith(".alpha")) == [f"layers.{i}.alpha" for i in range(12)]
+    assert all(n.endswith((".gamma1", ".gamma2", ".attn.temperature", ".alpha")) for n in added)
+
+
+def test_direction_a_initialisation_is_bitwise_identity():
+    """Every knob sits on the official value, so the variant must equal the baseline exactly."""
+    baseline_config = json.loads((ROOT / "configs/drct_l_x4.json").read_text())["network_g"]
+    variant_config = json.loads((ROOT / "configs/drct_l_x4_abl_a.json").read_text())["network_g"]
+    baseline, variant = DRCT(**baseline_config), DRCT(**variant_config)
+    variant_parameters = variant.parameters_dict()
+    for name, parameter in baseline.parameters_dict().items():
+        parameter.set_data(variant_parameters[name])
+    for name, parameter in variant_parameters.items():
+        value = parameter.asnumpy()
+        if name.endswith((".gamma1", ".gamma2")):
+            np.testing.assert_array_equal(value, np.ones_like(value))
+        elif name.endswith(".attn.temperature"):
+            np.testing.assert_array_equal(value, np.zeros_like(value))
+        elif name.endswith(".alpha"):
+            np.testing.assert_array_equal(value, np.asarray([0.2], dtype=np.float32))
+    baseline.set_train(False)
+    variant.set_train(False)
+    x = ms.Tensor(np.random.default_rng(7).random((1, 3, 32, 32), dtype=np.float32))
+    # Bitwise, not approximate: multiplying by 1.0 and exp(0) must not perturb a single bit.
+    np.testing.assert_array_equal(baseline(x).asnumpy(), variant(x).asnumpy())
+
+
 @pytest.mark.parametrize("shift", [0, 8])
 def test_changed_resolution_mask(shift):
     block = SwinTransformerBlock(180, (64, 64), 6, window_size=16, shift_size=shift)

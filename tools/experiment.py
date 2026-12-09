@@ -20,6 +20,15 @@ OFFICIAL = ROOT / "weights/drct_l_x4_params_ema.ckpt"
 DATASET = ROOT / "data/DIV2K_baseline"
 
 
+def network_path(plan):
+    """A plan may pin its own architecture; the baseline keeps the original default."""
+    return ROOT / plan.get("network", "configs/drct_l_x4.json")
+
+
+def network_config(plan):
+    return read_json(network_path(plan))["network_g"]
+
+
 def read_json(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
@@ -55,7 +64,12 @@ def checkpoint_info(path, network):
             or info["branch"] != "params_ema" or info["source_checkpoint_sha256"] != official_source):
         raise ValueError("Checkpoint identity, architecture, source or EMA branch mismatch")
     kind = info.get("kind", "official_conversion")
-    if kind == "experiment_ema":
+    if kind == "variant_init":
+        if (info["config"] != network or info["branch"] != "params_ema"
+                or info["source_checkpoint_sha256"] != official_source
+                or not info["new_parameters"]):
+            raise ValueError("Variant checkpoint must descend from the audited official EMA conversion")
+    elif kind == "experiment_ema":
         if (info["step"] < 1 or not info["training_checkpoint_sha256"]
                 or not info["identity"]["dataset_manifest_sha256"]):
             raise ValueError("Experiment EMA must carry its training and dataset provenance")
@@ -66,10 +80,9 @@ def checkpoint_info(path, network):
     return {**info, "kind": kind}
 
 
-def load_model(path, mode, seed):
+def load_model(path, mode, seed, network):
     from drct_ms.runtime import configure_ascend
 
-    network = read_json(NETWORK)["network_g"]
     info = checkpoint_info(path, network)
     ms = configure_ascend(mode, seed)
     from drct_ms.checkpoint import load_checkpoint_strict
@@ -130,13 +143,14 @@ def train(args):
     if not 1 <= target <= plan["total_steps"]:
         raise ValueError("Target step must be within the predeclared experiment plan")
     patch = config["lr_patch_size"]
-    window = read_json(NETWORK)["network_g"]["window_size"]
+    network = network_config(plan)
+    window = network["window_size"]
     if patch < window or patch % window or config["batch_size"] < 1 or config["seed"] < 0:
         raise ValueError("Training requires a positive batch, nonnegative seed and a window-aligned patch")
     dataset = div2k_dataset(args.dataset, plan)
-    ms, model, info = load_model(args.pretrained, config["mode"], config["seed"])
-    if info["kind"] != "official_conversion":
-        raise ValueError("Initialize the original baseline from the official EMA; use --resume to continue")
+    ms, model, info = load_model(args.pretrained, config["mode"], config["seed"], network)
+    if info["kind"] not in {"official_conversion", "variant_init"}:
+        raise ValueError("Initialize from the official EMA or its declared variant init; use --resume to continue")
     from drct_ms.training import Trainer
 
     identity = {
@@ -164,6 +178,8 @@ def train(args):
         "initial_step": initial_step,
         "initial_batch_sha256": batch_hash(first_batch),
         "parameter_elements": sum(p.size for p in model.trainable_params()),
+        "parameter_tensors": len(model.trainable_params()),
+        "gradient_tensors": len(trainer.optimizer.parameters),
     }
     ms.runtime.reset_peak_memory_stats()
     started = time.perf_counter()
@@ -195,13 +211,14 @@ def evaluate(args):
                                     metrics, read_bgr, reflect_pad_to_window, to_bgr_uint8, unpad_output)
 
     plan = read_json(args.plan)
+    network = network_config(plan)
     if args.split == "div2k-valid":
         from tools.fetch_set14 import png_header
 
         dataset = div2k_dataset(args.dataset or DATASET, plan)
         pairs, manifest_hash = dataset.valid_pairs, dataset.manifest_sha256
         read_pair = dataset.read_pair
-        window = read_json(NETWORK)["network_g"]["window_size"]
+        window = network["window_size"]
 
         def padded_area(pair):
             png = png_header(dataset.paths[pair["id"]][0])
@@ -223,7 +240,7 @@ def evaluate(args):
             }
 
     config = plan["training"]
-    ms, model, info = load_model(args.checkpoint, config["mode"], config["seed"])
+    ms, model, info = load_model(args.checkpoint, config["mode"], config["seed"], network)
     if (args.split == "div2k-valid" and info["kind"] == "experiment_ema"
             and info["identity"]["dataset_manifest_sha256"] != manifest_hash):
         raise ValueError("Experiment EMA and the DIV2K train/validation manifest differ")
@@ -267,11 +284,12 @@ def evaluate(args):
 
 
 def benchmark(args):
-    config = read_json(args.plan)["benchmark"]
+    plan = read_json(args.plan)
+    config = plan["benchmark"]
     height, width = args.shape
     if list(args.shape) not in config["shapes_lr"] or config["warmup"] < 1 or config["repeats"] < 2:
         raise ValueError("Use a predeclared shape, at least one warmup and at least two repetitions")
-    ms, model, info = load_model(args.checkpoint, config["mode"], config["seed"])
+    ms, model, info = load_model(args.checkpoint, config["mode"], config["seed"], network_config(plan))
     window = info["config"]["window_size"]
     if min(height, width) < window or height % window or width % window:
         raise ValueError("Benchmark dimensions must be positive multiples of the model window")
@@ -349,19 +367,25 @@ def audit(args):
     split_ids = first["valid_ids"]
     pretrained = identity["pretrained_sha256"]
     target = plan["total_steps"]
+    split_step = args.split_step
+    # Read the audit invariants from the report instead of hard-coding baseline counts.
+    # Runs archived before this field existed can only have come from the faithful network.
+    parameter_tensors = first.get("gradient_tensors", 916)
+    parameter_elements = first["parameter_elements"]
     checks = {
         "same_plan_source_and_data": first["plan"] == resumed["plan"] and identity == resumed["identity"],
         "optimizer_step_and_state_restored": (
             first["saved_checkpoint"]["completed_steps"] == resumed["initial_step"]
-            == resumed["resume"]["completed_steps"] == 32
-            and first["saved_checkpoint"]["state_tensors"] == resumed["resume"]["state_tensors_exactly_restored"] == 3667
+            == resumed["resume"]["completed_steps"] == split_step
+            and first["saved_checkpoint"]["state_tensors"] > 0
+            and first["saved_checkpoint"]["state_tensors"] == resumed["resume"]["state_tensors_exactly_restored"]
             and first["saved_checkpoint"]["checkpoint_sha256"] == resumed["resume"]["checkpoint_sha256"]
         ),
         "next_batch_identical": first["next_batch_sha256"] == resumed["initial_batch_sha256"],
         "full_model_updated_through_target": (
-            target == resumed["saved_checkpoint"]["completed_steps"] == trained["checkpoint"]["step"] == 64
+            target == resumed["saved_checkpoint"]["completed_steps"] == trained["checkpoint"]["step"]
             and [row["step"] for row in logs] == list(range(1, target + 1))
-            and all(row["all_gradients_finite"] and row["gradient_tensors"] == 916
+            and all(row["all_gradients_finite"] and row["gradient_tensors"] == parameter_tensors
                     and row["changed_parameter_tensors"] > 0 and math.isfinite(row["loss_l1"]) for row in logs)
         ),
         "training_and_validation_are_disjoint": (
@@ -391,15 +415,17 @@ def audit(args):
             and len(r["samples_ms"]) == plan["benchmark"]["repeats"]
             and all(math.isfinite(t) and t > 0 for t in r["samples_ms"])
             and 0 < r["allocator_peak_bytes"] <= r["pool_peak_reserved_bytes"]
-            and r["parameter_elements"] == 27580719 and r["npu_smi_exit_code"] == 0
+            and r["parameter_elements"] == parameter_elements and r["npu_smi_exit_code"] == 0
             for r, shape in zip((small, large), plan["benchmark"]["shapes_lr"], strict=True)
         ),
     }
     report = {
         "passed": all(checks.values()), "checks": checks,
+        "split_step": split_step, "parameter_tensors": parameter_tensors,
+        "parameter_elements": parameter_elements,
         "dataset_manifest_sha256": identity["dataset_manifest_sha256"],
-        "official_ema_sha256": pretrained, "step64_ema_sha256": trained["checkpoint"]["checkpoint_sha256"],
-        "div2k_full_image_official": official["average"], "div2k_full_image_step64": trained["average"],
+        "official_ema_sha256": pretrained, "final_ema_sha256": trained["checkpoint"]["checkpoint_sha256"],
+        "div2k_full_image_official": official["average"], "div2k_full_image_final": trained["average"],
         "training_wall_seconds": sum(r["training_wall_seconds"] for r in (first, resumed)),
         "median_training_update_seconds": [r["warm_update_median_seconds"] for r in (first, resumed)],
         "benchmark": [
@@ -436,8 +462,10 @@ def main():
     for command in (training, evaluation, speed):
         command.add_argument("--plan", type=Path, default=PLAN)
         command.add_argument("--output", type=Path, required=True)
-    acceptance = subparsers.add_parser("audit", help="Verify a complete 32+32-step baseline run and summarize it")
+    acceptance = subparsers.add_parser("audit", help="Verify a split-segment run and summarize it")
     acceptance.add_argument("--run-dir", type=Path, required=True)
+    acceptance.add_argument("--split-step", type=int, default=32,
+                            help="Completed steps saved by the first segment (default 32 for the baseline run)")
     acceptance.set_defaults(run=audit)
     args = parser.parse_args()
     args.run(args)

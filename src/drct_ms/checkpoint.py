@@ -112,3 +112,36 @@ def load_checkpoint_strict(net, checkpoint):
     missing_net, missing_ckpt = ms.load_param_into_net(net, state, strict_load=True)
     if missing_net or missing_ckpt:
         raise ValueError(f"Strict load failed: {missing_net}, {missing_ckpt}")
+
+
+def load_checkpoint_with_new_parameters(net, checkpoint, new_parameter_names):
+    """Load a checkpoint that intentionally omits a declared set of new parameters.
+
+    The missing names must match ``new_parameter_names`` exactly, so an accidental
+    omission is still an error; the new parameters keep their constructor values.
+    """
+    state = ms.load_checkpoint(str(checkpoint))
+    target = net.parameters_dict()
+    declared = sorted(new_parameter_names)
+    missing = sorted(set(target) - set(state))
+    extra = sorted(set(state) - set(target))
+    if extra:
+        raise ValueError(f"Checkpoint holds parameters the network does not define: {extra}")
+    if missing != declared:
+        raise ValueError("Undeclared parameter gap: "
+                         f"missing={sorted(set(missing) - set(declared))} "
+                         f"declared_but_present={sorted(set(declared) - set(missing))}")
+    for name, value in state.items():
+        parameter = target[name]
+        if value.shape != parameter.shape or value.dtype != parameter.dtype:
+            raise ValueError(f"Checkpoint shape/dtype mismatch: {name}")
+        if not np.isfinite(value.asnumpy()).all():
+            raise ValueError(f"Nonfinite checkpoint parameter: {name}")
+    ms.load_param_into_net(net, state, strict_load=False)
+    # Verify by value instead of trusting the loader's report, whose entry type
+    # differs between MindSpore releases; the new parameters keep their constructor values.
+    for name, value in state.items():
+        if not np.array_equal(target[name].asnumpy(), value.asnumpy()):
+            raise ValueError(f"Parameter was not restored exactly: {name}")
+    return {"restored_parameters": len(state), "new_parameters": len(declared),
+            "new_parameter_names": declared, "new_parameter_elements": sum(int(target[n].size) for n in declared)}

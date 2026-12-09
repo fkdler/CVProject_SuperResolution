@@ -9,6 +9,9 @@ import time
 
 from tools.cloud_guard import ROOT, require_cloud_workspace
 
+# Auditable full-network invariants: (parameter tensors, parameter elements).
+PARAMETER_AUDIT = {"faithful": (916, 27580719), "variant": (1108, 27610275)}
+
 
 def main():
     require_cloud_workspace()
@@ -16,6 +19,7 @@ def main():
     parser.add_argument("--config", type=Path, default=ROOT / "configs/train_smoke.json")
     parser.add_argument("--dataset", type=Path, default=ROOT / "data/DIV2K_smoke")
     parser.add_argument("--pretrained", type=Path, default=ROOT / "weights/drct_l_x4_params_ema.ckpt")
+    parser.add_argument("--network", type=Path, default=ROOT / "configs/drct_l_x4.json")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--resume", type=Path)
     parser.add_argument("--steps", type=int, default=2, help="Additional updates, max 20 across a smoke chain")
@@ -34,7 +38,8 @@ def main():
     from drct_ms.evaluation import file_sha256
     from drct_ms.training import Trainer
     from drct_ms.training_data import PairedDIV2K
-    model_config = json.loads((ROOT / "configs/drct_l_x4.json").read_text(encoding="utf-8"))["network_g"]
+    network = args.network if args.network.is_absolute() else ROOT / args.network
+    model_config = json.loads(network.read_text(encoding="utf-8"))["network_g"]
     pretrained_hash = file_sha256(args.pretrained)
     provenance = json.loads(args.pretrained.with_suffix(".json").read_text(encoding="utf-8"))
     if (pretrained_hash != provenance["checkpoint_sha256"] or provenance["branch"] != "params_ema"
@@ -48,14 +53,15 @@ def main():
                 "source_sha256": {str(p.relative_to(ROOT)): file_sha256(p) for p in sorted((ROOT / "src/drct_ms").rglob("*.py"))}}
     model = DRCT(**model_config, conv_backend="matmul")
     load_checkpoint_strict(model, args.pretrained)
-    if len(model.trainable_params()) != 916 or sum(p.size for p in model.trainable_params()) != 27580719:
-        raise AssertionError("Full DRCT-L parameter audit failed")
+    expected = PARAMETER_AUDIT["variant" if model_config.get("learnable_scales") else "faithful"]
+    if (len(model.trainable_params()), sum(p.size for p in model.trainable_params())) != expected:
+        raise AssertionError(f"Full DRCT-L parameter audit failed: expected {expected}")
     trainer = Trainer(model, config)
     report = {"purpose": config["purpose"], "environment": {"mindspore": ms.__version__, "python": platform.python_version(),
               "machine": platform.machine(), "mode": config["mode"], "device": "Ascend", "precision": "FP32 / HF32 off"},
               "config": config, "identity": identity, "train_ids": [p["id"] for p in train.pairs],
               "valid_ids": [p["id"] for p in valid.pairs], "modcrop_hr": train.modcrops + valid.modcrops,
-              "updates": [], "parameter_tensors": 916, "parameter_elements": 27580719,
+              "updates": [], "parameter_tensors": expected[0], "parameter_elements": expected[1],
               "rng_resume": "deterministic data position; stochastic DropPath stream is not guaranteed across process restarts"}
     if args.resume:
         report["restore"] = trainer.restore(args.resume, identity)
