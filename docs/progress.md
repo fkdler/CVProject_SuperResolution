@@ -1,16 +1,16 @@
 # 开发进度
 
-## Stage5 第 26–27 轮权重冲刺计划
+## Stage5 第 26 轮 LSDIR 样本外精修
 
-- 第 26 轮第三片完成 LR96 batch 4 双臂各 256+256 步、历史八图中间评测及末点 WiSE-FT 六档扫描。两臂各恢复 3,667 个状态张量，第 257 步输入及 409 个共享锚点哈希均通过。两臂最佳 α 均为 1.0，B 相对官权 +0.00618 dB、改善 7/8，相对 A +0.00159 dB、改善 3/8，去掉 0892 后相对 A 为 −0.00094 dB。按判据收尾于第 512 步，NPU 已空闲。[末点实测](stage5/26-lsdir-out-of-sample-plan.md#第-512-步末点评测) · [逐图结果](verification/stage5/26-lsdir-out-of-sample/step512-per-image.csv)
+- 第 26 轮第三片完成 LR96 batch 4 双臂各 256+256 步、历史八图中间评测及末点 WiSE-FT 六档扫描。两臂各恢复 3,667 个状态张量，第 257 步输入及 409 个共享锚点哈希均通过。两臂最佳 α 均为 1.0，B 相对官权 +0.00618 dB、改善 7/8，相对 A +0.00159 dB、改善 3/8，去掉 0892 后相对 A 为 −0.00094 dB。按判据收尾于第 512 步，NPU 已空闲，Stage5 权重微调就此收官（原第 27 轮计划已取消并删除）。[末点实测](stage5/26-lsdir-out-of-sample-plan.md#第-512-步末点评测) · [逐图结果](verification/stage5/26-lsdir-out-of-sample/step512-per-image.csv)
 
-- 第 26 轮第二片已完成，复用首片 200 对并新增 1,000 对，四个面积档各 300 对，逐文件回读核对 3,600 个 HR、LR 与索引文件。140,940 个候选块中保留 105,940 个。用时 6 分 19 秒，NPU 退出后空闲。全量清单由第 26、27 轮共用。[第二片实测](stage5/26-lsdir-out-of-sample-plan.md#第二片实测)
+- 第 26 轮第二片已完成，复用首片 200 对并新增 1,000 对，四个面积档各 300 对，逐文件回读核对 3,600 个 HR、LR 与索引文件。140,940 个候选块中保留 105,940 个。用时 6 分 19 秒，NPU 退出后空闲。[第二片实测](stage5/26-lsdir-out-of-sample-plan.md#第二片实测)
 
 - 第 26 轮首片已完成。复现了官方 DIV2K 的轴间 uint8 量化，16 张 LR 共 8,633,790 个通道码值逐值通过。首批 200 张 LSDIR 配对共保留 17,122 个高频块。64 对 64 的官方 EMA 诊断中，LSDIR／DIV2K 平均 Y-MSE 为 192.04／111.29。LR96 batch 2 和 4 均完成 4+4 步及 3,667 个状态张量的跨进程核对，分配峰值分别为 23.44／46.34 GiB。通过门控的首片重跑用时 13 分 44 秒。[首片实测](stage5/26-lsdir-out-of-sample-plan.md#第一片配对与残差实测) · [首片汇总](verification/stage5/26-lsdir-out-of-sample/slice1-summary.json)
 
 - 第 26 轮本地流式核验覆盖官方首分片 5,000 张 PNG，与 DIV2K 800 对训练、100 对验证和 Set14 14 对共 1,828 个文件的 SHA-256 零重叠。四个面积档各选 300 张，瘦身包 2,392,248,320 字节，逐图回读与云端上传后的 SHA-256 均通过核验。[首片准备与启动命令](stage5/26-lsdir-out-of-sample-plan.md#首片准备记录2026-12-10)
 
-- 第 26 轮引入 LSDIR 配合双三次退化对齐、高频难块采样、LR96 大视野 MSE 与 WiSE-FT。第 27 轮计划复用这一缓存，在 DRCT-L 内引入参数量为主模型 `1.08%` 的 `CAB` 局部卷积通道注意力，以两阶段 MSE 配合等参 `1×1` 对照。[第 26 轮计划](stage5/26-lsdir-out-of-sample-plan.md) · [第 27 轮计划](stage5/27-two-stage-cab-injection-plan.md)
+- 第 26 轮引入 LSDIR 配合双三次退化对齐、高频难块采样、LR96 大视野 MSE 与 WiSE-FT。[第 26 轮记录](stage5/26-lsdir-out-of-sample-plan.md)
 
 ## Stage5 第 25 轮整图几何自蒸馏
 
