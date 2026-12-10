@@ -14,15 +14,15 @@ DRCT 原作者团队在 NTIRE 2024 超分竞赛方案（[官方源码分析 §6]
 ## 数据来源、退化核对齐与采样规范
 
 1. **样本外图像子集固定**：
-   - 从 `LSDIR` 官方发布训练集中读取原始无损 HR PNG，无需拉取全量 84,991 图；按确定性哈希 `SHA256("stage5-26-v1/" + 相对路径)` 排序截取前 **1,200 张**（要求最小边 `≥ 512` HR 像素，以便支持 `LR96 / HR384` 大视野裁块）。
-   - 数据仅存于云端持久卷 `/home/ma-user/work` 下，不进入 Git；生成清单记录每张 HR/LR 的尺寸与 SHA-256，并与 `DIV2K`、`Set14`、`Set5`、`BSD100`、`Urban100` 做哈希比对确保零重叠。
+   - 从官方首分片读取原始 HR PNG，校验 PNG 结构与分块 CRC，滤除最小边小于 512 HR 像素的图像并按文件 SHA-256 去重。按 `file_size / (H × W)` 去掉最低 30%，将剩余图片按面积等分四档，每档按 `SHA256("stage5-26-v1/" + 文件名)` 取 300 张。四档交替排列，首批 200 张与诊断的 64 张均各档等额。
+   - 本地数据目录保留原分片及按字节原样打包的 HR 子集。配对 LR 与梯度索引在云端持久卷 `/home/ma-user/work` 生成。清单记录每张 HR/LR 的尺寸与 SHA-256。本地打包覆盖 DIV2K 训练 800 对、验证 100 对和 Set14 共 14 对。Set5、BSD100、Urban100 的哈希比对随对应数据集准备完成后补齐。
 2. **MATLAB 兼容抗混叠 `bicubic ×4` 退化严格对齐（关键约束）**：
    - 经典超分评测对下采样核高度敏感，**严禁使用 OpenCV 默认 `cv2.resize`**。
-   - 统一先对 HR 做 4 倍数取模裁剪（`modcrop 4`），再用本项目第 04 轮已核验对齐（与固定版 BasicSR `imresize(..., 0.25, antialiasing=True)` 最大绝对误差 `≤ 1.19e-7`）的 **`BicubicX4.downsample`（[back_projection.py](../../src/drct_ms/back_projection.py)）** 在云端计算浮点 LR，随后执行标准 8-bit 图像落盘量化：`clamp(0, 1) → ×255 → round → uint8` 保存为 PNG。
-   - 入训前先抽取 16 张官方 `DIV2K` 训练 HR 图走同一生成函数，与官方发布的 `DIV2K_train_LR_bicubic/X4` 逐像素核对（要求平均绝对码值差接近零，排除半像素中心、通道顺序或量化舍入偏差）。
+   - 先对 HR 做 `modcrop 4`，再用第 04 轮验证过的 [`BicubicX4.downsample`](../../src/drct_ms/back_projection.py) 计算浮点 LR。量化采用 `clamp(0, 1) → ×255 → round-half-up → uint8`。距离半码值不超过 `1/1024` 时，用同一组系数的定点累加确定舍入方向，另记精确平局和修正计数。
+   - 先对面积四档各 4 张官方 DIV2K 训练图运行同一生成函数，与官方 `DIV2K_train_LR_bicubic/X4` 逐码值比较。16 图全部一致后才开始 LSDIR 配对准备。
 3. **高频难块优先采样（Hard-Patch Mining）与分布锚点**：
    - 对每张配对训练图按 16 LR 像素步长预扫描合法 `LR96 / HR384` 窗口，计算中心 `HR256` 在 BT.601 Y 通道上的一阶梯度均方能量 $E_p = \text{mean}(|\nabla_x Y|^2 + |\nabla_y Y|^2)$，写入离线轻量索引 JSON。
-   - 剔除每图或全局能量最低的 25% 平坦背景块（纯天空、散焦纯色背景），其余候选块按权重 $w_p \propto \sqrt{E_p + 10^{-6}}$ 确定性抽样，使有限训练步聚焦于高频边缘与重复纹理。
+   - 每图去掉能量最低的 25% 候选块（向下取整），保留 LR 左上坐标、能量与权重 $w_p \propto \sqrt{E_p + 10^{-6}}$。采样时按权重确定性抽样。
    - 默认采用 **`80% LSDIR 高频块 + 20% DIV2K 训练锚点块`** 混合批次，兼顾新增样本外高频信息与原分布稳定性。
 
 ---
@@ -37,6 +37,32 @@ DRCT 原作者团队在 NTIRE 2024 超分竞赛方案（[官方源码分析 §6]
 | **第二片**<br>补齐 1,200 图缓存 | 断点续跑将 `LSDIR` 配对 HR/LR 与高频块索引扩展至 **1,200 张**，逐图原子落盘并复核 SHA-256 清单 | 约 15–25 分钟<br>约 ¥7.5–12 | 1,200 图完整配对缓存与能量分布摘要 |
 | **第三片**<br>512 步配对微调与 WiSE-FT 扫描 | 固定官方 EMA 起点、`LR96`（中心 `HR256` 监督）、`RGB MSE`、`ReferenceAdam`、学习率 `3e-6 → 6e-7` 余弦退火、关闭 DropPath、`EMA 0.99`：<br>• **臂 A（样本内对照）**：仅从 `DIV2K 800` 采 512 步；<br>• **臂 B（样本外主候选）**：从 `80% LSDIR 高频块 + 20% DIV2K` 采同批数 512 步（256 步存档）；<br>• 训后对两臂实时权重扫描 `α ∈ {0, 0.2, 0.4, 0.6, 0.8, 1.0}` WiSE-FT 插值，评测历史 DIV2K 8 图 | 约 30–38 分钟（若超 35 分钟则按 256+256 拆两小片）<br>约 ¥15–19 | 历史八图逐图差值表（`B−官方`、`B−A`、各 `α` 曲线） |
 | **第四片**<br>（达标才开启）<br>扩训与多基准解封 | 若臂 B 达标：按需续至 1,024–1,500 步锁定唯一 `(权重, α*)`，一次性解封 **24 张 DIV2K 预留图**，并在固定协议下评测 **Set14、Set5、BSD100、Urban100** 单次前向（样本外结构增强另立 [第 27 轮计划](27-two-stage-cab-injection-plan.md) 独立对照） | 按首片实测单价现算 | 24 预留图独立确认报告与四大标准测试集单次前向成绩单 |
+
+## 首片准备记录（2026-12-10）
+
+标准库脚本 [`pack_lsdir_stage5_26.py`](../../tools/pack_lsdir_stage5_26.py) 流式扫描了 5,000 张 PNG。全部通过 IHDR、分块边界、CRC 与最小边检查。对 1,828 个参考 PNG 做文件级 SHA-256 比对，命中 0 张，分片内部重复 0 张。去掉 1,500 张低信息量图后，四档各选 300 张。重新读回 tar 核验了所有入选图的原始字节哈希。入选图均为 8-bit RGB PNG，最小边 540 像素。PNG 压缩数据未做像素解码。
+
+| 本地文件 | 字节数 |
+|---|---:|
+| `data/LSDIR_raw/shard-00.tar.gz` | 8,979,223,633 |
+| `data/LSDIR_raw/lsdir-1200-hr.tar` | 2,392,248,320 |
+| 首批 200 张原始 HR PNG 合计 | 389,860,677 |
+
+瘦身包 SHA-256 为 `834ab4cd2141dfaa6c838af18c95c8e7ec69300af06871854595a2206c2d186a`。tar 内附完整清单，本地另有同名 `.manifest.json` 与 `.tar.sha256` 文件。上传后，首片工作目录还需约 4.4 GiB 可用空间，其中 4 GiB 用于四份短测状态、配对缓存及临时文件。若一并计算上传文件，按 7 GiB 可用空间准备。DIV2K 数据与官权沿用现有云端归档。
+
+Notebook 获准启动后，确认预置 MindSpore 环境、CANN、NPU 显存和上述文件路径，再从最新项目根目录启动。下列 `--device-memory-gib 64` 对应 64 GiB Notebook，实际 32 GiB 设备传 `32`。
+
+```bash
+source /usr/local/Ascend/ascend-toolkit/set_env.sh
+/home/ma-user/anaconda3/envs/MindSpore/bin/python -u -m tools.run_stage5_26_first_slice \
+  --run /home/ma-user/work/stage5-26-lsdir-r01 \
+  --div2k /home/ma-user/work/stage5-l2-probe-r01/div2k \
+  --archive /home/ma-user/work/lsdir-1200-hr.tar \
+  --archive-sha256 834ab4cd2141dfaa6c838af18c95c8e7ec69300af06871854595a2206c2d186a \
+  --device-memory-gib 64
+```
+
+入口依次汇总 `bicubic-16.json`、`pairs-200.json`、`residual-64-vs-64.json` 和 `slice1-summary.json`。残差诊断对两组各取 64 张，每张推理四次，只在中心裁块上计算量化 BT.601 Y 误差。窗口边界取 LR16 网格两侧各 4 HR 像素，指标统一裁 4。容量短测采用中心 HR256 RGB MSE，每五个裁块安排四个 LSDIR 高频块和一个 DIV2K 锚点，分别在 batch 2 与显存估算允许的 batch 4 上做 4+4 步。跨进程恢复检查 3,667 个状态张量并比对第 5 步输入哈希。当前本地打包和静态检查已通过，首片云端结果待实测。
 
 ---
 
