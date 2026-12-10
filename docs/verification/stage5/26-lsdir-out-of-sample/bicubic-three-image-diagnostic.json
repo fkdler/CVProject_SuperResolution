@@ -1,0 +1,181 @@
+[
+  {
+    "id": "0579",
+    "shape": [
+      288,
+      510,
+      3
+    ],
+    "ascend_vs_exact_kernel": {
+      "different": 0,
+      "max_abs": 0,
+      "mean_abs": 0.0,
+      "signed_counts": {
+        "0": 440640
+      },
+      "interior_different": 0
+    },
+    "exact_kernel_vs_official": {
+      "different": 48912,
+      "max_abs": 6,
+      "mean_abs": 0.11424064996368918,
+      "signed_counts": {
+        "-2": 5,
+        "-1": 22388,
+        "0": 391728,
+        "1": 25542,
+        "2": 664,
+        "3": 213,
+        "4": 69,
+        "5": 30,
+        "6": 1
+      },
+      "interior_different": 47420
+    },
+    "ascend_vs_official": {
+      "different": 48912,
+      "max_abs": 6,
+      "mean_abs": 0.11424064996368918,
+      "signed_counts": {
+        "-2": 5,
+        "-1": 22388,
+        "0": 391728,
+        "1": 25542,
+        "2": 664,
+        "3": 213,
+        "4": 69,
+        "5": 30,
+        "6": 1
+      },
+      "interior_different": 47420
+    },
+    "intermediate_uint8_vs_official": {
+      "different": 0,
+      "max_abs": 0,
+      "mean_abs": 0.0,
+      "signed_counts": {
+        "0": 440640
+      },
+      "interior_different": 0
+    },
+    "quantization": {
+      "near_half_codes": 857,
+      "exact_ties": 0,
+      "rounding_changes": 1
+    }
+  },
+  {
+    "id": "0378",
+    "shape": [
+      384,
+      510,
+      3
+    ],
+    "ascend_vs_exact_kernel": {
+      "different": 0,
+      "max_abs": 0,
+      "mean_abs": 0.0,
+      "signed_counts": {
+        "0": 587520
+      },
+      "interior_different": 0
+    },
+    "exact_kernel_vs_official": {
+      "different": 61650,
+      "max_abs": 1,
+      "mean_abs": 0.10493259803921569,
+      "signed_counts": {
+        "-1": 30563,
+        "0": 525870,
+        "1": 31087
+      },
+      "interior_different": 59983
+    },
+    "ascend_vs_official": {
+      "different": 61650,
+      "max_abs": 1,
+      "mean_abs": 0.10493259803921569,
+      "signed_counts": {
+        "-1": 30563,
+        "0": 525870,
+        "1": 31087
+      },
+      "interior_different": 59983
+    },
+    "intermediate_uint8_vs_official": {
+      "different": 0,
+      "max_abs": 0,
+      "mean_abs": 0.0,
+      "signed_counts": {
+        "0": 587520
+      },
+      "interior_different": 0
+    },
+    "quantization": {
+      "near_half_codes": 1156,
+      "exact_ties": 0,
+      "rounding_changes": 3
+    }
+  },
+  {
+    "id": "0028",
+    "shape": [
+      498,
+      510,
+      3
+    ],
+    "ascend_vs_exact_kernel": {
+      "different": 0,
+      "max_abs": 0,
+      "mean_abs": 0.0,
+      "signed_counts": {
+        "0": 761940
+      },
+      "interior_different": 0
+    },
+    "exact_kernel_vs_official": {
+      "different": 79734,
+      "max_abs": 4,
+      "mean_abs": 0.10466834658897026,
+      "signed_counts": {
+        "-2": 8,
+        "-1": 39892,
+        "0": 682206,
+        "1": 39828,
+        "2": 4,
+        "3": 1,
+        "4": 1
+      },
+      "interior_different": 77781
+    },
+    "ascend_vs_official": {
+      "different": 79734,
+      "max_abs": 4,
+      "mean_abs": 0.10466834658897026,
+      "signed_counts": {
+        "-2": 8,
+        "-1": 39892,
+        "0": 682206,
+        "1": 39828,
+        "2": 4,
+        "3": 1,
+        "4": 1
+      },
+      "interior_different": 77781
+    },
+    "intermediate_uint8_vs_official": {
+      "different": 0,
+      "max_abs": 0,
+      "mean_abs": 0.0,
+      "signed_counts": {
+        "0": 761940
+      },
+      "interior_different": 0
+    },
+    "quantization": {
+      "near_half_codes": 1466,
+      "exact_ties": 0,
+      "rounding_changes": 4
+    }
+  }
+]

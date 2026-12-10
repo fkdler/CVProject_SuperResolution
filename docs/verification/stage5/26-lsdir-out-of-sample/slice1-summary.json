@@ -1,0 +1,460 @@
+{
+  "status": "completed",
+  "source_sha256": {
+    "run_stage5_26_first_slice.py": "a8bebad26aaa040f5ccdd0fae6c43379a7d75137a2902a34876efbc3baceef97",
+    "stage5_26_lsdir_data.py": "c55a468559dc23155eb4b18ad8f937b0b5e0ce5ed14d1139ae28dcd59abab73a",
+    "stage5_26_lsdir_probe.py": "d8a05def9f592c97938e1d219949d0c570a134b688b1def604a4c87c77784576",
+    "pack_lsdir_stage5_26.py": "b0d16de6a16d20cd31ff303117a0af1598f7003f4e6f53b279f0e4caa940b119"
+  },
+  "device_memory_gib": 64,
+  "data": {
+    "bicubic_bit_exact": true,
+    "pairs": 200,
+    "scanned_patches": 22780,
+    "retained_patches": 17122
+  },
+  "residual": {
+    "summary": {
+      "DIV2K_train": {
+        "y_mse": {
+          "count": 64,
+          "mean": 111.29267350413818,
+          "median": 48.67546000020353
+        },
+        "boundary_y_mse": {
+          "count": 64,
+          "mean": 115.17958721274123,
+          "median": 47.744438806017186
+        },
+        "inner_y_mse": {
+          "count": 64,
+          "mean": 110.41514324084386,
+          "median": 48.8856522851155
+        },
+        "boundary_over_inner": {
+          "count": 64,
+          "mean": 0.9778343238878069,
+          "median": 0.9551799319802408
+        },
+        "four_rotation_gain_db": {
+          "count": 64,
+          "mean": 0.06982809148340123,
+          "median": 0.03233889321198532
+        }
+      },
+      "LSDIR": {
+        "y_mse": {
+          "count": 64,
+          "mean": 192.0406086163546,
+          "median": 144.7945730508368
+        },
+        "boundary_y_mse": {
+          "count": 64,
+          "mean": 188.8022672385742,
+          "median": 140.15336555477114
+        },
+        "inner_y_mse": {
+          "count": 64,
+          "mean": 192.77171374883818,
+          "median": 149.4467910692037
+        },
+        "boundary_over_inner": {
+          "count": 64,
+          "mean": 0.9666377367872137,
+          "median": 0.9701457301079328
+        },
+        "four_rotation_gain_db": {
+          "count": 64,
+          "mean": 0.06192158430817178,
+          "median": 0.033367401740474735
+        }
+      }
+    },
+    "lsdir_minus_div2k_mean_y_mse": 80.74793511221642,
+    "lsdir_mean_y_mse_higher": true
+  },
+  "capacity": {
+    "batch2-step4": {
+      "steady_step_seconds": 2.34308940730989,
+      "peak_allocated_bytes": 25165308416,
+      "peak_reserved_bytes": 27841789952,
+      "resume": null,
+      "checkpoint": {
+        "format": 1,
+        "completed_steps": 4,
+        "next_sample": 8,
+        "config": {
+          "mode": "pynative",
+          "seed": 0,
+          "lr_patch_size": 96,
+          "batch_size": 2,
+          "learning_rate": 3e-06,
+          "milestones": [],
+          "gamma": 0.5,
+          "betas": [
+            0.9,
+            0.99
+          ],
+          "eps": 1e-08,
+          "weight_decay": 0.0,
+          "ema_decay": 0.99,
+          "pixel_loss": "mse"
+        },
+        "identity": {
+          "div2k_manifest_sha256": "d1992c960188f3ee0f9d6552438d1b8a51b9be6b26c22047c96cdee5f9c04642",
+          "lsdir_pairs_sha256": "0bb0c0afddc808d8a14e1f1912b0c5b7abffc9f740704594fc1b3588cfe4fc7c",
+          "source_sha256": {
+            "src/drct_ms/__init__.py": "0e834a505f961e124c5b25b0cebee59e819037fa768e7e9f34794272cd5e7c55",
+            "src/drct_ms/back_projection.py": "18592cc5fdb2dbd017f7cc5e659c23ba7f8dd0f2063f0d41d000d8a8bf6ef496",
+            "src/drct_ms/checkpoint.py": "836f100cdd951bb8fd598e17017de3135161c48d09ebb401e27ffb6cfcd46416",
+            "src/drct_ms/evaluation.py": "6978b749cdd02df9e7c18fbb1626bac0ffa0c6124b23c30dc9994decc8854944",
+            "src/drct_ms/models/__init__.py": "81c3d471a5dbf0bf3ff2bf1a5f647c5389e226016a563f156aba31f44a20c125",
+            "src/drct_ms/models/convolution.py": "56ecc9b382e5c9f1b2a9b74d6e15f4f8625ba4a8639d6af72ade53b0b192f7fb",
+            "src/drct_ms/models/detail_residual.py": "e394698a9591349925ed023d3ec32b04440d024422a9c4039bcd306b63f8e249",
+            "src/drct_ms/models/drct.py": "1e1cf88983931d508a74be36097caa283a04b45fa0983578311f6dd259a78428",
+            "src/drct_ms/models/feature_adapter.py": "2f8064680286a65d51d2b7598fa666c54c627d17efd18c99cbfd477251b2c703",
+            "src/drct_ms/models/fiper.py": "04da19e4b0e0cadff5bde608a8b64446d1353cf5c151504ac9cfad58d717cdc0",
+            "src/drct_ms/models/fiper_modulation.py": "10f3ee781fadafe8d40da366dabed6e66bf5aeb6f74a1d77233aac6ae62372bb",
+            "src/drct_ms/models/fiper_reconstruction.py": "471ddd2f585cf8b251fd3c38c090b5f13d449477392733f76013d64d5a452e96",
+            "src/drct_ms/models/fiper_training.py": "3b30d46453095ee16a4f2eaaa4bc337e7d6f45b2b6119aeded3c8deaeda9c7ac",
+            "src/drct_ms/models/geometry.py": "6da312794ca75c657d0d88636add860d4f2249936ca841a64c94214e1e9c13ba",
+            "src/drct_ms/models/overlap_attention.py": "11b35fc0bc9c671c20c5be637733cbf0d190d124e4a891e1b86168772bcfcc8a",
+            "src/drct_ms/models/patch_adapter.py": "0e385a3bc6be11f0457df9b5ed53d4d47d6a29d0e98ccb6fe4e20545bdf5f764",
+            "src/drct_ms/models/pointwise_retrieval.py": "101a0ceb04d431d93c97e4425bae5772669b3bde30232cf554ed4d1509a6c3d7",
+            "src/drct_ms/models/primitives.py": "81894e18f188c8111db82c91a7c21322b0164077682466d5c560d11e85550177",
+            "src/drct_ms/models/rdg_local_mix.py": "68b9f19727703137cb1eff225020e01eeb14889d9213b991792d44528be516f8",
+            "src/drct_ms/phase_ensemble.py": "6dcc34ff3f5d11eb22dcf3290567df0914602179402add7c2e632ab358c1c157",
+            "src/drct_ms/readout_calibration.py": "a7268eb449b8041958917be1d9a3d608ebd99971932f19f1fccbc3571ef6084d",
+            "src/drct_ms/runtime.py": "1d374a0cdf808136b1b5d271c075713fc88e3c8e6039e1fcd9336ed6a68ebae0",
+            "src/drct_ms/self_ensemble.py": "6123284e41b36727d440b18ef7d1a5acf80b3eb0c2d25dacb35b1bd0bcea1237",
+            "src/drct_ms/training.py": "9ad5682c0cbbd8392c91514e0b1c44e6ab807f5a4cef98c94e12f0c6cb54a247",
+            "src/drct_ms/training_data.py": "f7485a080ed745a9f9f0a6fec62232d3c8a95108925d91db80f6fa5a38b44f20",
+            "tools/experiment.py": "9a011f38a66c2a00f66da1bb878e81a0137257a5a3e1fe15a09c0ac5c5e95708",
+            "tools/experiment_data.py": "e09f0aa7d906038e2a0c5802211cdf627182d6fa9372fc28df348b37d54710d7",
+            "stage5_26_lsdir_data.py": "c55a468559dc23155eb4b18ad8f937b0b5e0ce5ed14d1139ae28dcd59abab73a",
+            "pack_lsdir_stage5_26.py": "b0d16de6a16d20cd31ff303117a0af1598f7003f4e6f53b279f0e4caa940b119",
+            "back_projection.py": "18592cc5fdb2dbd017f7cc5e659c23ba7f8dd0f2063f0d41d000d8a8bf6ef496",
+            "evaluation.py": "6978b749cdd02df9e7c18fbb1626bac0ffa0c6124b23c30dc9994decc8854944",
+            "stage5_26_lsdir_probe.py": "d8a05def9f592c97938e1d219949d0c570a134b688b1def604a4c87c77784576",
+            "study_full_image_distillation.py": "442633e4b59456ca43e5155136b293d90ea180479892a1bf755d7f542cf0f221"
+          },
+          "official_ema_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+          "conv_backend": "matmul",
+          "train_config": {
+            "mode": "pynative",
+            "seed": 0,
+            "lr_patch_size": 96,
+            "batch_size": 2,
+            "learning_rate": 3e-06,
+            "milestones": [],
+            "gamma": 0.5,
+            "betas": [
+              0.9,
+              0.99
+            ],
+            "eps": 1e-08,
+            "weight_decay": 0.0,
+            "ema_decay": 0.99,
+            "pixel_loss": "mse"
+          },
+          "hr_supervision": "center HR256 RGB MSE",
+          "sampler": "four weighted LSDIR crops followed by one DIV2K anchor",
+          "drop_path": 0.0
+        },
+        "checkpoint_sha256": "9cf1ad43e905a8abe50f8cedc1598ef2133354c5ff1e01aaac97143c7f9376a4",
+        "state_tensors": 3667,
+        "rng_resume": "sampler exact; stochastic DropPath stream not guaranteed"
+      }
+    },
+    "batch2-step8": {
+      "steady_step_seconds": 2.4354198183864355,
+      "peak_allocated_bytes": 25165308416,
+      "peak_reserved_bytes": 27816624128,
+      "resume": {
+        "state_tensors_exactly_restored": 3667,
+        "completed_steps": 4,
+        "next_sample": 8,
+        "checkpoint_sha256": "9cf1ad43e905a8abe50f8cedc1598ef2133354c5ff1e01aaac97143c7f9376a4"
+      },
+      "checkpoint": {
+        "format": 1,
+        "completed_steps": 8,
+        "next_sample": 16,
+        "config": {
+          "mode": "pynative",
+          "seed": 0,
+          "lr_patch_size": 96,
+          "batch_size": 2,
+          "learning_rate": 3e-06,
+          "milestones": [],
+          "gamma": 0.5,
+          "betas": [
+            0.9,
+            0.99
+          ],
+          "eps": 1e-08,
+          "weight_decay": 0.0,
+          "ema_decay": 0.99,
+          "pixel_loss": "mse"
+        },
+        "identity": {
+          "div2k_manifest_sha256": "d1992c960188f3ee0f9d6552438d1b8a51b9be6b26c22047c96cdee5f9c04642",
+          "lsdir_pairs_sha256": "0bb0c0afddc808d8a14e1f1912b0c5b7abffc9f740704594fc1b3588cfe4fc7c",
+          "source_sha256": {
+            "src/drct_ms/__init__.py": "0e834a505f961e124c5b25b0cebee59e819037fa768e7e9f34794272cd5e7c55",
+            "src/drct_ms/back_projection.py": "18592cc5fdb2dbd017f7cc5e659c23ba7f8dd0f2063f0d41d000d8a8bf6ef496",
+            "src/drct_ms/checkpoint.py": "836f100cdd951bb8fd598e17017de3135161c48d09ebb401e27ffb6cfcd46416",
+            "src/drct_ms/evaluation.py": "6978b749cdd02df9e7c18fbb1626bac0ffa0c6124b23c30dc9994decc8854944",
+            "src/drct_ms/models/__init__.py": "81c3d471a5dbf0bf3ff2bf1a5f647c5389e226016a563f156aba31f44a20c125",
+            "src/drct_ms/models/convolution.py": "56ecc9b382e5c9f1b2a9b74d6e15f4f8625ba4a8639d6af72ade53b0b192f7fb",
+            "src/drct_ms/models/detail_residual.py": "e394698a9591349925ed023d3ec32b04440d024422a9c4039bcd306b63f8e249",
+            "src/drct_ms/models/drct.py": "1e1cf88983931d508a74be36097caa283a04b45fa0983578311f6dd259a78428",
+            "src/drct_ms/models/feature_adapter.py": "2f8064680286a65d51d2b7598fa666c54c627d17efd18c99cbfd477251b2c703",
+            "src/drct_ms/models/fiper.py": "04da19e4b0e0cadff5bde608a8b64446d1353cf5c151504ac9cfad58d717cdc0",
+            "src/drct_ms/models/fiper_modulation.py": "10f3ee781fadafe8d40da366dabed6e66bf5aeb6f74a1d77233aac6ae62372bb",
+            "src/drct_ms/models/fiper_reconstruction.py": "471ddd2f585cf8b251fd3c38c090b5f13d449477392733f76013d64d5a452e96",
+            "src/drct_ms/models/fiper_training.py": "3b30d46453095ee16a4f2eaaa4bc337e7d6f45b2b6119aeded3c8deaeda9c7ac",
+            "src/drct_ms/models/geometry.py": "6da312794ca75c657d0d88636add860d4f2249936ca841a64c94214e1e9c13ba",
+            "src/drct_ms/models/overlap_attention.py": "11b35fc0bc9c671c20c5be637733cbf0d190d124e4a891e1b86168772bcfcc8a",
+            "src/drct_ms/models/patch_adapter.py": "0e385a3bc6be11f0457df9b5ed53d4d47d6a29d0e98ccb6fe4e20545bdf5f764",
+            "src/drct_ms/models/pointwise_retrieval.py": "101a0ceb04d431d93c97e4425bae5772669b3bde30232cf554ed4d1509a6c3d7",
+            "src/drct_ms/models/primitives.py": "81894e18f188c8111db82c91a7c21322b0164077682466d5c560d11e85550177",
+            "src/drct_ms/models/rdg_local_mix.py": "68b9f19727703137cb1eff225020e01eeb14889d9213b991792d44528be516f8",
+            "src/drct_ms/phase_ensemble.py": "6dcc34ff3f5d11eb22dcf3290567df0914602179402add7c2e632ab358c1c157",
+            "src/drct_ms/readout_calibration.py": "a7268eb449b8041958917be1d9a3d608ebd99971932f19f1fccbc3571ef6084d",
+            "src/drct_ms/runtime.py": "1d374a0cdf808136b1b5d271c075713fc88e3c8e6039e1fcd9336ed6a68ebae0",
+            "src/drct_ms/self_ensemble.py": "6123284e41b36727d440b18ef7d1a5acf80b3eb0c2d25dacb35b1bd0bcea1237",
+            "src/drct_ms/training.py": "9ad5682c0cbbd8392c91514e0b1c44e6ab807f5a4cef98c94e12f0c6cb54a247",
+            "src/drct_ms/training_data.py": "f7485a080ed745a9f9f0a6fec62232d3c8a95108925d91db80f6fa5a38b44f20",
+            "tools/experiment.py": "9a011f38a66c2a00f66da1bb878e81a0137257a5a3e1fe15a09c0ac5c5e95708",
+            "tools/experiment_data.py": "e09f0aa7d906038e2a0c5802211cdf627182d6fa9372fc28df348b37d54710d7",
+            "stage5_26_lsdir_data.py": "c55a468559dc23155eb4b18ad8f937b0b5e0ce5ed14d1139ae28dcd59abab73a",
+            "pack_lsdir_stage5_26.py": "b0d16de6a16d20cd31ff303117a0af1598f7003f4e6f53b279f0e4caa940b119",
+            "back_projection.py": "18592cc5fdb2dbd017f7cc5e659c23ba7f8dd0f2063f0d41d000d8a8bf6ef496",
+            "evaluation.py": "6978b749cdd02df9e7c18fbb1626bac0ffa0c6124b23c30dc9994decc8854944",
+            "stage5_26_lsdir_probe.py": "d8a05def9f592c97938e1d219949d0c570a134b688b1def604a4c87c77784576",
+            "study_full_image_distillation.py": "442633e4b59456ca43e5155136b293d90ea180479892a1bf755d7f542cf0f221"
+          },
+          "official_ema_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+          "conv_backend": "matmul",
+          "train_config": {
+            "mode": "pynative",
+            "seed": 0,
+            "lr_patch_size": 96,
+            "batch_size": 2,
+            "learning_rate": 3e-06,
+            "milestones": [],
+            "gamma": 0.5,
+            "betas": [
+              0.9,
+              0.99
+            ],
+            "eps": 1e-08,
+            "weight_decay": 0.0,
+            "ema_decay": 0.99,
+            "pixel_loss": "mse"
+          },
+          "hr_supervision": "center HR256 RGB MSE",
+          "sampler": "four weighted LSDIR crops followed by one DIV2K anchor",
+          "drop_path": 0.0
+        },
+        "checkpoint_sha256": "a05fda3d053d2f02cb5c54e5616e9478b297960df186ff6849075e99bb6900e4",
+        "state_tensors": 3667,
+        "rng_resume": "sampler exact; stochastic DropPath stream not guaranteed"
+      }
+    },
+    "batch4-step4": {
+      "steady_step_seconds": 2.8474300298839808,
+      "peak_allocated_bytes": 49759545856,
+      "peak_reserved_bytes": 53678702592,
+      "resume": null,
+      "checkpoint": {
+        "format": 1,
+        "completed_steps": 4,
+        "next_sample": 16,
+        "config": {
+          "mode": "pynative",
+          "seed": 0,
+          "lr_patch_size": 96,
+          "batch_size": 4,
+          "learning_rate": 3e-06,
+          "milestones": [],
+          "gamma": 0.5,
+          "betas": [
+            0.9,
+            0.99
+          ],
+          "eps": 1e-08,
+          "weight_decay": 0.0,
+          "ema_decay": 0.99,
+          "pixel_loss": "mse"
+        },
+        "identity": {
+          "div2k_manifest_sha256": "d1992c960188f3ee0f9d6552438d1b8a51b9be6b26c22047c96cdee5f9c04642",
+          "lsdir_pairs_sha256": "0bb0c0afddc808d8a14e1f1912b0c5b7abffc9f740704594fc1b3588cfe4fc7c",
+          "source_sha256": {
+            "src/drct_ms/__init__.py": "0e834a505f961e124c5b25b0cebee59e819037fa768e7e9f34794272cd5e7c55",
+            "src/drct_ms/back_projection.py": "18592cc5fdb2dbd017f7cc5e659c23ba7f8dd0f2063f0d41d000d8a8bf6ef496",
+            "src/drct_ms/checkpoint.py": "836f100cdd951bb8fd598e17017de3135161c48d09ebb401e27ffb6cfcd46416",
+            "src/drct_ms/evaluation.py": "6978b749cdd02df9e7c18fbb1626bac0ffa0c6124b23c30dc9994decc8854944",
+            "src/drct_ms/models/__init__.py": "81c3d471a5dbf0bf3ff2bf1a5f647c5389e226016a563f156aba31f44a20c125",
+            "src/drct_ms/models/convolution.py": "56ecc9b382e5c9f1b2a9b74d6e15f4f8625ba4a8639d6af72ade53b0b192f7fb",
+            "src/drct_ms/models/detail_residual.py": "e394698a9591349925ed023d3ec32b04440d024422a9c4039bcd306b63f8e249",
+            "src/drct_ms/models/drct.py": "1e1cf88983931d508a74be36097caa283a04b45fa0983578311f6dd259a78428",
+            "src/drct_ms/models/feature_adapter.py": "2f8064680286a65d51d2b7598fa666c54c627d17efd18c99cbfd477251b2c703",
+            "src/drct_ms/models/fiper.py": "04da19e4b0e0cadff5bde608a8b64446d1353cf5c151504ac9cfad58d717cdc0",
+            "src/drct_ms/models/fiper_modulation.py": "10f3ee781fadafe8d40da366dabed6e66bf5aeb6f74a1d77233aac6ae62372bb",
+            "src/drct_ms/models/fiper_reconstruction.py": "471ddd2f585cf8b251fd3c38c090b5f13d449477392733f76013d64d5a452e96",
+            "src/drct_ms/models/fiper_training.py": "3b30d46453095ee16a4f2eaaa4bc337e7d6f45b2b6119aeded3c8deaeda9c7ac",
+            "src/drct_ms/models/geometry.py": "6da312794ca75c657d0d88636add860d4f2249936ca841a64c94214e1e9c13ba",
+            "src/drct_ms/models/overlap_attention.py": "11b35fc0bc9c671c20c5be637733cbf0d190d124e4a891e1b86168772bcfcc8a",
+            "src/drct_ms/models/patch_adapter.py": "0e385a3bc6be11f0457df9b5ed53d4d47d6a29d0e98ccb6fe4e20545bdf5f764",
+            "src/drct_ms/models/pointwise_retrieval.py": "101a0ceb04d431d93c97e4425bae5772669b3bde30232cf554ed4d1509a6c3d7",
+            "src/drct_ms/models/primitives.py": "81894e18f188c8111db82c91a7c21322b0164077682466d5c560d11e85550177",
+            "src/drct_ms/models/rdg_local_mix.py": "68b9f19727703137cb1eff225020e01eeb14889d9213b991792d44528be516f8",
+            "src/drct_ms/phase_ensemble.py": "6dcc34ff3f5d11eb22dcf3290567df0914602179402add7c2e632ab358c1c157",
+            "src/drct_ms/readout_calibration.py": "a7268eb449b8041958917be1d9a3d608ebd99971932f19f1fccbc3571ef6084d",
+            "src/drct_ms/runtime.py": "1d374a0cdf808136b1b5d271c075713fc88e3c8e6039e1fcd9336ed6a68ebae0",
+            "src/drct_ms/self_ensemble.py": "6123284e41b36727d440b18ef7d1a5acf80b3eb0c2d25dacb35b1bd0bcea1237",
+            "src/drct_ms/training.py": "9ad5682c0cbbd8392c91514e0b1c44e6ab807f5a4cef98c94e12f0c6cb54a247",
+            "src/drct_ms/training_data.py": "f7485a080ed745a9f9f0a6fec62232d3c8a95108925d91db80f6fa5a38b44f20",
+            "tools/experiment.py": "9a011f38a66c2a00f66da1bb878e81a0137257a5a3e1fe15a09c0ac5c5e95708",
+            "tools/experiment_data.py": "e09f0aa7d906038e2a0c5802211cdf627182d6fa9372fc28df348b37d54710d7",
+            "stage5_26_lsdir_data.py": "c55a468559dc23155eb4b18ad8f937b0b5e0ce5ed14d1139ae28dcd59abab73a",
+            "pack_lsdir_stage5_26.py": "b0d16de6a16d20cd31ff303117a0af1598f7003f4e6f53b279f0e4caa940b119",
+            "back_projection.py": "18592cc5fdb2dbd017f7cc5e659c23ba7f8dd0f2063f0d41d000d8a8bf6ef496",
+            "evaluation.py": "6978b749cdd02df9e7c18fbb1626bac0ffa0c6124b23c30dc9994decc8854944",
+            "stage5_26_lsdir_probe.py": "d8a05def9f592c97938e1d219949d0c570a134b688b1def604a4c87c77784576",
+            "study_full_image_distillation.py": "442633e4b59456ca43e5155136b293d90ea180479892a1bf755d7f542cf0f221"
+          },
+          "official_ema_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+          "conv_backend": "matmul",
+          "train_config": {
+            "mode": "pynative",
+            "seed": 0,
+            "lr_patch_size": 96,
+            "batch_size": 4,
+            "learning_rate": 3e-06,
+            "milestones": [],
+            "gamma": 0.5,
+            "betas": [
+              0.9,
+              0.99
+            ],
+            "eps": 1e-08,
+            "weight_decay": 0.0,
+            "ema_decay": 0.99,
+            "pixel_loss": "mse"
+          },
+          "hr_supervision": "center HR256 RGB MSE",
+          "sampler": "four weighted LSDIR crops followed by one DIV2K anchor",
+          "drop_path": 0.0
+        },
+        "checkpoint_sha256": "41fe91d5ec48bfc7bc42e6f0d2509c8484919354071000dc7f5cefba27264682",
+        "state_tensors": 3667,
+        "rng_resume": "sampler exact; stochastic DropPath stream not guaranteed"
+      }
+    },
+    "batch4-step8": {
+      "steady_step_seconds": 2.8442195430397987,
+      "peak_allocated_bytes": 49759545856,
+      "peak_reserved_bytes": 53678702592,
+      "resume": {
+        "state_tensors_exactly_restored": 3667,
+        "completed_steps": 4,
+        "next_sample": 16,
+        "checkpoint_sha256": "41fe91d5ec48bfc7bc42e6f0d2509c8484919354071000dc7f5cefba27264682"
+      },
+      "checkpoint": {
+        "format": 1,
+        "completed_steps": 8,
+        "next_sample": 32,
+        "config": {
+          "mode": "pynative",
+          "seed": 0,
+          "lr_patch_size": 96,
+          "batch_size": 4,
+          "learning_rate": 3e-06,
+          "milestones": [],
+          "gamma": 0.5,
+          "betas": [
+            0.9,
+            0.99
+          ],
+          "eps": 1e-08,
+          "weight_decay": 0.0,
+          "ema_decay": 0.99,
+          "pixel_loss": "mse"
+        },
+        "identity": {
+          "div2k_manifest_sha256": "d1992c960188f3ee0f9d6552438d1b8a51b9be6b26c22047c96cdee5f9c04642",
+          "lsdir_pairs_sha256": "0bb0c0afddc808d8a14e1f1912b0c5b7abffc9f740704594fc1b3588cfe4fc7c",
+          "source_sha256": {
+            "src/drct_ms/__init__.py": "0e834a505f961e124c5b25b0cebee59e819037fa768e7e9f34794272cd5e7c55",
+            "src/drct_ms/back_projection.py": "18592cc5fdb2dbd017f7cc5e659c23ba7f8dd0f2063f0d41d000d8a8bf6ef496",
+            "src/drct_ms/checkpoint.py": "836f100cdd951bb8fd598e17017de3135161c48d09ebb401e27ffb6cfcd46416",
+            "src/drct_ms/evaluation.py": "6978b749cdd02df9e7c18fbb1626bac0ffa0c6124b23c30dc9994decc8854944",
+            "src/drct_ms/models/__init__.py": "81c3d471a5dbf0bf3ff2bf1a5f647c5389e226016a563f156aba31f44a20c125",
+            "src/drct_ms/models/convolution.py": "56ecc9b382e5c9f1b2a9b74d6e15f4f8625ba4a8639d6af72ade53b0b192f7fb",
+            "src/drct_ms/models/detail_residual.py": "e394698a9591349925ed023d3ec32b04440d024422a9c4039bcd306b63f8e249",
+            "src/drct_ms/models/drct.py": "1e1cf88983931d508a74be36097caa283a04b45fa0983578311f6dd259a78428",
+            "src/drct_ms/models/feature_adapter.py": "2f8064680286a65d51d2b7598fa666c54c627d17efd18c99cbfd477251b2c703",
+            "src/drct_ms/models/fiper.py": "04da19e4b0e0cadff5bde608a8b64446d1353cf5c151504ac9cfad58d717cdc0",
+            "src/drct_ms/models/fiper_modulation.py": "10f3ee781fadafe8d40da366dabed6e66bf5aeb6f74a1d77233aac6ae62372bb",
+            "src/drct_ms/models/fiper_reconstruction.py": "471ddd2f585cf8b251fd3c38c090b5f13d449477392733f76013d64d5a452e96",
+            "src/drct_ms/models/fiper_training.py": "3b30d46453095ee16a4f2eaaa4bc337e7d6f45b2b6119aeded3c8deaeda9c7ac",
+            "src/drct_ms/models/geometry.py": "6da312794ca75c657d0d88636add860d4f2249936ca841a64c94214e1e9c13ba",
+            "src/drct_ms/models/overlap_attention.py": "11b35fc0bc9c671c20c5be637733cbf0d190d124e4a891e1b86168772bcfcc8a",
+            "src/drct_ms/models/patch_adapter.py": "0e385a3bc6be11f0457df9b5ed53d4d47d6a29d0e98ccb6fe4e20545bdf5f764",
+            "src/drct_ms/models/pointwise_retrieval.py": "101a0ceb04d431d93c97e4425bae5772669b3bde30232cf554ed4d1509a6c3d7",
+            "src/drct_ms/models/primitives.py": "81894e18f188c8111db82c91a7c21322b0164077682466d5c560d11e85550177",
+            "src/drct_ms/models/rdg_local_mix.py": "68b9f19727703137cb1eff225020e01eeb14889d9213b991792d44528be516f8",
+            "src/drct_ms/phase_ensemble.py": "6dcc34ff3f5d11eb22dcf3290567df0914602179402add7c2e632ab358c1c157",
+            "src/drct_ms/readout_calibration.py": "a7268eb449b8041958917be1d9a3d608ebd99971932f19f1fccbc3571ef6084d",
+            "src/drct_ms/runtime.py": "1d374a0cdf808136b1b5d271c075713fc88e3c8e6039e1fcd9336ed6a68ebae0",
+            "src/drct_ms/self_ensemble.py": "6123284e41b36727d440b18ef7d1a5acf80b3eb0c2d25dacb35b1bd0bcea1237",
+            "src/drct_ms/training.py": "9ad5682c0cbbd8392c91514e0b1c44e6ab807f5a4cef98c94e12f0c6cb54a247",
+            "src/drct_ms/training_data.py": "f7485a080ed745a9f9f0a6fec62232d3c8a95108925d91db80f6fa5a38b44f20",
+            "tools/experiment.py": "9a011f38a66c2a00f66da1bb878e81a0137257a5a3e1fe15a09c0ac5c5e95708",
+            "tools/experiment_data.py": "e09f0aa7d906038e2a0c5802211cdf627182d6fa9372fc28df348b37d54710d7",
+            "stage5_26_lsdir_data.py": "c55a468559dc23155eb4b18ad8f937b0b5e0ce5ed14d1139ae28dcd59abab73a",
+            "pack_lsdir_stage5_26.py": "b0d16de6a16d20cd31ff303117a0af1598f7003f4e6f53b279f0e4caa940b119",
+            "back_projection.py": "18592cc5fdb2dbd017f7cc5e659c23ba7f8dd0f2063f0d41d000d8a8bf6ef496",
+            "evaluation.py": "6978b749cdd02df9e7c18fbb1626bac0ffa0c6124b23c30dc9994decc8854944",
+            "stage5_26_lsdir_probe.py": "d8a05def9f592c97938e1d219949d0c570a134b688b1def604a4c87c77784576",
+            "study_full_image_distillation.py": "442633e4b59456ca43e5155136b293d90ea180479892a1bf755d7f542cf0f221"
+          },
+          "official_ema_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+          "conv_backend": "matmul",
+          "train_config": {
+            "mode": "pynative",
+            "seed": 0,
+            "lr_patch_size": 96,
+            "batch_size": 4,
+            "learning_rate": 3e-06,
+            "milestones": [],
+            "gamma": 0.5,
+            "betas": [
+              0.9,
+              0.99
+            ],
+            "eps": 1e-08,
+            "weight_decay": 0.0,
+            "ema_decay": 0.99,
+            "pixel_loss": "mse"
+          },
+          "hr_supervision": "center HR256 RGB MSE",
+          "sampler": "four weighted LSDIR crops followed by one DIV2K anchor",
+          "drop_path": 0.0
+        },
+        "checkpoint_sha256": "fe2def29ce03068399f27d34630471f9f7b67a74486499ba972df0edec1a9c7c",
+        "state_tensors": 3667,
+        "rng_resume": "sampler exact; stochastic DropPath stream not guaranteed"
+      }
+    }
+  },
+  "batch2": "passed",
+  "batch4_estimated_bytes": 58920551424,
+  "batch4": "passed",
+  "elapsed_seconds": 823.7037618588656
+}

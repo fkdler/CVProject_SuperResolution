@@ -113,7 +113,7 @@ def extract_first(bundle, run):
 
 
 class BicubicDownsampler:
-    """Use the FP32 Ascend operator and resolve ambiguous half codes exactly."""
+    """Apply the official DIV2K uint8 quantization after each bicubic axis."""
 
     def __init__(self, ms):
         from drct_ms.back_projection import BicubicX4, _cubic
@@ -129,13 +129,10 @@ class BicubicDownsampler:
         self.taps = tuple(map(int, taps))
         self.operator = lru_cache(maxsize=2)(BicubicX4)
 
-    def __call__(self, hr):
+    def quantize(self, tensor, source, axis):
         import numpy as np
-        from drct_ms.evaluation import input_from_bgr
 
-        height, width = hr.shape[:2]
-        image = self.ms.Tensor(input_from_bgr(hr), self.ms.float32)
-        raw = self.operator(height // SCALE, width // SCALE).downsample(image).asnumpy()
+        raw = tensor.asnumpy()
         codes = np.clip(raw[0, ::-1].transpose(1, 2, 0).astype(np.float64) * 255.0, 0.0, 255.0)
         if not np.isfinite(codes).all():
             raise FloatingPointError("BicubicX4 returned nonfinite values")
@@ -147,23 +144,39 @@ class BicubicDownsampler:
         offsets = np.asarray(self.offsets, dtype=np.int64)
         taps = np.asarray(self.taps, dtype=np.int64)
 
-        def reflected(coordinate, length):
-            pos = (SCALE * coordinate[:, None] + offsets) % (2 * length)
-            return np.minimum(pos, 2 * length - 1 - pos)
-
-        denominator = self.denominator ** 2
+        if axis == 0:
+            source = source.swapaxes(0, 1)
+        length = source.shape[1]
+        denominator = self.denominator
         ties = changes = 0
         for start in range(0, len(y), 4096):
             end = start + 4096
             ys, xs, cs = y[start:end], x[start:end], channel[start:end]
-            yy, xx = reflected(ys, height), reflected(xs, width)
-            data = hr[yy[:, :, None], xx[:, None, :], cs[:, None, None]].astype(np.int64)
-            numerator = np.sum(data * taps[None, :, None] * taps[None, None, :], axis=(1, 2))
+            other, coordinate = (xs, ys) if axis == 0 else (ys, xs)
+            pos = (SCALE * coordinate[:, None] + offsets) % (2 * length)
+            pos = np.minimum(pos, 2 * length - 1 - pos)
+            numerator = np.sum(source[other[:, None], pos, cs[:, None]].astype(np.int64) * taps, axis=1)
             ties += int(np.count_nonzero(numerator % denominator == denominator // 2))
             exact = np.clip((numerator + denominator // 2) // denominator, 0, 255).astype(np.uint8)
             changes += int(np.count_nonzero(rounded[ys, xs, cs] != exact))
             rounded[ys, xs, cs] = exact
         return rounded, {"near_half_codes": len(y), "exact_ties": ties, "rounding_changes": changes}
+
+    def __call__(self, hr):
+        from drct_ms.evaluation import input_from_bgr
+
+        intermediate, first_rounding = None, None
+
+        def quantize_height(value):
+            nonlocal intermediate, first_rounding
+            intermediate, first_rounding = self.quantize(value, hr, 0)
+            return self.ms.Tensor(input_from_bgr(intermediate), self.ms.float32)
+
+        height, width = hr.shape[:2]
+        image = self.ms.Tensor(input_from_bgr(hr), self.ms.float32)
+        output = self.operator(height // SCALE, width // SCALE).downsample(image, intermediate=quantize_height)
+        lr, last_rounding = self.quantize(output, intermediate, 1)
+        return lr, {"height": first_rounding, "width": last_rounding}
 
 
 def verify_bicubic(directory, rows, run, downsample, identity):

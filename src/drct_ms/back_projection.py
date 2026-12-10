@@ -41,11 +41,14 @@ def _apply_width(image, matrix):
     return ops.matmul(image.reshape((-1, width)), matrix).reshape((batch, channels, height, matrix.shape[1]))
 
 
-def _separable(image, height_matrix, width_matrix):
+def _separable(image, height_matrix, width_matrix, intermediate=None):
     swap_hw = (0, 1, 3, 2)
     # Apply height first, as in the pinned BasicSR implementation.
     image = _apply_width(ops.transpose(image, swap_hw), height_matrix)
-    return _apply_width(ops.transpose(image, swap_hw), width_matrix)
+    image = ops.transpose(image, swap_hw)
+    if intermediate is not None:
+        image = intermediate(image)
+    return _apply_width(image, width_matrix)
 
 
 class BicubicX4:
@@ -55,8 +58,8 @@ class BicubicX4:
         self.height_forward = ops.transpose(self.height_adjoint, (1, 0))
         self.width_forward = ops.transpose(self.width_adjoint, (1, 0))
 
-    def downsample(self, image):
-        return _separable(image, self.height_forward, self.width_forward)
+    def downsample(self, image, *, intermediate=None):
+        return _separable(image, self.height_forward, self.width_forward, intermediate)
 
     def adjoint(self, residual):
         return _separable(residual, self.height_adjoint, self.width_adjoint)

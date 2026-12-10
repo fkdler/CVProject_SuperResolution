@@ -18,7 +18,7 @@ DRCT 原作者团队在 NTIRE 2024 超分竞赛方案（[官方源码分析 §6]
    - 本地数据目录保留原分片及按字节原样打包的 HR 子集。配对 LR 与梯度索引在云端持久卷 `/home/ma-user/work` 生成。清单记录每张 HR/LR 的尺寸与 SHA-256。本地打包覆盖 DIV2K 训练 800 对、验证 100 对和 Set14 共 14 对。Set5、BSD100、Urban100 的哈希比对随对应数据集准备完成后补齐。
 2. **MATLAB 兼容抗混叠 `bicubic ×4` 退化严格对齐（关键约束）**：
    - 经典超分评测对下采样核高度敏感，**严禁使用 OpenCV 默认 `cv2.resize`**。
-   - 先对 HR 做 `modcrop 4`，再用第 04 轮验证过的 [`BicubicX4.downsample`](../../src/drct_ms/back_projection.py) 计算浮点 LR。量化采用 `clamp(0, 1) → ×255 → round-half-up → uint8`。距离半码值不超过 `1/1024` 时，用同一组系数的定点累加确定舍入方向，另记精确平局和修正计数。
+   - 先对 HR 做 `modcrop 4`，再用第 04 轮验证过的 [`BicubicX4.downsample`](../../src/drct_ms/back_projection.py) 先纵向、再横向降采样。第 26 轮在两轴各执行一次 `clamp(0, 1) → ×255 → round-half-up → uint8`，纵向量化结果重新归一化后输入横向。距离半码值不超过 `1/1024` 时，用同一轴系数的定点累加确定舍入方向，分别记录两轴的精确平局和修正计数。
    - 先对面积四档各 4 张官方 DIV2K 训练图运行同一生成函数，与官方 `DIV2K_train_LR_bicubic/X4` 逐码值比较。16 图全部一致后才开始 LSDIR 配对准备。
 3. **高频难块优先采样（Hard-Patch Mining）与分布锚点**：
    - 对每张配对训练图按 16 LR 像素步长预扫描合法 `LR96 / HR384` 窗口，计算中心 `HR256` 在 BT.601 Y 通道上的一阶梯度均方能量 $E_p = \text{mean}(|\nabla_x Y|^2 + |\nabla_y Y|^2)$，写入离线轻量索引 JSON。
@@ -62,7 +62,37 @@ source /usr/local/Ascend/ascend-toolkit/set_env.sh
   --device-memory-gib 64
 ```
 
-入口依次汇总 `bicubic-16.json`、`pairs-200.json`、`residual-64-vs-64.json` 和 `slice1-summary.json`。残差诊断对两组各取 64 张，每张推理四次，只在中心裁块上计算量化 BT.601 Y 误差。窗口边界取 LR16 网格两侧各 4 HR 像素，指标统一裁 4。容量短测采用中心 HR256 RGB MSE，每五个裁块安排四个 LSDIR 高频块和一个 DIV2K 锚点，分别在 batch 2 与显存估算允许的 batch 4 上做 4+4 步。跨进程恢复检查 3,667 个状态张量并比对第 5 步输入哈希。当前本地打包和静态检查已通过，首片云端结果待实测。
+入口依次汇总 `bicubic-16.json`、`pairs-200.json`、`residual-64-vs-64.json` 和 `slice1-summary.json`。残差诊断对两组各取 64 张，每张推理四次，只在中心裁块上计算量化 BT.601 Y 误差。窗口边界取 LR16 网格两侧各 4 HR 像素，指标统一裁 4。容量短测采用中心 HR256 RGB MSE，每五个裁块安排四个 LSDIR 高频块和一个 DIV2K 锚点，分别在 batch 2 与显存估算允许的 batch 4 上做 4+4 步。跨进程恢复检查 3,667 个状态张量并比对第 5 步输入哈希。
+
+### 官方 DIV2K 的轴间量化复核
+
+在 `notebook-7d75-910B3` 上完成瘦身包上传及 SHA-256 核对。第一次运行在 16 图门控停止。仅在两轴完成后量化时，16 图均与官方 LR 有差异，每图相差 48,572–79,734 个通道码值，最大差 6。复核 `0579`、`0378`、`0028` 时，Ascend 与相同系数的独立 FP64 参考逐码一致。给纵向结果加 uint8 裁剪、舍入后，三张复核图均与官方 LR 逐码一致。[原门控](../verification/stage5/26-lsdir-out-of-sample/bicubic-16-final-quantization-only.json) · [三图诊断](../verification/stage5/26-lsdir-out-of-sample/bicubic-three-image-diagnostic.json)
+
+两轴量化通过第 26 轮专用参数启用，重跑后 16 图共 8,633,790 个通道码值全部与官方配对一致。[通过报告](../verification/stage5/26-lsdir-out-of-sample/bicubic-16.json)
+
+### 第一片配对与残差实测
+
+从每个面积档各取 50 张，生成 200 张配对 LR 与梯度索引。共扫描 22,780 个 LR96 块，保留 17,122 个。诊断对每组各取 64 张，每张使用相同的中心裁剪方法。下表 MSE 单位为 Y 码值平方，边界／内区为各图比值的算术平均，旋转增益为逐图 Y-PSNR 增益的算术平均。[逐图报告](../verification/stage5/26-lsdir-out-of-sample/residual-64-vs-64.json)
+
+| 图像组 | 平均 Y-MSE | 中位 Y-MSE | 平均边界／内区 MSE | 平均四旋转增益 |
+|---|---:|---:|---:|---:|
+| DIV2K train | 111.29 | 48.68 | 0.978 | +0.0698 dB |
+| LSDIR 首片所选图 | 192.04 | 144.79 | 0.967 | +0.0619 dB |
+
+本批 LSDIR 图平均 Y-MSE 高 80.75，两组的平均边界／内区比均低于 1。LSDIR 组已按 PNG 信息量过滤，结果比较的是这两批固定样本的误差分布。
+
+### LR96 容量与恢复实测
+
+两档各完成 4+4 步。恢复段均逐项核对 3,667 个状态张量，第 5 步两组输入哈希分别与各自第 4 步保存的记录一致。表中暖步中位数取恢复后的第 6–8 步，分配峰值取本档两段的较大值。[首片汇总](../verification/stage5/26-lsdir-out-of-sample/slice1-summary.json)
+
+| 批量 | 暖步中位数 | 峰值分配 | 峰值保留 | 跨进程恢复 |
+|---|---:|---:|---:|---|
+| 2 | 2.435 秒 | 23.44 GiB | 25.93 GiB | 3,667 个张量 |
+| 4 | 2.844 秒 | 46.34 GiB | 49.99 GiB | 3,667 个张量 |
+
+通过门控的首片重跑用时 13 分 44 秒。按 batch 4 的暖步中位数估算，后续两臂各 512 步的纯训练合计约 48 分 32 秒，冷启动、恢复、落盘和评测另计。按既有同规格历史参考价 ¥29.552/小时，暖步估算约 ¥23.91。[历史单价](18-head-origins.md#贵阳规格实测2026-11-30)
+
+上传包保存在 `/home/ma-user/work/lsdir-1200-hr.tar`，配对缓存、索引、日志和四份完整状态保存在 `/home/ma-user/work/stage5-26-lsdir-r01`。首片退出时 NPU 空闲，第二片待放行。[设备快照](../verification/stage5/26-lsdir-out-of-sample/npu-after.log)
 
 ---
 
