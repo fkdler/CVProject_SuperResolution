@@ -36,7 +36,9 @@ $$\text{Swin1}'(x) = x + \text{W-MSA}(\text{LN}_1(x)) + \gamma \cdot \text{Branc
 
 ## 时间切片化执行计划（依赖第 26 轮第一、二片 `LSDIR` 缓存）
 
-本轮在 [第 26 轮](26-lsdir-out-of-sample-plan.md) 完成 1,200 张 `LSDIR` 配对缓存后启动，无需重复准备数据，分四片在单卡 `64 GiB 910B3`（或 `32 GiB 910B4`，阶段 I 仅反向后 3 个 RDG，显存占用远低于全网微调）上推进：
+本轮复用第 26 轮已通过审计的 1,200 对 `LSDIR` 缓存，入口为 `/home/ma-user/work/stage5-26-lsdir-r01/pairs-1200.json`，SHA-256 为 `c3666239109fa7209aa2de5514b64ff1151a13dd2ef063697517163e187ca6cf`。[第 26 轮第二片实测](26-lsdir-out-of-sample-plan.md#第二片实测)
+
+计划分四片在单卡 64 GiB 910B3 或 32 GiB 910B4 上推进。阶段 I 仅反向经过后 3 个 RDG。
 
 | 切片 | 执行内容 | 预计墙钟 / 历史参考费 | 交付物与门控条件 |
 |---|---|---:|---|

@@ -1,0 +1,41 @@
+{
+  "status": "completed",
+  "count": 1200,
+  "strata": {
+    "1": 300,
+    "2": 300,
+    "3": 300,
+    "4": 300
+  },
+  "scanned_patches": 140940,
+  "retained_patches": 105940,
+  "reused_pairs": 200,
+  "generated_pairs": 1000,
+  "newly_extracted_hr": 1000,
+  "pair_manifest_sha256": "c3666239109fa7209aa2de5514b64ff1151a13dd2ef063697517163e187ca6cf",
+  "first_pairs_sha256": "0bb0c0afddc808d8a14e1f1912b0c5b7abffc9f740704594fc1b3588cfe4fc7c",
+  "bundle_sha256": "834ab4cd2141dfaa6c838af18c95c8e7ec69300af06871854595a2206c2d186a",
+  "identical_first_pairs": true,
+  "verified_files": 3600,
+  "verified_bytes": {
+    "hr": 2390776911,
+    "lr": 160812087,
+    "index": 14757022
+  },
+  "retained_energy": {
+    "min": 7.003597191985967e-06,
+    "median": 0.009678608944695088,
+    "max": 0.09060805146045875
+  },
+  "source_sha256": "3f968eabd88747e6c8708d84314a87a0057c05232c1373d0d762eeeb5e25e21f",
+  "environment": {
+    "mindspore": "2.7.2",
+    "python": "3.11.10",
+    "machine": "aarch64",
+    "device": "Ascend",
+    "mode": "pynative",
+    "precision": "FP32 / HF32 off",
+    "conv_backend": "matmul"
+  },
+  "elapsed_seconds": 378.6463767681271
+}
