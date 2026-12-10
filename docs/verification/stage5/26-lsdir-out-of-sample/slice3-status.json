@@ -1,0 +1,35 @@
+{
+  "status": "completed",
+  "started_unix_seconds": 1796910311.0,
+  "completed_phases": [
+    {
+      "label": "train-A-256",
+      "seconds_this_invocation": 19.640924643725157
+    },
+    {
+      "label": "train-B-256",
+      "seconds_this_invocation": 880.5771633125842
+    },
+    {
+      "label": "eval-256",
+      "seconds_this_invocation": 245.0639725215733
+    },
+    {
+      "label": "train-A-512",
+      "seconds_this_invocation": 845.073318561539
+    },
+    {
+      "label": "train-B-512",
+      "seconds_this_invocation": 812.0883354842663
+    },
+    {
+      "label": "eval-512",
+      "seconds_this_invocation": 385.0733304154128
+    }
+  ],
+  "current_phase": "eval-512",
+  "step256_report": "step256-evaluation.json",
+  "step512_report": "step512-evaluation.json",
+  "promote": false,
+  "elapsed_seconds": 4062.4793684482574
+}

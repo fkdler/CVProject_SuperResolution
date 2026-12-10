@@ -61,14 +61,15 @@ class MultiStepLR(LearningRateSchedule):
 
 
 class Trainer:
-    def __init__(self, model, config):
+    def __init__(self, model, config, *, schedule=None):
         self.model, self.config = model, config
         pixel_loss = config.get("pixel_loss", "l1")
         if pixel_loss not in ("l1", "mse"):
             raise ValueError("pixel_loss must be l1 or mse")
         self.loss_key = "loss_l1" if pixel_loss == "l1" else "loss_mse"
         reduction = ops.abs if pixel_loss == "l1" else ops.square
-        self.schedule = MultiStepLR(config["learning_rate"], config["milestones"], config["gamma"])
+        self.schedule = (MultiStepLR(config["learning_rate"], config["milestones"], config["gamma"])
+                         if schedule is None else schedule)
         if config["weight_decay"] != 0.0:
             raise ValueError("The reference Adam adapter currently implements the released zero-weight-decay recipe")
         self.optimizer = ReferenceAdam(model.trainable_params(), learning_rate=self.schedule,

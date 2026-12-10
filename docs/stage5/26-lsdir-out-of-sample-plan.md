@@ -121,6 +121,46 @@ source /usr/local/Ascend/ascend-toolkit/set_env.sh
 
 按首片 batch 4 的恢复段实测，两个半片各需约 24 分 16 秒暖步，合计约 48 分 32 秒、约 ¥23.91。下半片还需恢复与末点 WiSE-FT 扫描，实际墙钟以日志计。[历史单价](18-head-origins.md#贵阳规格实测2026-11-30)
 
+正式入口在每五个裁块中共用一处 DIV2K 锚点槽位，两臂逐项核对该槽位的图像、坐标和 LR／HR 裁块哈希。A 臂按确定性顺序遍历 DIV2K 训练图。B 臂的其余槽位均匀选择 LSDIR 图，再按该图索引权重抽取高频块。第 128、384 步各保留一份故障恢复状态。训练及评测报告位于运行目录的 `slice3/` 下。
+
+```bash
+source /usr/local/Ascend/ascend-toolkit/set_env.sh
+/home/ma-user/anaconda3/envs/MindSpore/bin/python -u -m tools.run_stage5_26_third_slice \
+  --run /home/ma-user/work/stage5-26-lsdir-r01 \
+  --dataset /home/ma-user/work/stage5-l2-probe-r01/div2k \
+  --history /home/ma-user/work/stage5-l2-probe-r01/official/report.json
+```
+
+### 第 256 步中间评测
+
+两臂各完成 1,024 个裁块。A 臂全部来自 DIV2K，B 臂包含 820 个 LSDIR 高频块和 204 个 DIV2K 锚点。204 个锚点的图像、坐标及裁块 SHA-256 与 A 臂对应槽位逐项相同。两个第 256 步状态各含 3,667 个张量。历史 DIV2K 八图按发布协议整图单次前向，复现官方基线 32.07353762 dB／0.90059943。
+
+| 权重 | 平均 Y-PSNR | 相对官方 | 改善图数 | 平均 SSIM |
+|---|---:|---:|---:|---:|
+| A 实时 | 32.07685 | +0.00331 dB | 7/8 | 0.90057209 |
+| A EMA | 32.07577 | +0.00223 dB | 7/8 | 0.90057379 |
+| B 实时 | 32.07830 | +0.00476 dB | 4/8 | 0.90060141 |
+| B EMA | 32.07686 | +0.00332 dB | 7/8 | 0.90058333 |
+
+[第 256 步报告](../verification/stage5/26-lsdir-out-of-sample/step256-evaluation.json) · [逐图指标](../verification/stage5/26-lsdir-out-of-sample/step256-per-image.csv)
+
+### 第 512 步末点评测
+
+两臂各完成 512 步、2,048 个裁块，B 臂含 1,639 个 LSDIR 高频块与 409 个 DIV2K 锚点。409 个锚点与 A 臂对应槽位的图像、坐标、裁块 SHA-256 逐项一致。两臂均跨进程逐项恢复 3,667 个状态张量，第 257 步首批输入与第 256 步记录一致。从正式启动到末点评测落盘共 1 小时 7 分 42 秒，含冷启动、存档、恢复和两次评测，按历史同规格价约 ¥33.35。A／B 下半段暖步中位数为 2.940／2.810 秒，峰值分配均为 46.34 GiB。[末点报告](../verification/stage5/26-lsdir-out-of-sample/step512-evaluation.json) · [运行状态](../verification/stage5/26-lsdir-out-of-sample/slice3-status.json)
+
+| WiSE-FT α | A 平均 Y-PSNR | B 平均 Y-PSNR | B−A |
+|---:|---:|---:|---:|
+| 0.0 | 32.07354 | 32.07354 | +0.00000 dB |
+| 0.2 | 32.07464 | 32.07507 | +0.00043 dB |
+| 0.4 | 32.07562 | 32.07645 | +0.00082 dB |
+| 0.6 | 32.07654 | 32.07772 | +0.00117 dB |
+| 0.8 | 32.07739 | 32.07881 | +0.00141 dB |
+| 1.0 | 32.07813 | 32.07972 | +0.00159 dB |
+
+两臂最佳点均为 α=1.0。B 相对官方 **+0.00618 dB**、改善 **7/8**，相对 A **+0.00159 dB**、改善 **3/8**。B 对 A 的最大增益来自 0892（+0.01928 dB），剔除后均值为 **−0.00094 dB**。B 的平均 SSIM 为 0.900602，高于官方的 0.900599。按预设门槛收尾于第 512 步，24 张预留图与标准测试集继续封存。[末点逐图指标](../verification/stage5/26-lsdir-out-of-sample/step512-per-image.csv)
+
+训练状态和逐步采样日志保存在 `/home/ma-user/work/stage5-26-lsdir-r01/slice3/{A,B}`。NPU 退出后空闲。[末点设备快照](../verification/stage5/26-lsdir-out-of-sample/slice3-npu-after.log)
+
 ---
 
 ## 结果判据与止损规则
