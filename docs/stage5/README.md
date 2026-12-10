@@ -38,7 +38,7 @@ FIPER 从第 23 轮残差首筛延伸到直接重建和入口投影局部解冻�
 | [24 · RGB MSE 收尾短筛](24-l2-finishing-probe.md) | 两臂各 500 步，MSE EMA 未通过双对照门槛 | [汇总](../verification/stage5/24-l2-finishing-probe/comparison.json) · [逐图差值](../verification/stage5/24-l2-finishing-probe/comparison.csv) |
 | [25 · 整图几何自蒸馏](25-full-image-distillation-plan.md) | 200 图上两臂各 256 步，最佳混合权重与官方基本持平，未过门槛 | [第三片实测](25-full-image-distillation-plan.md#第三片实测2026-12-10) · [逐图结果](../verification/stage5/25-full-image-distillation/slice3-per-image.csv) |
 | [26 · LSDIR 样本外高清数据与大视野精修](26-lsdir-out-of-sample-plan.md) | 已完成四切片方案、退化核对齐规范与门控设计，待云端执行首片 | [冲刺方案](26-lsdir-out-of-sample-plan.md) |
-| [27 · 轻度退化失配的鲁棒超分微调](27-degradation-robust-adaptation-plan.md) | 已完成双轨道协议、1.47% 首尾局部适配对照与四切片方案，待云端执行首片 | [冲刺方案](27-degradation-robust-adaptation-plan.md) |
+| [27 · 两阶段样本外 CAB 局部卷积通道注意力注入](27-two-stage-cab-injection-plan.md) | 不改测试集协议；复用第 26 轮 LSDIR 样本外缓存，分两阶段（先冻结主干破除梯度饥饿、后协同精修）注入 `1.08%` 参数的 `3×3` 卷积通道注意力并配对等参 `1×1` 对照，待执行 | [冲刺方案](27-two-stage-cab-injection-plan.md) |
 | [Set14 已有方案补测](set14-frozen-comparison.md) | 21 个固定条件均完成 14 张全图评测，历史单视角与 D4 逐图一致 | [汇总 JSON](../verification/stage5/set14-frozen-comparison/summary.json) · [逐图 CSV](../verification/stage5/set14-frozen-comparison/per_image.csv) |
 
 ## 共用基线与评测口径
