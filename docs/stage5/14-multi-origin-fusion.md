@@ -77,4 +77,4 @@
 
 四起点归一化在四个完整基准上的平均 PSNR 和 SSIM 均高于片 1 的等权 D4。Urban100 相对 D4 再增 0.03713 dB，96/100 张提高。DIV2K-24 的 24 张图两项指标均提高。
 
-[两片实测及逐图路径](../final_report_slice23.md)
+[两片实测及逐图路径](../Presentation&Report/final_report.md#表-22-五大基准推理帕累托前沿与正交四起点旗舰全量实测官方-ema)

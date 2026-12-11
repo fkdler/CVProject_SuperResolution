@@ -2,17 +2,19 @@
 
 ## Stage5 结题汇报与最终补跑规划
 
-- 补测片 4 精选 O3、O4 在单张 64 GiB 910B3 上完成，墙钟 6 分 01 秒，38 个归档文件逐个核验。O3 对 Urban100 测得横、纵轴近窗边 MSE 分别高 1.49580% 与 1.14307%。O4 的 11k 分解头在 Set14 为 29.14358 dB / 0.792181，三张图组 D 已回收。[结题实测](final_report_plan.md#六补测片-4-精选实测o3o4) · [文件审计](verification/final-benchmarks/slice4-audit.json)
+- 结题汇报与答辩文档已统一整理至 `docs/Presentation&Report/`：合并精简原计划、迁移与切片文档为 [结题补测执行计划](Presentation&Report/final_report_plan.md)，按四大模块建立唯一实测汇总与溯源索引 [结题实测总汇](Presentation&Report/final_report.md)，并起草 10 分钟学术答辩大纲 [PPT 制作内容参考](Presentation&Report/PPT制作内容参考.md)。
 
-- 结题补测片 2 与片 3 已在四张 910B3 并行完成，合计 232 张图、每卡 58 张，总墙钟 21 分 23 秒。合并与出图通过逐文件核验，三个 Set14 展示图的 PSNR 和 SSIM 与历史四起点结果逐项一致，四张 NPU 已空闲。[四卡实测](final_report_slice23.md)
+- 补测片 4 精选 O3、O4 在单张 64 GiB 910B3 上完成，墙钟 6 分 01 秒，38 个归档文件逐个核验。O3 对 Urban100 测得横、纵轴近窗边 MSE 分别高 1.49580% 与 1.14307%。O4 的 11k 分解头在 Set14 为 29.14358 dB / 0.792181，三张图组 D 已回收。[结题实测](Presentation&Report/final_report.md) · [文件审计](verification/final-benchmarks/slice4-audit.json)
 
-- 结题补测片 1 已完成，五套数据共 243 对、七档输出与 1,701 行逐图记录通过审计。Set14 官方五档与历史逐图对照一致，评测后 NPU 空闲。[片 1 实测](final_report_slice1.md)
+- 结题补测片 2 与片 3 已在四张 910B3 并行完成，合计 232 张图、每卡 58 张，总墙钟 21 分 23 秒。合并与出图通过逐文件核验，三个 Set14 展示图的 PSNR 和 SSIM 与历史四起点结果逐项一致，四张 NPU 已空闲。[四卡实测](Presentation&Report/final_report.md#表-22-五大基准推理帕累托前沿与正交四起点旗舰全量实测官方-ema)
 
-- 新账号 `notebook-89ee-910B3` 的补测片 0 已通过。五套数据共 243 对及官权、R26 A/B 实时权重已上传并逐文件复核。三份权重均在 Ascend 严格加载 916 个参数。共享八视角、四起点融合与白名单出图的合成检查通过。DRCT-L 前向次数为 0，片 1–3 从固定入口启动。[片 0 验收](final_report_slice0.md)
+- 结题补测片 1 已完成，五套数据共 243 对、七档输出与 1,701 行逐图记录通过审计。Set14 官方五档与历史逐图对照一致，评测后 NPU 空闲。[片 1 实测](Presentation&Report/final_report.md#五全项目五大基准核心总成绩单一键查数主表)
 
-- 旧账号 910B3 工作卷的结题资产已在本地逐文件核验。第 26 轮两臂各保存完整第 512 步状态、日志、评测和单独的实时／EMA 推理权重。旧卷仅有历史 8 张 DIV2K 验证图，本地已从官方 ZIP 核验并整理 100 对及冻结 24 图上传包。第 16 轮真实邻域 EMA 在本次盘点卷上未找到。Set5、BSD100、Urban100 及统一评测入口待补测片 0 准备。[旧卷归档与新账号交接](final_report_cloud_migration.md)
+- 新账号 `notebook-89ee-910B3` 的补测片 0 已通过。五套数据共 243 对及官权、R26 A/B 实时权重已上传并逐文件复核。三份权重均在 Ascend 严格加载 916 个参数。共享八视角、四起点融合与白名单出图的合成检查通过。DRCT-L 前向次数为 0，片 1–3 从固定入口启动。[片 0 验收与计划存档](Presentation&Report/final_report_plan.md)
 
-- 已整理面向课程论文与答辩的四大核心汇报领域（含 `DRCT-L-F-Small` 重建头重构方向论证）、最终多基准纯推理补跑计划（Set5、Set14、BSD100、Urban100、DIV2K 预留 24 图，排除 Manga109）及本地/云端各方法权重核查清单。[结题汇报与补跑计划](final_report_plan.md)
+- 旧账号 910B3 工作卷的结题资产已在本地逐文件核验。第 26 轮两臂各保存完整第 512 步状态、日志、评测和单独的实时／EMA 推理权重。旧卷仅有历史 8 张 DIV2K 验证图，本地已从官方 ZIP 核验并整理 100 对及冻结 24 图上传包。第 16 轮真实邻域 EMA 在本次盘点卷上未找到。Set5、BSD100、Urban100 及统一评测入口待补测片 0 准备。[旧卷归档与新账号交接](Presentation&Report/final_report_plan.md#三旧工作卷迁移与切片化执行总览)
+
+- 已整理面向课程论文与答辩的四大核心汇报领域（含 `DRCT-L-F-Small` 重建头重构方向论证）、最终多基准纯推理补跑计划（Set5、Set14、BSD100、Urban100、DIV2K 预留 24 图，排除 Manga109）及本地/云端各方法权重核查清单。[结题汇报与补跑计划](Presentation&Report/final_report_plan.md)
 
 ## Stage5 第 26 轮 LSDIR 样本外精修
 

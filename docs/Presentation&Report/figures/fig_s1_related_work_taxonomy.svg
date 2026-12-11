@@ -1,0 +1,325 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="684pt" height="381.6pt" viewBox="0 0 684 381.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-11T19:54:10.707607</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 381.6 
+L 684 381.6 
+L 684 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="line2d_1">
+    <path d="M 55.957282 228.09375 
+L 628.042718 228.09375 
+" clip-path="url(#pfab2845aab)" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #cbd5e1"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 55.957282 127.6875 
+L 628.042718 127.6875 
+" clip-path="url(#pfab2845aab)" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #cbd5e1"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 626.742524 272.84625 
+L 652.096311 272.84625 
+L 652.096311 81.7875 
+" clip-path="url(#pfab2845aab)" style="fill: none; stroke-dasharray: 6.66,2.88; stroke-dashoffset: 0; stroke: #0f766e; stroke-width: 1.8"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0f172a" x="263.98835" y="343.99125" transform="rotate(-0 263.98835 343.99125)">主干特征交互范式演进（局部卷积 → 窗口注意力 → 跨层密集连接）</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; fill: #0f172a" transform="translate(28.468329 228.95625) rotate(-90)">重建端与推理增强范式</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; fill: #475569" transform="translate(65.708738 271.855711)">传统离散重建</text>
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; fill: #475569" transform="translate(65.708738 281.270336)">(PixelShuffle)</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; fill: #475569" transform="translate(65.708738 174.210961)">推理期几何增强</text>
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; fill: #475569" transform="translate(65.708738 183.831836)">&amp; 精修微调</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; fill: #475569" transform="translate(65.708738 79.546336)">连续隐式 /</text>
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; fill: #475569" transform="translate(65.708738 89.158961)">周期基重建</text>
+   </g>
+   <g id="patch_2">
+    <path d="M 157.242408 297.63225 
+L 279.720699 297.63225 
+Q 281.020893 297.63225 281.020893 296.48475 
+L 281.020893 248.634 
+Q 281.020893 247.4865 279.720699 247.4865 
+L 157.242408 247.4865 
+Q 155.942214 247.4865 155.942214 248.634 
+L 155.942214 296.48475 
+Q 155.942214 297.63225 157.242408 297.63225 
+z
+" clip-path="url(#pfab2845aab)" style="fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 306.764738 297.63225 
+L 448.745942 297.63225 
+Q 450.046136 297.63225 450.046136 296.48475 
+L 450.046136 248.634 
+Q 450.046136 247.4865 448.745942 247.4865 
+L 306.764738 247.4865 
+Q 305.464544 247.4865 305.464544 248.634 
+L 305.464544 296.48475 
+Q 305.464544 297.63225 306.764738 297.63225 
+z
+" clip-path="url(#pfab2845aab)" style="fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 475.789981 300.501 
+L 624.272155 300.501 
+Q 625.57235 300.501 625.57235 299.3535 
+L 625.57235 245.76525 
+Q 625.57235 244.61775 624.272155 244.61775 
+L 475.789981 244.61775 
+Q 474.489786 244.61775 474.489786 245.76525 
+L 474.489786 299.3535 
+Q 474.489786 300.501 475.789981 300.501 
+z
+" clip-path="url(#pfab2845aab)" style="fill: #eff6ff; stroke: #2563eb; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 157.242408 202.9635 
+L 286.22167 202.9635 
+Q 287.521864 202.9635 287.521864 201.816 
+L 287.521864 151.0965 
+Q 287.521864 149.949 286.22167 149.949 
+L 157.242408 149.949 
+Q 155.942214 149.949 155.942214 151.0965 
+L 155.942214 201.816 
+Q 155.942214 202.9635 157.242408 202.9635 
+z
+" clip-path="url(#pfab2845aab)" style="fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 313.265709 205.83225 
+L 455.246913 205.83225 
+Q 456.547107 205.83225 456.547107 204.68475 
+L 456.547107 148.22775 
+Q 456.547107 147.08025 455.246913 147.08025 
+L 313.265709 147.08025 
+Q 311.965515 147.08025 311.965515 148.22775 
+L 311.965515 204.68475 
+Q 311.965515 205.83225 313.265709 205.83225 
+z
+" clip-path="url(#pfab2845aab)" style="fill: #fff7ed; stroke: #d95f02; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 479.040466 205.83225 
+L 624.272155 205.83225 
+Q 625.57235 205.83225 625.57235 204.68475 
+L 625.57235 148.22775 
+Q 625.57235 147.08025 624.272155 147.08025 
+L 479.040466 147.08025 
+Q 477.740272 147.08025 477.740272 148.22775 
+L 477.740272 204.68475 
+Q 477.740272 205.83225 479.040466 205.83225 
+z
+" clip-path="url(#pfab2845aab)" style="fill: #fff7ed; stroke: #d95f02; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 157.242408 108.29475 
+L 286.22167 108.29475 
+Q 287.521864 108.29475 287.521864 107.14725 
+L 287.521864 56.42775 
+Q 287.521864 55.28025 286.22167 55.28025 
+L 157.242408 55.28025 
+Q 155.942214 55.28025 155.942214 56.42775 
+L 155.942214 107.14725 
+Q 155.942214 108.29475 157.242408 108.29475 
+z
+" clip-path="url(#pfab2845aab)" style="fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 313.265709 108.29475 
+L 448.745942 108.29475 
+Q 450.046136 108.29475 450.046136 107.14725 
+L 450.046136 56.42775 
+Q 450.046136 55.28025 448.745942 55.28025 
+L 313.265709 55.28025 
+Q 311.965515 55.28025 311.965515 56.42775 
+L 311.965515 107.14725 
+Q 311.965515 108.29475 313.265709 108.29475 
+z
+" clip-path="url(#pfab2845aab)" style="fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 479.040466 111.1635 
+L 624.272155 111.1635 
+Q 625.57235 111.1635 625.57235 110.016 
+L 625.57235 53.559 
+Q 625.57235 52.4115 624.272155 52.4115 
+L 479.040466 52.4115 
+Q 477.740272 52.4115 477.740272 53.559 
+L 477.740272 110.016 
+Q 477.740272 111.1635 479.040466 111.1635 
+z
+" clip-path="url(#pfab2845aab)" style="fill: #ecfdf5; stroke: #0f766e; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 472.539495 365.33475 
+L 650.276039 365.33475 
+Q 651.576233 365.33475 651.576233 364.18725 
+L 651.576233 329.53275 
+Q 651.576233 328.38525 650.276039 328.38525 
+L 472.539495 328.38525 
+Q 471.239301 328.38525 471.239301 329.53275 
+L 471.239301 364.18725 
+Q 471.239301 365.33475 472.539495 365.33475 
+z
+" clip-path="url(#pfab2845aab)" style="fill: #f1f5f9; stroke: #1e3a8a; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 12.5px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0f172a" x="342" y="21.54375" transform="rotate(-0 342 21.54375)">单图超分辨率相关工作二维分类与本项目四模块切入定位</text>
+   </g>
+   <g id="patch_12">
+    <path d="M 54.71107 317.025 
+Q 345.253918 317.025 633.812132 317.025 
+" clip-path="url(#pfab2845aab)" style="fill: none; stroke: #334155; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 627.812132 313.525 
+L 633.812132 317.025 
+L 627.812132 320.525 
+z
+" clip-path="url(#pfab2845aab)" style="fill: #334155; stroke: #334155; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 52.706796 315.021655 
+Q 52.706796 176.453371 52.706796 39.869723 
+" clip-path="url(#pfab2845aab)" style="fill: none; stroke: #334155; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 49.206796 45.869723 
+L 52.706796 39.869723 
+L 56.206796 45.869723 
+z
+" clip-path="url(#pfab2845aab)" style="fill: #334155; stroke: #334155; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; fill: #0f172a" transform="translate(190.812077 263.948936)">CNN 局部先验</text>
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; fill: #0f172a" transform="translate(171.099577 275.230289)">SRCNN / EDSR / RCAN</text>
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; fill: #0f172a" transform="translate(176.835655 286.953229)">平移等变 · 感受野受限</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; fill: #0f172a" transform="translate(342.643746 263.977467)">窗口 Transformer</text>
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; fill: #0f172a" transform="translate(337.267551 275.34182)">SwinIR / HAT / DAT</text>
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; fill: #0f172a" transform="translate(329.776801 286.96101)">全局建模 · 16×16 窗格缝</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 8.6px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; fill: #1e3a8a" transform="translate(506.175771 263.215777)">DRCT-L (CVPRW'24)</text>
+    <text style="font-weight: 700; font-size: 8.6px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; fill: #1e3a8a" transform="translate(502.369599 275.537125)">12 RDG 密集连接破瓶颈</text>
+    <text style="font-weight: 700; font-size: 8.6px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; fill: #1e3a8a" transform="translate(502.579896 287.47752)">【强主干 · 浅层重建尾】</text>
+   </g>
+   <g id="patch_14">
+    <path d="M 285.495834 272.84625 
+Q 293.243207 272.84625 299.402873 272.84625 
+" clip-path="url(#pfab2845aab)" style="fill: none; stroke: #475569; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 293.402873 269.34625 
+L 299.402873 272.84625 
+L 293.402873 276.34625 
+z
+" clip-path="url(#pfab2845aab)" style="fill: #475569; stroke: #475569; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 454.521077 272.84625 
+Q 462.26845 272.84625 468.031188 272.84625 
+" clip-path="url(#pfab2845aab)" style="fill: none; stroke: #2563eb; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 462.031188 269.34625 
+L 468.031188 272.84625 
+L 462.031188 276.34625 
+z
+" clip-path="url(#pfab2845aab)" style="fill: #2563eb; stroke: #2563eb; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; fill: #0f172a" transform="translate(192.665828 167.866561)">经典 D4 自集成</text>
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; fill: #0f172a" transform="translate(182.521672 179.349578)">EDSR / SwinIR 标配</text>
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; fill: #0f172a" transform="translate(181.431648 190.857885)">8× 延迟 · 未解窗口缝</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; fill: #9a3412" transform="translate(354.356897 167.621729)">本项目 · 模块二</text>
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; fill: #9a3412" transform="translate(336.263186 179.415312)">正交四起点按轴羽化 32×</text>
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; fill: #9a3412" transform="translate(343.518068 191.229482)">+ 3×/4× 帕累托前沿</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; fill: #9a3412" transform="translate(521.756897 167.621729)">本项目 · 模块三</text>
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; fill: #9a3412" transform="translate(497.209826 179.448516)">LR96 中心 MSE + WiSE-FT</text>
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; fill: #9a3412" transform="translate(513.518537 191.217529)">五基准 1× 稳定精修</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; fill: #0f172a" transform="translate(196.832039 73.17317)">连续隐式重建</text>
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; fill: #0f172a" transform="translate(192.108172 84.282039)">LIIF (CVPR'21)</text>
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; fill: #0f172a" transform="translate(185.095969 96.169033)">连续坐标 MLP 解码</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; fill: #0f172a" transform="translate(347.313661 73.169279)">FIPER 周期基范式</text>
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; fill: #0f172a" transform="translate(346.803341 84.405891)">HAT-L-F / DAT-F</text>
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; fill: #0f172a" transform="translate(332.574028 96.169033)">25M 重型 Basis · 50万步</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; fill: #115e59" transform="translate(521.756897 72.952979)">本项目 · 模块四</text>
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; fill: #115e59" transform="translate(508.12635 84.763164)">DRCT-L-F-Small 重构</text>
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; fill: #115e59" transform="translate(497.723811 96.515576)">27.8万轻量头 · 1.1万步消融</text>
+   </g>
+   <g id="patch_16">
+    <path d="M 550.031068 241.583178 
+Q 550.031068 225.799796 550.031068 211.802585 
+" clip-path="url(#pfab2845aab)" style="fill: none; stroke: #d95f02; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 546.531068 217.802585 
+L 550.031068 211.802585 
+L 553.531068 217.802585 
+z
+" clip-path="url(#pfab2845aab)" style="fill: #d95f02; stroke: #d95f02; stroke-width: 1.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 499.410074 242.856571 
+Q 455.766953 225.798735 413.787448 209.391121 
+" clip-path="url(#pfab2845aab)" style="fill: none; stroke: #d95f02; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 418.101661 214.83516 
+L 413.787448 209.391121 
+L 420.649877 208.315452 
+z
+" clip-path="url(#pfab2845aab)" style="fill: #d95f02; stroke: #d95f02; stroke-width: 1.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 650.096976 81.7875 
+Q 639.743935 81.7875 631.177064 81.7875 
+" clip-path="url(#pfab2845aab)" style="fill: none; stroke-dasharray: 6.66,2.88; stroke-dashoffset: 0; stroke: #0f766e; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 637.177064 85.2875 
+L 631.177064 81.7875 
+L 637.177064 78.2875 
+z
+" clip-path="url(#pfab2845aab)" style="fill: #0f766e; stroke-dasharray: 6.66,2.88; stroke-dashoffset: 0; stroke: #0f766e; stroke-width: 1.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 7.9px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; fill: #1e3a8a" transform="translate(492.9734 344.120073)">模块一底座：昇腾 910B 1e-6 dB 复现</text>
+    <text style="font-weight: 700; font-size: 7.9px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; fill: #1e3a8a" transform="translate(500.372244 354.600997)">+ matmul_chunked 降显存 73%</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pfab2845aab">
+   <rect x="7.2" y="7.2" width="669.6" height="367.2"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -87,4 +87,4 @@ LR 256×256 的四旋转稳态 p50 约为 D4 的一半。两组在两档尺寸�
 | Urban100 | 28.97308 / 0.8519348 | +0.19111 | 2.250 | 91.7% |
 | DIV2K-24 | 30.53673 / 0.8337947 | +0.04886 | 8.519 | 93.9% |
 
-[片 1 五基准汇总](../final_report_slice1.md) · [验收与逐图路径](../verification/final-benchmarks/slice1-audit.json)
+[结题五基准汇总](../Presentation&Report/final_report.md#表-22-五大基准推理帕累托前沿与正交四起点旗舰全量实测官方-ema) · [验收与逐图路径](../verification/final-benchmarks/slice1-audit.json)

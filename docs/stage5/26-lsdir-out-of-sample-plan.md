@@ -187,7 +187,7 @@ source /usr/local/Ascend/ascend-toolkit/set_env.sh
 
 本批五基准复评中，A 相对官单的平均 PSNR 提高 0.00127–0.00683 dB，去掉各集涨幅最大的一张图后仍全部为正。B 在 Urban100 相对官单提高 0.00441 dB、81/100 张改善，同预算 A 提高 0.00683 dB、87/100 张改善。B 仅在 DIV2K-24 的平均 PSNR 略高于 A（约 0.00010 dB），且五套数据的平均 SSIM 均低于 A。报告应保留 Urban100 上两臂均改善以及 A 的增益更大的配对结果。
 
-[片 1 五基准汇总](../final_report_slice1.md) · [验收与逐图路径](../verification/final-benchmarks/slice1-audit.json)
+[结题五基准汇总](../Presentation&Report/final_report.md#表-33-单次前向1五基准冻结泛化大考243-图一次性实测) · [验收与逐图路径](../verification/final-benchmarks/slice1-audit.json)
 
 ## 结题单臂扩训 · 第 512 至 1536 步（2026-12-11）
 

@@ -78,4 +78,4 @@ DIV2K 的三项门槛通过后原样运行 Set14，测试集三项门槛也通�
 | Urban100 | 28.78197 / 0.8493335 | 28.88379 / 0.8508186 | +0.10182 | 28.99033 / 0.8522246 | +0.20836 |
 | DIV2K-24 | 30.48787 / 0.8329574 | 30.51008 / 0.8333673 | +0.02221 | 30.53988 / 0.8338547 | +0.05201 |
 
-[片 1 五基准汇总](../final_report_slice1.md) · [验收与逐图路径](../verification/final-benchmarks/slice1-audit.json)
+[结题五基准汇总](../Presentation&Report/final_report.md#表-22-五大基准推理帕累托前沿与正交四起点旗舰全量实测官方-ema) · [验收与逐图路径](../verification/final-benchmarks/slice1-audit.json)

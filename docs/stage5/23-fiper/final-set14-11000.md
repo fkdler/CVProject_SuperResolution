@@ -1,6 +1,6 @@
 # DRCT-L-F-Small 第 11,000 步 Set14 冻结补测
 
-[FIPER 研究索引](../23-fiper.md) · [第 11,000 步续训记录](stage-c-low-lr.md) · [结题汇报](../../final_report_plan.md)
+[FIPER 研究索引](../23-fiper.md) · [第 11,000 步续训记录](stage-c-low-lr.md) · [结题实测总汇](../../Presentation&Report/final_report.md#模块四面向-drct-l-的轻量化隐式周期重建头重构探索drct-l-f-small)
 
 2026-12-11 在单张 64 GiB 910B3 上完成片 4 O4。固定教师路第 11,000 步权重。官方 916 个 EMA 张量中，910 个逐张量核对后装入去掉原重建尾的主干，其中入口投影使用另外加载的 2 个 EMA 张量，新重建头加载 72 个 EMA 张量。两份 EMA 都通过归档 SHA-256、严格匹配与字节回读核对。使用与 Stage C 相同的每 64 HR 行条带解码，以 PYNATIVE FP32、`matmul_chunked` 单次整图前向。Y-PSNR 和 Y-SSIM 遵循 uint8、BT.601 Y、每边裁 4 个 HR 像素。
 

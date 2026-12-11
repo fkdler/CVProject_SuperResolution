@@ -79,4 +79,4 @@ python -u -m tools.study_d4_early_exit --output "$run"
 | Urban100 | 100 | 28.94980 / 0.8516638 | +0.16782 | 1.695 |
 | DIV2K-24 | 24 | 30.53142 / 0.8337000 | +0.04355 | 6.406 |
 
-[片 1 五基准汇总](../final_report_slice1.md) · [验收与逐图路径](../verification/final-benchmarks/slice1-audit.json)
+[结题五基准汇总](../Presentation&Report/final_report.md#表-22-五大基准推理帕累托前沿与正交四起点旗舰全量实测官方-ema) · [验收与逐图路径](../verification/final-benchmarks/slice1-audit.json)

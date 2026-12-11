@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="482.4pt" height="367.2pt" viewBox="0 0 482.4 367.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-11T19:54:11.247858</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 367.2 
+L 482.4 367.2 
+L 482.4 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0f172a" x="241.2" y="20.107317" transform="rotate(-0 241.2 20.107317)">高收敛 SOTA 低算力单次微调：四道机理墙 → 第 26 轮破局</text>
+   </g>
+   <g id="patch_2">
+    <path d="M 27.6984 83.008976 
+L 454.7016 83.008976 
+Q 457.0416 83.008976 457.0416 80.857756 
+L 457.0416 38.952 
+Q 457.0416 36.80078 454.7016 36.80078 
+L 27.6984 36.80078 
+Q 25.3584 36.80078 25.3584 38.952 
+L 25.3584 80.857756 
+Q 25.3584 83.008976 27.6984 83.008976 
+z
+" clip-path="url(#p973c4bd6b8)" style="fill: #fef2f2; stroke: #ef4444; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 46.4184 145.394341 
+L 435.9816 145.394341 
+Q 438.3216 145.394341 438.3216 143.243122 
+L 438.3216 101.337366 
+Q 438.3216 99.186146 435.9816 99.186146 
+L 46.4184 99.186146 
+Q 44.0784 99.186146 44.0784 101.337366 
+L 44.0784 143.243122 
+Q 44.0784 145.394341 46.4184 145.394341 
+z
+" clip-path="url(#p973c4bd6b8)" style="fill: #fef2f2; stroke: #ef4444; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 65.1384 207.779707 
+L 417.2616 207.779707 
+Q 419.6016 207.779707 419.6016 205.628488 
+L 419.6016 163.722732 
+Q 419.6016 161.571512 417.2616 161.571512 
+L 65.1384 161.571512 
+Q 62.7984 161.571512 62.7984 163.722732 
+L 62.7984 205.628488 
+Q 62.7984 207.779707 65.1384 207.779707 
+z
+" clip-path="url(#p973c4bd6b8)" style="fill: #fef2f2; stroke: #ef4444; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 83.8584 270.165073 
+L 398.5416 270.165073 
+Q 400.8816 270.165073 400.8816 268.013854 
+L 400.8816 226.108098 
+Q 400.8816 223.956878 398.5416 223.956878 
+L 83.8584 223.956878 
+Q 81.5184 223.956878 81.5184 226.108098 
+L 81.5184 268.013854 
+Q 81.5184 270.165073 83.8584 270.165073 
+z
+" clip-path="url(#p973c4bd6b8)" style="fill: #fef2f2; stroke: #ef4444; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 28.1664 349.760195 
+L 454.2336 349.760195 
+Q 457.0416 349.760195 457.0416 347.178732 
+L 457.0416 288.923707 
+Q 457.0416 286.342244 454.2336 286.342244 
+L 28.1664 286.342244 
+Q 25.3584 286.342244 25.3584 288.923707 
+L 25.3584 347.178732 
+Q 25.3584 349.760195 28.1664 349.760195 
+z
+" clip-path="url(#p973c4bd6b8)" style="fill: #ecfdf5; stroke: #0f766e; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; fill: #7f1d1d" transform="translate(168.887547 56.777221)">墙 ① 破坏预训练窗口几何（第 18 轮）</text>
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; fill: #7f1d1d" transform="translate(127.434234 68.534527)">60 层改多头异起点 → 第 0 步即崩 −0.1555 dB，千步不可逆</text>
+   </g>
+   <g id="patch_7">
+    <path d="M 241.2 85.783377 
+Q 241.2 90.666055 241.2 93.961025 
+" clip-path="url(#p973c4bd6b8)" style="fill: none; stroke: #475569; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 244.7 87.961025 
+L 241.2 93.961025 
+L 237.7 87.961025 
+z
+" clip-path="url(#p973c4bd6b8)" style="fill: #475569; stroke: #475569; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; fill: #7f1d1d" transform="translate(112.490992 119.162587)">墙 ② 零初值梯度饥饿 + 样本内残差枯竭（03/07/08/19/20/22 轮）</text>
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; fill: #7f1d1d" transform="translate(95.741203 130.944534)">DIV2K 800 已被官权拟合 25 万步；外挂支路梯度仅 1e-6，收益 ±0.0002 dB</text>
+   </g>
+   <g id="patch_8">
+    <path d="M 241.2 148.168742 
+Q 241.2 153.05142 241.2 156.346391 
+" clip-path="url(#p973c4bd6b8)" style="fill: none; stroke: #475569; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 244.7 150.346391 
+L 241.2 156.346391 
+L 237.7 150.346391 
+z
+" clip-path="url(#p973c4bd6b8)" style="fill: #475569; stroke: #475569; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; fill: #7f1d1d" transform="translate(144.696937 181.535632)">墙 ③ 损失目标与小视野边界失配（第 21 → 24 轮）</text>
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; fill: #7f1d1d" transform="translate(88.586992 193.197619)">RGB L1 易掉 PSNR；切 MSE 胜 L1 +0.0052 dB，但 LR64 (4×4 窗) 边界污染重</text>
+   </g>
+   <g id="patch_9">
+    <path d="M 241.2 210.554108 
+Q 241.2 215.436786 241.2 218.731756 
+" clip-path="url(#p973c4bd6b8)" style="fill: none; stroke: #475569; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 244.7 212.731756 
+L 241.2 218.731756 
+L 237.7 212.731756 
+z
+" clip-path="url(#p973c4bd6b8)" style="fill: #475569; stroke: #475569; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; fill: #7f1d1d" transform="translate(130.568781 243.928779)">墙 ④ 整图四旋转自蒸馏「双重平滑效应」（第 12、25 轮）</text>
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; fill: #7f1d1d" transform="translate(91.157398 255.591414)">纯教师 MSE 暴跌 −0.0120 dB (SSIM 8/8 全降)；掺 50% 真 HR 立刻挽回 91%</text>
+   </g>
+   <g id="patch_10">
+    <path d="M 241.2 272.939474 
+Q 241.2 277.822152 241.2 281.117122 
+" clip-path="url(#p973c4bd6b8)" style="fill: none; stroke: #475569; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 244.7 275.117122 
+L 241.2 281.117122 
+L 237.7 275.117122 
+z
+" clip-path="url(#p973c4bd6b8)" style="fill: #475569; stroke: #475569; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 8.2px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; fill: #064e3b" transform="translate(152.581703 309.434333)">第 26 轮破局配方（臂 A · 1,536 步锁定 EMA）</text>
+    <text style="font-weight: 700; font-size: 8.2px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; fill: #064e3b" transform="translate(103.369531 320.465095)">LR96 大视野 (6×6 窗) + 仅监督中心 HR256 + RGB MSE + 关 DropPath</text>
+    <text style="font-weight: 700; font-size: 8.2px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; fill: #064e3b" transform="translate(64.211328 332.153137)">→ 五基准 1× PSNR 全正：Urban100 +0.00997 dB (90/100)，Set14 +0.00401 dB (13/14)</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p973c4bd6b8">
+   <rect x="7.2" y="7.2" width="468" height="352.8"/>
+  </clipPath>
+ </defs>
+</svg>
