@@ -54,6 +54,11 @@ def render_if_complete(output):
     if available != set(methods):
         return
 
+    render_roi(output, methods, paths, gt)
+
+
+def render_roi(output, methods, paths, gt):
+    """Write a full-image locator and a lossless, integer-zoom comparison."""
     height, width = gt.shape[:2]
     size = min(96, height, width)
     top, left = (height - size) // 2, (width - size) // 2

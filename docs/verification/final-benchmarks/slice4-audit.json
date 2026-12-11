@@ -1,0 +1,497 @@
+{
+  "status": "complete",
+  "phase": "slice4 O3/O4",
+  "device": "Ascend 910B3 64 GiB",
+  "started": "2026-12-11T16:07:47+08:00",
+  "finished": "2026-12-11T16:13:48+08:00",
+  "npu_idle": true,
+  "input_pngs_verified": 486,
+  "input_datasets_verified": 5,
+  "official_single_view_reports_verified": 5,
+  "artifact_bytes": 6981151,
+  "archive_hashes": {
+    "slice4-records.tar": "9641b1f140d35b9c0cc88bd9016390693fd5eac3460bd32cf8f0f0128b94cc3d",
+    "slice4-members.json": "0da527cf00e404d1bd9da73593816eb71207a529abe0ff0684b45f5a22f858be"
+  },
+  "verified_files": 38,
+  "files": [
+    {
+      "path": "finished-at.txt",
+      "bytes": 26,
+      "sha256": "57de33ebd51bdc0a5917973afb48719ba6612189a13eff1b8f42376a30a114bf"
+    },
+    {
+      "path": "npu-after.log",
+      "bytes": 1386,
+      "sha256": "c0e634b80597ba566f23393ab114811bfddef82efe314d5cd6ad09a35adf8cc2"
+    },
+    {
+      "path": "npu-before.log",
+      "bytes": 1386,
+      "sha256": "c0aade0bb829b59ee809f0344390726309bcc50701ea62649913af5daa73a75d"
+    },
+    {
+      "path": "o3/Set14/per-image.csv",
+      "bytes": 14556,
+      "sha256": "4e2c011206fc34cdd0162a713528ecd6bfb4095e12f56e43e77d80ec9a3bee4c"
+    },
+    {
+      "path": "o3/Set14/report.json",
+      "bytes": 26783,
+      "sha256": "0f7e08ad7bc7720a996f9cbfe3c998767cab5c0f09706bc082d3a9579b67be5e"
+    },
+    {
+      "path": "o3/Urban100/per-image.csv",
+      "bytes": 103482,
+      "sha256": "d9415bd645ea3dcf586ec929baad8e23d9e472aa4d7105a0c9344fb787592d88"
+    },
+    {
+      "path": "o3/Urban100/report.json",
+      "bytes": 161813,
+      "sha256": "b9b11f1f8ab8a9b8a92f16106bbf402c3087f12fd098ba2522a9740b01ed74b1"
+    },
+    {
+      "path": "o3.log",
+      "bytes": 5410,
+      "sha256": "02862881e48ae903752eb8201aae7fbb357ac51ec77a85a070cab85e4293ad24"
+    },
+    {
+      "path": "o4/Set14/per-image.csv",
+      "bytes": 4027,
+      "sha256": "c5f22981dadc62216727fa11444022f2c17f984f9f31438f8d323fd9f6d39828"
+    },
+    {
+      "path": "o4/Set14/report.json",
+      "bytes": 13583,
+      "sha256": "3c6e4277f96291e38f79cb81bca70d26dbe5b649375c5e22db479c06a6dc9508"
+    },
+    {
+      "path": "o4/step11000/factorized_head_ema.ckpt",
+      "bytes": 1114793,
+      "sha256": "4efa7754ce6e7ded3b9d82e55f43bffce0eaf3cf8594e7b5b92e08b88de62634"
+    },
+    {
+      "path": "o4/step11000/factorized_projection_ema.ckpt",
+      "bytes": 415044,
+      "sha256": "3807ca8cf9bb0d4eedb5c19eae8a4686064945c23a14d0c81a930cbef3b4b955"
+    },
+    {
+      "path": "o4/step11000/report.json",
+      "bytes": 24595,
+      "sha256": "8c55d72110f6cbdf36564369821309ff4c41eff26e7a0f0252e85ecf47fdfac8"
+    },
+    {
+      "path": "o4.log",
+      "bytes": 3022,
+      "sha256": "406a183e4c279565523a9690ab0084eaa8212728af55c0a78239c3af0aa9e4d4"
+    },
+    {
+      "path": "run.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "started-at.txt",
+      "bytes": 26,
+      "sha256": "31cfd5412e814b2d72dbd728d9795242c6441c4891fb2c6eb0bfb5817456cdf8"
+    },
+    {
+      "path": "visuals/Set14/img_001/bicubic.png",
+      "bytes": 306917,
+      "sha256": "6af324a649cda5e5458ea593125ecab626350b5423c67df7e7bd8980024b1e22"
+    },
+    {
+      "path": "visuals/Set14/img_001/fiper_11000.png",
+      "bytes": 405242,
+      "sha256": "9c60af8f6242767a0156962eddb86c7b3541d11ad5bbdc378d5267841abcc8a9"
+    },
+    {
+      "path": "visuals/Set14/img_001/gt.png",
+      "bytes": 472995,
+      "sha256": "5b234a9c8b13154ee0ac4f98fde693862c94f702f9e5980f36b78da4848d798d"
+    },
+    {
+      "path": "visuals/Set14/img_001/roi_comparison.png",
+      "bytes": 95383,
+      "sha256": "c0ec0c766a6c25055ad107d348a541e55026bacd6336c4d5b3bf3af825e3414d"
+    },
+    {
+      "path": "visuals/Set14/img_001/roi_locator.png",
+      "bytes": 479910,
+      "sha256": "11956019afd15e799be3173062b78b5b92834a7d2c4e06156316bd5702378163"
+    },
+    {
+      "path": "visuals/Set14/img_001/single.png",
+      "bytes": 380014,
+      "sha256": "b387d4fb9582b0d2f0728a06b3dd03bea1b510edbb1e153afe2213acdb553f2f"
+    },
+    {
+      "path": "visuals/Set14/img_001/visuals.json",
+      "bytes": 193,
+      "sha256": "06f6af0fa35404b0a19d276ba0e1470464b898e56ac6a113e3719ef65c3d793e"
+    },
+    {
+      "path": "visuals/Set14/img_005/bicubic.png",
+      "bytes": 130909,
+      "sha256": "ea9fb7619194ac213a6d2d5cc64f2777bc33654d7c9c46e8eb1596fea2cd23af"
+    },
+    {
+      "path": "visuals/Set14/img_005/fiper_11000.png",
+      "bytes": 172471,
+      "sha256": "1ac9d5e27ccf48ff8030a3b027848f58268239836204a57c47bcdff446c6e129"
+    },
+    {
+      "path": "visuals/Set14/img_005/gt.png",
+      "bytes": 190446,
+      "sha256": "d4129816fac8b4f2a2768b6d34e59b321362d259261e83c531a4e1da3395e610"
+    },
+    {
+      "path": "visuals/Set14/img_005/roi_comparison.png",
+      "bytes": 108353,
+      "sha256": "7d932cf44ba3377465dfe3c3df2179609b9fa101c7d147332a61196c35d76619"
+    },
+    {
+      "path": "visuals/Set14/img_005/roi_locator.png",
+      "bytes": 186564,
+      "sha256": "f18b8cc8086428f214e9c4b50f7051dc233ec53052a1cfe8a4dfe06c2059f306"
+    },
+    {
+      "path": "visuals/Set14/img_005/single.png",
+      "bytes": 157034,
+      "sha256": "b268ac9fef762124b78d6053ccb79c38307f9341c6b7a9665dedd3f87d321c9e"
+    },
+    {
+      "path": "visuals/Set14/img_005/visuals.json",
+      "bytes": 192,
+      "sha256": "2ff29499b125defb1f06cfb35e1bb1678b69353b97244184b02887b0e8206df4"
+    },
+    {
+      "path": "visuals/Set14/img_014/bicubic.png",
+      "bytes": 305671,
+      "sha256": "dd08f6b2ae9704c776eba921b7772130cbe28d40f12fa24a33a1e9b0562e311a"
+    },
+    {
+      "path": "visuals/Set14/img_014/fiper_11000.png",
+      "bytes": 377269,
+      "sha256": "627ea1bbd9dcba05b7fbbf78b456aeda498efd181b2de0ebc0745417d6115c31"
+    },
+    {
+      "path": "visuals/Set14/img_014/gt.png",
+      "bytes": 437425,
+      "sha256": "e89f14e244dbbfc8df6fdcf65b29bf0a6014622b211c066eabeaa68748fd72e8"
+    },
+    {
+      "path": "visuals/Set14/img_014/roi_comparison.png",
+      "bytes": 102035,
+      "sha256": "6b1b7cd9e8274e544d84d87b8ccf4cd875b73e5c2b22e7017b7064e6a00c0d1b"
+    },
+    {
+      "path": "visuals/Set14/img_014/roi_locator.png",
+      "bytes": 434893,
+      "sha256": "35d53a01890599b2ea84e77b9254bdd592fd2ff50b9e5cc4c59ab81ee2167e2c"
+    },
+    {
+      "path": "visuals/Set14/img_014/single.png",
+      "bytes": 347108,
+      "sha256": "12e96b9d45418be2d371a814abaf2bdbf039df9e08df2d72848dc86a92cb654c"
+    },
+    {
+      "path": "visuals/Set14/img_014/visuals.json",
+      "bytes": 193,
+      "sha256": "cf5102f9fa4aabeb88687d025e28f55f109e3fccf25840c215461452094158c3"
+    },
+    {
+      "path": "wrapper.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "o3": {
+    "Set14": {
+      "file": "o3/Set14/report.json",
+      "images": 14,
+      "summary": {
+        "round19": {
+          "x": {
+            "near_mse": 117.19449482372488,
+            "far_mse": 116.6283293571424,
+            "increase_percent": 0.48544420528287,
+            "near_worse_images": 12,
+            "images": 14
+          },
+          "y": {
+            "near_mse": 117.20121813503462,
+            "far_mse": 116.34731427880988,
+            "increase_percent": 0.7339265727943634,
+            "near_worse_images": 11,
+            "images": 14
+          }
+        },
+        "unshifted_grid": {
+          "x": {
+            "near_mse": 119.84987539425839,
+            "far_mse": 119.82074325517443,
+            "increase_percent": 0.024313101632089662,
+            "near_worse_images": 12,
+            "images": 14
+          },
+          "y": {
+            "near_mse": 115.2518648394213,
+            "far_mse": 113.8558278495157,
+            "increase_percent": 1.2261445165114848,
+            "near_worse_images": 11,
+            "images": 14
+          }
+        }
+      },
+      "identity": {
+        "entry_sha256": "f68df29488e428a4c2d0178075aeabe8fbd3779fae5242c899b58a3a1ba2a227",
+        "slice1_audit_sha256": "54f30578475d876a6630f9759ca0793e0a40a2e3ca502f5129caf3454926f43b",
+        "dataset": "Set14",
+        "manifest_sha256": "dcb9719a0395f617dcb83a08d6ffd11d8bbb6b7577ebbe1b68d1c77cff595e05",
+        "weight_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+        "environment": {
+          "mindspore": "2.7.2",
+          "python": "3.11.10",
+          "machine": "aarch64",
+          "device": "Ascend",
+          "mode": "pynative",
+          "precision": "FP32 / HF32 off",
+          "conv_backend": "matmul_chunked"
+        },
+        "window_lr": 16,
+        "excluded_margin_lr": 16,
+        "phase_offset_lr": 4,
+        "origins": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            4,
+            0
+          ]
+        ],
+        "grid_periods_lr": {
+          "round19": 8,
+          "unshifted_grid": 16
+        },
+        "near_lr": 1,
+        "far_lr": 3
+      },
+      "nominal_forward_calls": 42
+    },
+    "Urban100": {
+      "file": "o3/Urban100/report.json",
+      "images": 100,
+      "summary": {
+        "round19": {
+          "x": {
+            "near_mse": 136.13627081352118,
+            "far_mse": 134.12995361096435,
+            "increase_percent": 1.4958010112908982,
+            "near_worse_images": 93,
+            "images": 100
+          },
+          "y": {
+            "near_mse": 136.00999418982377,
+            "far_mse": 134.47287864782692,
+            "increase_percent": 1.143067328857028,
+            "near_worse_images": 94,
+            "images": 100
+          }
+        },
+        "unshifted_grid": {
+          "x": {
+            "near_mse": 137.0737795196202,
+            "far_mse": 134.17096363401532,
+            "increase_percent": 2.1635201887071576,
+            "near_worse_images": 91,
+            "images": 100
+          },
+          "y": {
+            "near_mse": 136.24801508404536,
+            "far_mse": 133.85722325250987,
+            "increase_percent": 1.7860760692947286,
+            "near_worse_images": 94,
+            "images": 100
+          }
+        }
+      },
+      "identity": {
+        "entry_sha256": "f68df29488e428a4c2d0178075aeabe8fbd3779fae5242c899b58a3a1ba2a227",
+        "slice1_audit_sha256": "54f30578475d876a6630f9759ca0793e0a40a2e3ca502f5129caf3454926f43b",
+        "dataset": "Urban100",
+        "manifest_sha256": "1cc64824fef6d5bc2890c177aae610971a88de530f6b4deb7fb89922ee5e03cb",
+        "weight_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+        "environment": {
+          "mindspore": "2.7.2",
+          "python": "3.11.10",
+          "machine": "aarch64",
+          "device": "Ascend",
+          "mode": "pynative",
+          "precision": "FP32 / HF32 off",
+          "conv_backend": "matmul_chunked"
+        },
+        "window_lr": 16,
+        "excluded_margin_lr": 16,
+        "phase_offset_lr": 4,
+        "origins": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            4,
+            0
+          ]
+        ],
+        "grid_periods_lr": {
+          "round19": 8,
+          "unshifted_grid": 16
+        },
+        "near_lr": 1,
+        "far_lr": 3
+      },
+      "nominal_forward_calls": 300
+    }
+  },
+  "o4": {
+    "Set14": {
+      "file": "o4/Set14/report.json",
+      "images": 14,
+      "summary": {
+        "psnr": 29.143579705504933,
+        "ssim": 0.7921807249106632,
+        "delta_psnr": -0.4362459880808253,
+        "delta_ssim": -0.008701254666091356,
+        "official_psnr": 29.57982569358576,
+        "official_ssim": 0.8008819795767546
+      },
+      "identity": {
+        "entry_sha256": "f68df29488e428a4c2d0178075aeabe8fbd3779fae5242c899b58a3a1ba2a227",
+        "slice1_audit_sha256": "54f30578475d876a6630f9759ca0793e0a40a2e3ca502f5129caf3454926f43b",
+        "dataset": "Set14",
+        "manifest_sha256": "dcb9719a0395f617dcb83a08d6ffd11d8bbb6b7577ebbe1b68d1c77cff595e05",
+        "fiper_archive_sha256": "276a969654dbb10e9f36acf084e98fa98d19763cf516d9677dc3043d45a78d3c",
+        "checkpoint_step": 11000,
+        "backbone": {
+          "base_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+          "inherited_tensor_count": 910,
+          "inherited_elements": 27283564,
+          "dropped": {
+            "conv_last.bias": [
+              3
+            ],
+            "conv_last.weight": [
+              3,
+              64,
+              3,
+              3
+            ],
+            "upsample.0.bias": [
+              256
+            ],
+            "upsample.0.weight": [
+              256,
+              64,
+              3,
+              3
+            ],
+            "upsample.2.bias": [
+              256
+            ],
+            "upsample.2.weight": [
+              256,
+              64,
+              3,
+              3
+            ]
+          },
+          "inherited_sha256": "c0b28ccd56b7479f9527c00e51121f9679105471ef302513a9f44b065c51930d"
+        },
+        "weights": {
+          "projection": {
+            "sha256": "3807ca8cf9bb0d4eedb5c19eae8a4686064945c23a14d0c81a930cbef3b4b955",
+            "tensors": 2,
+            "tensor_sha256": "3c39387aaa0fc1c0536a2aae7c0c815b67943343d366a49523565457c24f12a5"
+          },
+          "head": {
+            "sha256": "4efa7754ce6e7ded3b9d82e55f43bffce0eaf3cf8594e7b5b92e08b88de62634",
+            "tensors": 72,
+            "tensor_sha256": "39080e5aa3775224175b0e864205c16ea6b7bc6d1f458107d4e4cd4483df14cc"
+          }
+        },
+        "chunk_rows": 64,
+        "protocol": {
+          "channel": "BT.601 Y",
+          "crop_border_hr": 4
+        },
+        "environment": {
+          "mindspore": "2.7.2",
+          "python": "3.11.10",
+          "machine": "aarch64",
+          "device": "Ascend",
+          "mode": "pynative",
+          "precision": "FP32 / HF32 off",
+          "conv_backend": "matmul_chunked"
+        }
+      },
+      "visuals": {
+        "img_001": {
+          "psnr": 23.216351904223707,
+          "ssim": 0.5502046839037066,
+          "delta_psnr": -0.06881964751032044,
+          "delta_ssim": -0.008639088894336733,
+          "visual_sha256": {
+            "bicubic.png": "6af324a649cda5e5458ea593125ecab626350b5423c67df7e7bd8980024b1e22",
+            "fiper_11000.png": "9c60af8f6242767a0156962eddb86c7b3541d11ad5bbdc378d5267841abcc8a9",
+            "gt.png": "5b234a9c8b13154ee0ac4f98fde693862c94f702f9e5980f36b78da4848d798d",
+            "roi_comparison.png": "c0ec0c766a6c25055ad107d348a541e55026bacd6336c4d5b3bf3af825e3414d",
+            "roi_locator.png": "11956019afd15e799be3173062b78b5b92834a7d2c4e06156316bd5702378163",
+            "single.png": "b387d4fb9582b0d2f0728a06b3dd03bea1b510edbb1e153afe2213acdb553f2f",
+            "visuals.json": "06f6af0fa35404b0a19d276ba0e1470464b898e56ac6a113e3719ef65c3d793e"
+          }
+        },
+        "img_005": {
+          "psnr": 24.01012542090095,
+          "ssim": 0.7533876350332829,
+          "delta_psnr": -0.18465488965530596,
+          "delta_ssim": -0.015251583517319589,
+          "visual_sha256": {
+            "bicubic.png": "ea9fb7619194ac213a6d2d5cc64f2777bc33654d7c9c46e8eb1596fea2cd23af",
+            "fiper_11000.png": "1ac9d5e27ccf48ff8030a3b027848f58268239836204a57c47bcdff446c6e129",
+            "gt.png": "d4129816fac8b4f2a2768b6d34e59b321362d259261e83c531a4e1da3395e610",
+            "roi_comparison.png": "7d932cf44ba3377465dfe3c3df2179609b9fa101c7d147332a61196c35d76619",
+            "roi_locator.png": "f18b8cc8086428f214e9c4b50f7051dc233ec53052a1cfe8a4dfe06c2059f306",
+            "single.png": "b268ac9fef762124b78d6053ccb79c38307f9341c6b7a9665dedd3f87d321c9e",
+            "visuals.json": "2ff29499b125defb1f06cfb35e1bb1678b69353b97244184b02887b0e8206df4"
+          }
+        },
+        "img_014": {
+          "psnr": 28.596747735734965,
+          "ssim": 0.7977949105631305,
+          "delta_psnr": -0.21855141063186423,
+          "delta_ssim": -0.005444281894059211,
+          "visual_sha256": {
+            "bicubic.png": "dd08f6b2ae9704c776eba921b7772130cbe28d40f12fa24a33a1e9b0562e311a",
+            "fiper_11000.png": "627ea1bbd9dcba05b7fbbf78b456aeda498efd181b2de0ebc0745417d6115c31",
+            "gt.png": "e89f14e244dbbfc8df6fdcf65b29bf0a6014622b211c066eabeaa68748fd72e8",
+            "roi_comparison.png": "6b1b7cd9e8274e544d84d87b8ccf4cd875b73e5c2b22e7017b7064e6a00c0d1b",
+            "roi_locator.png": "35d53a01890599b2ea84e77b9254bdd592fd2ff50b9e5cc4c59ab81ee2167e2c",
+            "single.png": "12e96b9d45418be2d371a814abaf2bdbf039df9e08df2d72848dc86a92cb654c",
+            "visuals.json": "cf5102f9fa4aabeb88687d025e28f55f109e3fccf25840c215461452094158c3"
+          }
+        }
+      }
+    }
+  }
+}
