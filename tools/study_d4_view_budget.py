@@ -77,12 +77,30 @@ def fit_subsets(ms, model, dataset, config, views):
     }
 
 
-def full_images(ms, model, pairs, read_pair, window, views, groups, path, identity):
-    from drct_ms.evaluation import PROTOCOLS, input_from_bgr, metrics, reflect_pad_to_window, to_bgr_uint8, unpad_output
+def shared_view_predictions(ms, model, value, views, groups):
+    """Evaluate each requested view once and keep each subset's original sum order."""
     from drct_ms.self_ensemble import oriented_forward
 
     members = {index: [name for name, indices in groups.items() if index in indices]
                for index in sorted(set().union(*groups.values()))}
+    sums = {}
+    seconds = dict.fromkeys(groups, 0.0)
+    ms.runtime.synchronize()
+    for index, names in members.items():
+        started = time.perf_counter()
+        prediction = oriented_forward(model, value, views[index])
+        ms.runtime.synchronize()
+        elapsed = time.perf_counter() - started
+        for name in names:
+            sums[name] = sums[name] + prediction if name in sums else prediction
+            seconds[name] += elapsed
+        ms.runtime.synchronize()
+    return sums, seconds
+
+
+def full_images(ms, model, pairs, read_pair, window, views, groups, path, identity):
+    from drct_ms.evaluation import PROTOCOLS, input_from_bgr, metrics, reflect_pad_to_window, to_bgr_uint8, unpad_output
+
     path.mkdir()
     rows = []
     report_path = path / "report.json"
@@ -98,18 +116,7 @@ def full_images(ms, model, pairs, read_pair, window, views, groups, path, identi
         lr, hr, _ = read_pair(image_id)
         padded, size = reflect_pad_to_window(input_from_bgr(lr), window)
         value = ms.Tensor(padded, ms.float32)
-        sums = {}
-        seconds = dict.fromkeys(groups, 0.0)
-        ms.runtime.synchronize()
-        for index, names in members.items():
-            started = time.perf_counter()
-            prediction = oriented_forward(model, value, views[index])
-            ms.runtime.synchronize()
-            elapsed = time.perf_counter() - started
-            for name in names:
-                sums[name] = sums[name] + prediction if name in sums else prediction
-                seconds[name] += elapsed
-            ms.runtime.synchronize()
+        sums, seconds = shared_view_predictions(ms, model, value, views, groups)
         scores = {}
         for name, total in sums.items():
             sr = (total / len(groups[name])).asnumpy() if len(groups[name]) > 1 else total.asnumpy()

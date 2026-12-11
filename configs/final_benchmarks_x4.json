@@ -1,0 +1,30 @@
+{
+  "datasets": {
+    "Set5": {"pairs": 5, "manifest_sha256": "c0783de997d688a38384a03c83a17f98e55aba7e5b3688c08c2dbb4e3c0c72a9"},
+    "Set14": {"pairs": 14, "manifest_sha256": "dcb9719a0395f617dcb83a08d6ffd11d8bbb6b7577ebbe1b68d1c77cff595e05"},
+    "BSD100": {"pairs": 100, "manifest_sha256": "2c0f6995ffbaac5e5973eb6549e28b1e6d6776fe52cc2e7bd726c2b6e738b39a"},
+    "Urban100": {"pairs": 100, "manifest_sha256": "1cc64824fef6d5bc2890c177aae610971a88de530f6b4deb7fb89922ee5e03cb"},
+    "DIV2K-24": {"pairs": 24, "manifest_sha256": "855cd59b5bd193b8e2299dd2d58883e79578f2f483e0cb33f66ef03112a85497"}
+  },
+  "weights": {
+    "official": {
+      "stem": "drct_l_x4_params_ema",
+      "checkpoint_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+      "sidecar_sha256": "bcf0aeb80e5e705eea784e26abffd7ffa69eda60010bd42a6f56bf8b3e9f0f89"
+    },
+    "r26_a": {
+      "stem": "step512_A_model",
+      "checkpoint_sha256": "dcaf04be71ef5d48c5303850ba42070e8c5c0ec72761ed7e5a91ac06b5d9545c",
+      "sidecar_sha256": "a9af5bc534d4e4d0fc7607a1d99720258225a7ff2f20c414938c88427e2c7802"
+    },
+    "r26_b": {
+      "stem": "step512_B_model",
+      "checkpoint_sha256": "1f3f7a497a14b81a8026f9e90c006446d8f836bbc161bab34b175afaa16375f7",
+      "sidecar_sha256": "3621bf6314cf40f8358eacafc72aa80dc95c3203cbd3d972dbabae6010cac5f8"
+    }
+  },
+  "visuals": {
+    "Set14": ["img_001", "img_005", "img_014"],
+    "Urban100": ["img_001", "img_010", "img_076"]
+  }
+}

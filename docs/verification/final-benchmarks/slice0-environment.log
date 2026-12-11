@@ -1,0 +1,36 @@
+2026-12-11T12:30:47+08:00
+aarch64
+Python 3.11.10
+/usr/local/Ascend/cann-8.5.2
+/usr/local/Ascend/cann/share/info/runtime/version.info
+Version=8.5.2
+version_dir=cann
+timestamp=20250725_000000000
+/usr/local/Ascend/cann/share/info/ge-executor/version.info
+Version=8.5.2
+version_dir=cann
+required_package_runtime_version="8.5"
+required_package_hcomm_version="8.5"
+required_package_asc-devkit_version="8.5"
+required_package_bisheng-compiler_version="8.5"
+/usr/local/Ascend/cann/aarch64-linux/ascend_toolkit_install.info
+package_name=Ascend-cann-toolkit
+version=8.5.2
+innerversion=V100R001C25SPC005B220
+compatible_version=[V100R001C15],[V100R001C18],[V100R001C19],[V100R001C20],[V100R001C21],[V100R001C23]
+arch=aarch64
+os=linux
++------------------------------------------------------------------------------------------------+
+| npu-smi 25.5.1                   Version: 25.5.1                                               |
++---------------------------+---------------+----------------------------------------------------+
+| NPU   Name                | Health        | Power(W)    Temp(C)           Hugepages-Usage(page)|
+| Chip                      | Bus-Id        | AICore(%)   Memory-Usage(MB)  HBM-Usage(MB)        |
++===========================+===============+====================================================+
+| 0     910B3               | OK            | 100.6       50                0    / 0             |
+| 0                         | 0000:C1:00.0  | 0           0    / 0          6525 / 65536         |
++===========================+===============+====================================================+
++---------------------------+---------------+----------------------------------------------------+
+| NPU     Chip              | Process id    | Process name             | Process memory(MB)      |
++===========================+===============+====================================================+
+| No running processes found in NPU 0                                                            |
++===========================+===============+====================================================+

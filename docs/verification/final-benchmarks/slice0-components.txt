@@ -1,0 +1,2 @@
+PASS: eight shared views; frozen four-origin formula; lossless ROI and heatmap generation at 300 DPI.
+Actual DRCT-L forward calls: 0; benchmark image files used by component checks: 0.

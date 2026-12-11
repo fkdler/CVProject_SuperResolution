@@ -18,7 +18,7 @@ MARGIN, RAMP = 16, 48
 CONTROLS = ("official_d4", "hr_d4", "round13_psnr", "round13_ssim")
 
 
-def predict_origins(ms, model, image):
+def predict_origins(ms, model, image, *, keep_joint=True):
     from drct_ms.phase_ensemble import reflect_pad_from_origin
     from drct_ms.self_ensemble import ENSEMBLE_VIEWS, oriented_forward
 
@@ -38,24 +38,20 @@ def predict_origins(ms, model, image):
             prediction = oriented_forward(model, value, view)
             crop = prediction[:, :, top * scale:(top + height) * scale, left * scale:(left + width) * scale]
             total = crop if total is None else total + crop
-            if name == "diagonal":
+            if keep_joint and name == "diagonal":
                 # Match round 13's order of the sixteen additions for the control.
                 joint = joint + crop
             ms.runtime.synchronize()
-        if name == "origin":
+        if keep_joint and name == "origin":
             joint = total
         predictions[name] = total / counts
         seconds[name] = time.perf_counter() - started
-    return predictions, joint / (2 * counts), seconds
+    return predictions, joint / (2 * counts) if keep_joint else None, seconds
 
 
-def fused_outputs(ms, predictions, joint, hr):
+def origin_tapers(ms, original):
     from mindspore import ops
 
-    original = predictions["origin"]
-    diagonal = predictions["diagonal"]
-    horizontal = predictions["horizontal"]
-    vertical = predictions["vertical"]
     height, width = original.shape[-2:]
     y = ops.arange(0, height, 1, dtype=ms.float32).reshape((height, 1))
     x = ops.arange(0, width, 1, dtype=ms.float32).reshape((1, width))
@@ -64,22 +60,56 @@ def fused_outputs(ms, predictions, joint, hr):
     fade_x = ops.clip_by_value((dist_x - MARGIN) / RAMP, 0.0, 1.0)
     fade_y = ops.clip_by_value((dist_y - MARGIN) / RAMP, 0.0, 1.0)
     fade_both = ops.clip_by_value((ops.minimum(dist_x, dist_y) - MARGIN) / RAMP, 0.0, 1.0)
+    return fade_x, fade_y, fade_both
+
+
+def origin_shifts(predictions):
+    original = predictions["origin"]
+    return tuple(predictions[name] - original for name in ("horizontal", "vertical", "diagonal"))
+
+
+def axis_mix(shifts, tapers):
+    shift_x, shift_y, shift_diag = shifts
+    fade_x, fade_y, fade_both = tapers
+    return fade_x * shift_x + fade_y * shift_y + fade_both * shift_diag
+
+
+def normalized_axes(original, axis, tapers):
+    fade_x, fade_y, fade_both = tapers
+    return original + axis / (1 + fade_x + fade_y + fade_both)
+
+
+def four_origin_prediction(ms, model, image):
+    predictions, _, seconds = predict_origins(ms, model, image, keep_joint=False)
+    original = predictions["origin"]
+    tapers = origin_tapers(ms, original)
+    return normalized_axes(original, axis_mix(origin_shifts(predictions), tapers), tapers), seconds
+
+
+def fused_outputs(ms, predictions, joint, hr):
+    original = predictions["origin"]
+    diagonal = predictions["diagonal"]
+    horizontal = predictions["horizontal"]
+    vertical = predictions["vertical"]
+    tapers = origin_tapers(ms, original)
+    fade_x, fade_y, fade_both = tapers
     baseline_change = fade_both * (joint - original)
     yield "official_d4", original
     yield "hr_d4", hr
     yield "round13_psnr", original + baseline_change
     yield "round13_ssim", (original + hr) / 2 + baseline_change / 2
 
-    shift_x, shift_y, shift_diag = horizontal - original, vertical - original, diagonal - original
+    shifts = origin_shifts(predictions)
+    shift_x, shift_y, shift_diag = shifts
     yield "horizontal_taper", original + fade_x * shift_x / 2
     yield "vertical_taper", original + fade_y * shift_y / 2
     yield "four_equal", (original + diagonal + horizontal + vertical) / 4
     common = fade_both * (shift_x + shift_y + shift_diag)
-    axis = fade_x * shift_x + fade_y * shift_y + fade_both * shift_diag
+    axis = axis_mix(shifts, tapers)
     for name, result in (
         ("four_common", original + common / 4),
         ("four_axes", original + axis / 4),
-        ("four_normalized", original + axis / (1 + fade_x + fade_y + fade_both)),
+        ("four_normalized", normalized_axes(original, axis, tapers)),
     ):
         yield name, result
         yield f"hr_{name}", (hr + result) / 2

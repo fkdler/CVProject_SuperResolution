@@ -1,0 +1,199 @@
+{
+  "slice": 0,
+  "forward_calls": 0,
+  "elapsed_weight_checks_seconds": 0.9294259548187256,
+  "strict_parameter_tensors_each": 916,
+  "weights": {
+    "official": {
+      "stem": "drct_l_x4_params_ema",
+      "checkpoint_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+      "sidecar_sha256": "bcf0aeb80e5e705eea784e26abffd7ffa69eda60010bd42a6f56bf8b3e9f0f89"
+    },
+    "r26_a": {
+      "stem": "step512_A_model",
+      "checkpoint_sha256": "dcaf04be71ef5d48c5303850ba42070e8c5c0ec72761ed7e5a91ac06b5d9545c",
+      "sidecar_sha256": "a9af5bc534d4e4d0fc7607a1d99720258225a7ff2f20c414938c88427e2c7802"
+    },
+    "r26_b": {
+      "stem": "step512_B_model",
+      "checkpoint_sha256": "1f3f7a497a14b81a8026f9e90c006446d8f836bbc161bab34b175afaa16375f7",
+      "sidecar_sha256": "3621bf6314cf40f8358eacafc72aa80dc95c3203cbd3d972dbabae6010cac5f8"
+    }
+  },
+  "datasets": {
+    "Set5": {
+      "pairs": 5,
+      "verified_pngs": 10,
+      "manifest_sha256": "c0783de997d688a38384a03c83a17f98e55aba7e5b3688c08c2dbb4e3c0c72a9",
+      "largest_lr_by_area_hw": [
+        128,
+        128
+      ],
+      "modcrop_ids": [],
+      "source": {
+        "dataset": "Set5",
+        "scale": 4,
+        "repository": "https://github.com/jbhuang0604/SelfExSR",
+        "commit": "8f6dd8c1d20cb7e8792a7177b4f6fd677633f598",
+        "directory": "data/Set5/image_SRF_4",
+        "raw_root": "https://raw.githubusercontent.com/jbhuang0604/SelfExSR/8f6dd8c1d20cb7e8792a7177b4f6fd677633f598/data/Set5/image_SRF_4",
+        "count": 5,
+        "degradation": "Use the repository's pre-generated SRF4 LR PNGs without resizing; precise author generation settings are not independently reconstructed",
+        "role": "test only; no training or model selection"
+      }
+    },
+    "Set14": {
+      "pairs": 14,
+      "verified_pngs": 28,
+      "manifest_sha256": "dcb9719a0395f617dcb83a08d6ffd11d8bbb6b7577ebbe1b68d1c77cff595e05",
+      "largest_lr_by_area_hw": [
+        144,
+        180
+      ],
+      "modcrop_ids": [],
+      "source": {
+        "dataset": "Set14",
+        "scale": 4,
+        "repository": "https://github.com/jbhuang0604/SelfExSR",
+        "commit": "8f6dd8c1d20cb7e8792a7177b4f6fd677633f598",
+        "directory": "data/Set14/image_SRF_4",
+        "raw_root": "https://raw.githubusercontent.com/jbhuang0604/SelfExSR/8f6dd8c1d20cb7e8792a7177b4f6fd677633f598/data/Set14/image_SRF_4",
+        "count": 14,
+        "degradation": "Use the repository's pre-generated SRF4 LR PNGs without resizing; precise author generation settings are not independently reconstructed",
+        "role": "test only; no training or model selection"
+      }
+    },
+    "BSD100": {
+      "pairs": 100,
+      "verified_pngs": 200,
+      "manifest_sha256": "2c0f6995ffbaac5e5973eb6549e28b1e6d6776fe52cc2e7bd726c2b6e738b39a",
+      "largest_lr_by_area_hw": [
+        120,
+        80
+      ],
+      "modcrop_ids": [],
+      "source": {
+        "dataset": "BSD100",
+        "scale": 4,
+        "repository": "https://github.com/jbhuang0604/SelfExSR",
+        "commit": "8f6dd8c1d20cb7e8792a7177b4f6fd677633f598",
+        "directory": "data/BSD100/image_SRF_4",
+        "raw_root": "https://raw.githubusercontent.com/jbhuang0604/SelfExSR/8f6dd8c1d20cb7e8792a7177b4f6fd677633f598/data/BSD100/image_SRF_4",
+        "count": 100,
+        "degradation": "Use the repository's pre-generated SRF4 LR PNGs without resizing; precise author generation settings are not independently reconstructed",
+        "role": "test only; no training or model selection"
+      }
+    },
+    "Urban100": {
+      "pairs": 100,
+      "verified_pngs": 200,
+      "manifest_sha256": "1cc64824fef6d5bc2890c177aae610971a88de530f6b4deb7fb89922ee5e03cb",
+      "largest_lr_by_area_hw": [
+        240,
+        320
+      ],
+      "modcrop_ids": [],
+      "source": {
+        "dataset": "Urban100",
+        "scale": 4,
+        "repository": "https://github.com/jbhuang0604/SelfExSR",
+        "commit": "8f6dd8c1d20cb7e8792a7177b4f6fd677633f598",
+        "directory": "data/Urban100/image_SRF_4",
+        "raw_root": "https://raw.githubusercontent.com/jbhuang0604/SelfExSR/8f6dd8c1d20cb7e8792a7177b4f6fd677633f598/data/Urban100/image_SRF_4",
+        "count": 100,
+        "degradation": "Use the repository's pre-generated SRF4 LR PNGs without resizing; precise author generation settings are not independently reconstructed",
+        "role": "test only; no training or model selection"
+      }
+    },
+    "DIV2K-24": {
+      "pairs": 24,
+      "verified_pngs": 48,
+      "manifest_sha256": "855cd59b5bd193b8e2299dd2d58883e79578f2f483e0cb33f66ef03112a85497",
+      "largest_lr_by_area_hw": [
+        510,
+        405
+      ],
+      "modcrop_ids": [],
+      "source": "https://data.vision.ee.ethz.ch/cvl/DIV2K/"
+    }
+  },
+  "environment": {
+    "mindspore": "2.7.2",
+    "python": "3.11.10",
+    "machine": "aarch64",
+    "device": "Ascend",
+    "mode": "pynative",
+    "precision": "FP32 / HF32 off",
+    "conv_backend": "matmul_chunked"
+  },
+  "lock_sha256": "70e3f32c514f2f16f1ff91df2641b1c1684fe681f9e4cb1dcf76b2afc9cca51e",
+  "official_sha256": "146cfca01fd10398fc0ce1e52534b64f76af16dcebcfd9ae03235bcebbbb716b",
+  "source_sha256": {
+    "src/drct_ms/__init__.py": "0e834a505f961e124c5b25b0cebee59e819037fa768e7e9f34794272cd5e7c55",
+    "src/drct_ms/back_projection.py": "18592cc5fdb2dbd017f7cc5e659c23ba7f8dd0f2063f0d41d000d8a8bf6ef496",
+    "src/drct_ms/checkpoint.py": "836f100cdd951bb8fd598e17017de3135161c48d09ebb401e27ffb6cfcd46416",
+    "src/drct_ms/evaluation.py": "6978b749cdd02df9e7c18fbb1626bac0ffa0c6124b23c30dc9994decc8854944",
+    "src/drct_ms/models/__init__.py": "81c3d471a5dbf0bf3ff2bf1a5f647c5389e226016a563f156aba31f44a20c125",
+    "src/drct_ms/models/convolution.py": "56ecc9b382e5c9f1b2a9b74d6e15f4f8625ba4a8639d6af72ade53b0b192f7fb",
+    "src/drct_ms/models/detail_residual.py": "e394698a9591349925ed023d3ec32b04440d024422a9c4039bcd306b63f8e249",
+    "src/drct_ms/models/drct.py": "1e1cf88983931d508a74be36097caa283a04b45fa0983578311f6dd259a78428",
+    "src/drct_ms/models/feature_adapter.py": "2f8064680286a65d51d2b7598fa666c54c627d17efd18c99cbfd477251b2c703",
+    "src/drct_ms/models/fiper.py": "04da19e4b0e0cadff5bde608a8b64446d1353cf5c151504ac9cfad58d717cdc0",
+    "src/drct_ms/models/fiper_modulation.py": "10f3ee781fadafe8d40da366dabed6e66bf5aeb6f74a1d77233aac6ae62372bb",
+    "src/drct_ms/models/fiper_reconstruction.py": "471ddd2f585cf8b251fd3c38c090b5f13d449477392733f76013d64d5a452e96",
+    "src/drct_ms/models/fiper_training.py": "3b30d46453095ee16a4f2eaaa4bc337e7d6f45b2b6119aeded3c8deaeda9c7ac",
+    "src/drct_ms/models/geometry.py": "6da312794ca75c657d0d88636add860d4f2249936ca841a64c94214e1e9c13ba",
+    "src/drct_ms/models/overlap_attention.py": "11b35fc0bc9c671c20c5be637733cbf0d190d124e4a891e1b86168772bcfcc8a",
+    "src/drct_ms/models/patch_adapter.py": "0e385a3bc6be11f0457df9b5ed53d4d47d6a29d0e98ccb6fe4e20545bdf5f764",
+    "src/drct_ms/models/pointwise_retrieval.py": "101a0ceb04d431d93c97e4425bae5772669b3bde30232cf554ed4d1509a6c3d7",
+    "src/drct_ms/models/primitives.py": "81894e18f188c8111db82c91a7c21322b0164077682466d5c560d11e85550177",
+    "src/drct_ms/models/rdg_local_mix.py": "68b9f19727703137cb1eff225020e01eeb14889d9213b991792d44528be516f8",
+    "src/drct_ms/phase_ensemble.py": "6dcc34ff3f5d11eb22dcf3290567df0914602179402add7c2e632ab358c1c157",
+    "src/drct_ms/readout_calibration.py": "a7268eb449b8041958917be1d9a3d608ebd99971932f19f1fccbc3571ef6084d",
+    "src/drct_ms/runtime.py": "1d374a0cdf808136b1b5d271c075713fc88e3c8e6039e1fcd9336ed6a68ebae0",
+    "src/drct_ms/self_ensemble.py": "6123284e41b36727d440b18ef7d1a5acf80b3eb0c2d25dacb35b1bd0bcea1237",
+    "src/drct_ms/training.py": "16efff578fd3dc9a63ea832a3238e4955685f76e05b5047fb92ea0e06183ef91",
+    "src/drct_ms/training_data.py": "f7485a080ed745a9f9f0a6fec62232d3c8a95108925d91db80f6fa5a38b44f20",
+    "tools/experiment.py": "9a011f38a66c2a00f66da1bb878e81a0137257a5a3e1fe15a09c0ac5c5e95708",
+    "tools/experiment_data.py": "e09f0aa7d906038e2a0c5802211cdf627182d6fa9372fc28df348b37d54710d7",
+    "tools/evaluate_final_benchmarks.py": "32144f53e309cc82da9406b3e652914ee034ce1a8d351ace8cc8031aac3b5340",
+    "tools/final_benchmark_visuals.py": "b5685013ea072741c83d7b8be221104c4d41fd0c4242202bfcaee2a71fbabbe2",
+    "tools/study_d4_view_budget.py": "c4171dbdee7d73bc18cc4c4d7c24fe77bd2ad6c92efb53a00b49c62f4736d860",
+    "tools/study_d4_early_exit.py": "9e1c66fb07e738d0ecd070a9f57a70c50067fc5456a0de2a0e769fbe65300640",
+    "tools/study_multi_origin_fusion.py": "9402c2ee5035cbc2294f44ef23bfeb8620d8caee0bbbe6ba4ee50dec270d05ea"
+  },
+  "views": {
+    "single": [
+      0
+    ],
+    "hflip": [
+      0,
+      1
+    ],
+    "rotations3": [
+      0,
+      3,
+      6
+    ],
+    "rotations4": [
+      0,
+      3,
+      5,
+      6
+    ],
+    "d4": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "taper_hr": [
+    16,
+    48
+  ]
+}
