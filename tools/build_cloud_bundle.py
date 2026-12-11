@@ -7,11 +7,38 @@ from pathlib import Path
 import tarfile
 
 ROOT = Path(__file__).resolve().parents[1]
+FINAL_AUDIT = ROOT / "docs/verification/final-benchmarks"
+
+
+def digest(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def slice1_reference(directory):
+    audit = json.loads((FINAL_AUDIT / "slice1-audit.json").read_text(encoding="utf-8"))
+    receipt = dict(line.split()[::-1] for line in (FINAL_AUDIT / "slice1-records.sha256").read_text().splitlines())
+    manifest = "slice1-run/slice1-members.json"
+    roles = {"bicubic", "gt", "single", "d4", "r26_b"}
+    expected = {record["reports"]["official"]["path"]: record["reports"]["official"]["sha256"]
+                for record in audit["datasets"].values()}
+    manifest_path = directory / manifest
+    if digest(manifest_path) != receipt["slice1-members.json"]:
+        raise ValueError("Slice 1 reference manifest differs from the audited archive")
+    members = {row["path"]: row["sha256"] for row in json.loads(manifest_path.read_text(encoding="utf-8"))}
+    expected.update({path: members[path] for path in audit["visuals"] if Path(path).stem in roles})
+    expected[manifest] = receipt["slice1-members.json"]
+    for name, sha in expected.items():
+        path = (directory / name).resolve()
+        if not path.is_relative_to(directory) or digest(path) != sha:
+            raise ValueError(f"Slice 1 reference differs from the audited archive: {name}")
+    return sorted(expected)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / "experiments/cloud_source.tar")
+    parser.add_argument("--slice1-results", type=Path, help="Include the audited slice 1 merge inputs for a new volume")
     args = parser.parse_args()
     selected = set()
     for directory in ("src", "tools", "tests", "configs"):
@@ -55,6 +82,9 @@ def main():
         "docs/verification/stage3/params_diagnostic_report.json",
         "docs/verification/stage3/params_alignment.json",
         "docs/verification/stage3/params_conversion.json",
+        "docs/verification/final-benchmarks/slice1-audit.json",
+        "docs/verification/final-benchmarks/slice1-records.sha256",
+        "docs/verification/stage5/14-multi-origin-fusion/set14.json",
         "docs/verification/ascend_stage2/alignment_pynative_matmul.json",
         "docs/verification/ascend_stage2/alignment_graph_matmul.json",
         "docs/verification/ascend_stage2/drct_l_x4_params_ema.json",
@@ -73,15 +103,19 @@ def main():
         if not path.is_file():
             raise FileNotFoundError(path)
         selected.add(path)
+    reference = args.slice1_results.resolve() if args.slice1_results else None
+    reference_names = slice1_reference(reference) if reference else []
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with tarfile.open(args.output, "w") as archive:
         for path in sorted(selected):
             archive.add(path, arcname="drct_ms/" + path.relative_to(ROOT).as_posix(), recursive=False)
-    with args.output.open("rb") as stream:
-        digest = hashlib.file_digest(stream, "sha256").hexdigest()
-    report = {"artifact": args.output.name, "sha256": digest, "bytes": args.output.stat().st_size,
+        for name in reference_names:
+            archive.add(reference / name, arcname="slice1-reference/" + name, recursive=False)
+    report = {"artifact": args.output.name, "sha256": digest(args.output), "bytes": args.output.stat().st_size,
               "includes_weights": False, "includes_frameworks": False,
               "files": [p.relative_to(ROOT).as_posix() for p in sorted(selected)]}
+    if reference_names:
+        report["slice1_reference_files"] = reference_names
     args.output.with_suffix(".json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2))
 

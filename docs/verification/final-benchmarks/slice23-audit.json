@@ -1,0 +1,321 @@
+{
+  "status": "complete",
+  "scope": "slices 2 and 3",
+  "started": "2026-12-11T14:50:26+08:00",
+  "workers_finished": "2026-12-11T15:11:36+08:00",
+  "finished": "2026-12-11T15:11:49+08:00",
+  "worker_wall_seconds": 1270,
+  "wall_seconds": 1283,
+  "images": 232,
+  "nominal_forward_calls": 7424,
+  "num_shards": 4,
+  "shards": [
+    {
+      "index": 0,
+      "images": 58,
+      "lr_area": 2601572,
+      "sha256": "cf127adb70611abaa1f1783d3662d0aee8cdac2effdf784f62728a92451915df",
+      "view_seconds_sum": 1148.493802563171
+    },
+    {
+      "index": 1,
+      "images": 58,
+      "lr_area": 2545670,
+      "sha256": "d11fff3c6b40e08a05897daf1a7e2a3d59753fc0a5bf6d549f77231c6af9d4b3",
+      "view_seconds_sum": 1144.7987562110648
+    },
+    {
+      "index": 2,
+      "images": 58,
+      "lr_area": 2522360,
+      "sha256": "2548bb439712f29829cb1d0f35ff6a69ff51c1b4ea7cbcaae3decfd873c56268",
+      "view_seconds_sum": 1141.3710019118153
+    },
+    {
+      "index": 3,
+      "images": 58,
+      "lr_area": 2491716,
+      "sha256": "79f887994a1d7e69c0b72d90d5578ec11f5bf4a8a71345d53db30fd9cf7d5517",
+      "view_seconds_sum": 1190.9670520219952
+    }
+  ],
+  "datasets": {
+    "Set5": {
+      "images": 5,
+      "scope": "full_dataset",
+      "report": "reports/Set5/four_normalized/report.json",
+      "summary": {
+        "psnr": 33.359790479222355,
+        "ssim": 0.907650945955252,
+        "delta_psnr": 0.09644410640218837,
+        "delta_ssim": 0.00095580820917327,
+        "view_seconds_total": 47.414704971713945
+      },
+      "vs_single": {
+        "delta_psnr": 0.09644410640218837,
+        "delta_ssim": 0.00095580820917327,
+        "psnr_improved": 5,
+        "ssim_improved": 5
+      },
+      "vs_d4": {
+        "delta_psnr": 0.017920997467468426,
+        "delta_ssim": 8.542197086185422e-05,
+        "psnr_improved": 5,
+        "ssim_improved": 3
+      }
+    },
+    "BSD100": {
+      "images": 100,
+      "scope": "full_dataset",
+      "report": "reports/BSD100/four_normalized/report.json",
+      "summary": {
+        "psnr": 28.162040158641744,
+        "ssim": 0.754825608753966,
+        "delta_psnr": 0.049231996208587106,
+        "delta_ssim": 0.001098787221123766,
+        "view_seconds_total": 918.9823366447818
+      },
+      "vs_single": {
+        "delta_psnr": 0.049231996208587106,
+        "delta_ssim": 0.001098787221123766,
+        "psnr_improved": 98,
+        "ssim_improved": 97
+      },
+      "vs_d4": {
+        "delta_psnr": 0.008348643680865351,
+        "delta_ssim": 0.00021850933393278982,
+        "psnr_improved": 85,
+        "ssim_improved": 83
+      }
+    },
+    "DIV2K-24": {
+      "images": 24,
+      "scope": "full_dataset",
+      "report": "reports/DIV2K-24/four_normalized/report.json",
+      "summary": {
+        "psnr": 30.550776992612914,
+        "ssim": 0.8340418716553485,
+        "delta_psnr": 0.06290662652249246,
+        "delta_ssim": 0.001084463761023724,
+        "view_seconds_total": 1717.635015756241
+      },
+      "vs_single": {
+        "delta_psnr": 0.06290662652249246,
+        "delta_ssim": 0.001084463761023724,
+        "psnr_improved": 24,
+        "ssim_improved": 24
+      },
+      "vs_d4": {
+        "delta_psnr": 0.010897686349413238,
+        "delta_ssim": 0.00018714427849560641,
+        "psnr_improved": 24,
+        "ssim_improved": 24
+      }
+    },
+    "Set14": {
+      "images": 3,
+      "scope": "visuals_only",
+      "report": "reports/Set14/four_normalized-visuals/report.json",
+      "summary": {
+        "psnr": 25.503540543242135,
+        "ssim": 0.712121937533999,
+        "delta_psnr": 0.07179020702309913,
+        "delta_ssim": 0.0018812095987205495,
+        "view_seconds_total": 30.75832106405869
+      },
+      "vs_single": {
+        "delta_psnr": 0.07179020702309913,
+        "delta_ssim": 0.0018812095987205495,
+        "psnr_improved": 3,
+        "ssim_improved": 3
+      },
+      "vs_d4": {
+        "delta_psnr": 0.010508665588406055,
+        "delta_ssim": 0.0004044186387902234,
+        "psnr_improved": 3,
+        "ssim_improved": 3
+      }
+    },
+    "Urban100": {
+      "images": 100,
+      "scope": "full_dataset",
+      "report": "reports/Urban100/four_normalized/report.json",
+      "summary": {
+        "psnr": 29.027461619869918,
+        "ssim": 0.8527118212133835,
+        "delta_psnr": 0.24548821143018135,
+        "delta_ssim": 0.00337835194419835,
+        "view_seconds_total": 1910.8402342712507
+      },
+      "vs_single": {
+        "delta_psnr": 0.24548821143018135,
+        "delta_ssim": 0.00337835194419835,
+        "psnr_improved": 100,
+        "ssim_improved": 100
+      },
+      "vs_d4": {
+        "delta_psnr": 0.03713251174118444,
+        "delta_ssim": 0.0004871735206093486,
+        "psnr_improved": 96,
+        "ssim_improved": 97
+      }
+    }
+  },
+  "historical_set14_exact_psnr_ssim_images": 3,
+  "source_archive_sha256": "0f758e0970207b5efea3864635f67aef583945d71fa56d8ee84cda3e0c799e07",
+  "new_pngs": [
+    "visuals/Set14/img_001/four_normalized.png",
+    "visuals/Set14/img_001/heatmap_four_normalized.png",
+    "visuals/Set14/img_001/heatmap_r26_b.png",
+    "visuals/Set14/img_001/roi_comparison.png",
+    "visuals/Set14/img_001/roi_locator.png",
+    "visuals/Set14/img_005/four_normalized.png",
+    "visuals/Set14/img_005/heatmap_four_normalized.png",
+    "visuals/Set14/img_005/heatmap_r26_b.png",
+    "visuals/Set14/img_005/roi_comparison.png",
+    "visuals/Set14/img_005/roi_locator.png",
+    "visuals/Set14/img_014/four_normalized.png",
+    "visuals/Set14/img_014/heatmap_four_normalized.png",
+    "visuals/Set14/img_014/heatmap_r26_b.png",
+    "visuals/Set14/img_014/roi_comparison.png",
+    "visuals/Set14/img_014/roi_locator.png",
+    "visuals/Urban100/img_001/four_normalized.png",
+    "visuals/Urban100/img_001/heatmap_four_normalized.png",
+    "visuals/Urban100/img_001/heatmap_r26_b.png",
+    "visuals/Urban100/img_001/roi_comparison.png",
+    "visuals/Urban100/img_001/roi_locator.png",
+    "visuals/Urban100/img_010/four_normalized.png",
+    "visuals/Urban100/img_010/heatmap_four_normalized.png",
+    "visuals/Urban100/img_010/heatmap_r26_b.png",
+    "visuals/Urban100/img_010/roi_comparison.png",
+    "visuals/Urban100/img_010/roi_locator.png",
+    "visuals/Urban100/img_076/four_normalized.png",
+    "visuals/Urban100/img_076/heatmap_four_normalized.png",
+    "visuals/Urban100/img_076/heatmap_r26_b.png",
+    "visuals/Urban100/img_076/roi_comparison.png",
+    "visuals/Urban100/img_076/roi_locator.png"
+  ],
+  "files": {
+    "reports/BSD100/four_normalized/per_image.csv": "6772a8659b0b198c39e99fc021606f30d92f7c931150e1ad158d998fca8eb35e",
+    "reports/BSD100/four_normalized/report.json": "05cf3eed923ac501391fbd14815d6cf97f20b498fd6a29d78d0b864b05a56fbe",
+    "reports/DIV2K-24/four_normalized/per_image.csv": "420181b4abb0c3148a643ae4304999417fd0b9a12c0ff5c2ff6d91e50b84cca4",
+    "reports/DIV2K-24/four_normalized/report.json": "d2c3603e780e0ba98a6a54723feae079aab917de68bc84b06f889484ff9e6b35",
+    "reports/Set14/four_normalized-visuals/per_image.csv": "6049e40e54a93bd4d5f3931a7b3957ece742674fdcdd3fde6145d5847f3f55f3",
+    "reports/Set14/four_normalized-visuals/report.json": "88d84bed805e703b1878b15685aa3f74cecbda7409c45267ec268af3d9bb23cd",
+    "reports/Set5/four_normalized/per_image.csv": "e81fbe3699aba94c16c590a9f7b342b352cc13546b3521b95c0d6c5f82225818",
+    "reports/Set5/four_normalized/report.json": "bbddea90fcd42bb7cf1a6809bdd07ad96e4377ab0bd5b2eb160218a8843e1151",
+    "reports/Urban100/four_normalized/per_image.csv": "b5b27043acac59c66db59057aea53195631314009733e5d4526f9d6fb50f5ced",
+    "reports/Urban100/four_normalized/report.json": "89cca0e5b0cc3fafd22c3f24bc648e7b04a57c079efda715ccfed445fcfe0856",
+    "visuals/Set14/img_001/bicubic.png": "6af324a649cda5e5458ea593125ecab626350b5423c67df7e7bd8980024b1e22",
+    "visuals/Set14/img_001/d4.png": "51be9d1ba35bdd1ea96ee9800e34c5875a22c246b68688887476f3b52a4abf24",
+    "visuals/Set14/img_001/four_normalized.png": "0ccbb11c1459c8ed1f12e5e9129ea28c72bad7492a51b902e085d02eba1e0386",
+    "visuals/Set14/img_001/gt.png": "5b234a9c8b13154ee0ac4f98fde693862c94f702f9e5980f36b78da4848d798d",
+    "visuals/Set14/img_001/heatmap_four_normalized.png": "f5e0a7cb0a84aea6abbaae941ecae03b06dc8e2e0f633a3abbc9a2043b688291",
+    "visuals/Set14/img_001/heatmap_r26_b.png": "f173affa173535a2eb32f822c22609b87e26d74dd35e3b506bb2b92a1129d3b6",
+    "visuals/Set14/img_001/r26_b.png": "2f07326a0be609f505db7e1a46b50ea0094b0dff0406b01fa989b1917a00f85a",
+    "visuals/Set14/img_001/roi_comparison.png": "85c9d130feb0eb06a367f3158116cb2a141fd6f77ad2893f7fc5b5700956f9c7",
+    "visuals/Set14/img_001/roi_locator.png": "11956019afd15e799be3173062b78b5b92834a7d2c4e06156316bd5702378163",
+    "visuals/Set14/img_001/single.png": "b387d4fb9582b0d2f0728a06b3dd03bea1b510edbb1e153afe2213acdb553f2f",
+    "visuals/Set14/img_001/visuals.json": "06f6af0fa35404b0a19d276ba0e1470464b898e56ac6a113e3719ef65c3d793e",
+    "visuals/Set14/img_005/bicubic.png": "ea9fb7619194ac213a6d2d5cc64f2777bc33654d7c9c46e8eb1596fea2cd23af",
+    "visuals/Set14/img_005/d4.png": "a855fefcb0a5334976b880665a27f73956a1f1c485c1a5006ff8f9adf40f0006",
+    "visuals/Set14/img_005/four_normalized.png": "0c099fd6a3312edb4e0da8ffe3fc5a0ffbaf6515c955fd5361c2039f1ce9befb",
+    "visuals/Set14/img_005/gt.png": "d4129816fac8b4f2a2768b6d34e59b321362d259261e83c531a4e1da3395e610",
+    "visuals/Set14/img_005/heatmap_four_normalized.png": "3d2e01e1d201307bceea2f2c3978cd8d4c15ddd3eccf49e9d7d9a962d1299976",
+    "visuals/Set14/img_005/heatmap_r26_b.png": "cd0bce115679eb30c41ee9b73837db87a2ea39d7a4a210282926c02b7ac274ff",
+    "visuals/Set14/img_005/r26_b.png": "eecf97cc4db8c0dbf8f322e5eac8ca10042a66c5468c6cda0a739cd12708b2a7",
+    "visuals/Set14/img_005/roi_comparison.png": "42be1454355567c2f5785b82d48c9fd1eb23043ff895fdf941652981f5646dc4",
+    "visuals/Set14/img_005/roi_locator.png": "f18b8cc8086428f214e9c4b50f7051dc233ec53052a1cfe8a4dfe06c2059f306",
+    "visuals/Set14/img_005/single.png": "b268ac9fef762124b78d6053ccb79c38307f9341c6b7a9665dedd3f87d321c9e",
+    "visuals/Set14/img_005/visuals.json": "2ff29499b125defb1f06cfb35e1bb1678b69353b97244184b02887b0e8206df4",
+    "visuals/Set14/img_014/bicubic.png": "dd08f6b2ae9704c776eba921b7772130cbe28d40f12fa24a33a1e9b0562e311a",
+    "visuals/Set14/img_014/d4.png": "7b402bb0fe095c6481e6bb234710bd1b95907ef9a2b63dcf5eb377884468470a",
+    "visuals/Set14/img_014/four_normalized.png": "0c6503648349871e1673b4ba9c27e14235f61c98aa9514be019a8191cb4c853e",
+    "visuals/Set14/img_014/gt.png": "e89f14e244dbbfc8df6fdcf65b29bf0a6014622b211c066eabeaa68748fd72e8",
+    "visuals/Set14/img_014/heatmap_four_normalized.png": "4441e786b9963a0ff1aca6bf09f7298a65c37bb42c419224624b62c0a383d115",
+    "visuals/Set14/img_014/heatmap_r26_b.png": "0bfe707378965cc906b9020068cb6debf053bc07481a26049f5f9fb3cc7f0c15",
+    "visuals/Set14/img_014/r26_b.png": "9ac063be3853962ffa0e4802ba3a57ea363d0b1ec6c8f7008f995e5f5c2c3f87",
+    "visuals/Set14/img_014/roi_comparison.png": "ed628e03d4f4bff1d33790c09ca5f3a47d7eac7c6207a25a3e600d8ac96ffa74",
+    "visuals/Set14/img_014/roi_locator.png": "35d53a01890599b2ea84e77b9254bdd592fd2ff50b9e5cc4c59ab81ee2167e2c",
+    "visuals/Set14/img_014/single.png": "12e96b9d45418be2d371a814abaf2bdbf039df9e08df2d72848dc86a92cb654c",
+    "visuals/Set14/img_014/visuals.json": "cf5102f9fa4aabeb88687d025e28f55f109e3fccf25840c215461452094158c3",
+    "visuals/Urban100/img_001/bicubic.png": "4d86eba60a439d4aec2c792ba9adfadfc12eac710f47ce23d5297e0dbe3f8a58",
+    "visuals/Urban100/img_001/d4.png": "e8f1140577981b4f7aca265214ab8d1ab5ef55854308059741097bb9cc2f774f",
+    "visuals/Urban100/img_001/four_normalized.png": "468554c76080ba2324905569cf0e69f7158a538a25e924f5e6c0461b9339e754",
+    "visuals/Urban100/img_001/gt.png": "f50c9f24feb0c1a526e76ed8d549a182ce5832244e673187cd63cd799c69ca36",
+    "visuals/Urban100/img_001/heatmap_four_normalized.png": "d029747d93a84eccc8f62b840d47c187865511b933b0d16ee53a5458a485408a",
+    "visuals/Urban100/img_001/heatmap_r26_b.png": "dfc23175d6c3fbe4321d1f62e0d5109878a6dbdd3132d98890a08671d9220d59",
+    "visuals/Urban100/img_001/r26_b.png": "4a0ce4b762467cb6b63ddbef6a282e02e28d497b38953affbd3adadd1db69b1c",
+    "visuals/Urban100/img_001/roi_comparison.png": "da0455b6c9f578aa902ff357c5ee544028a4ba9857d6c13e55d1ec9ded95abc9",
+    "visuals/Urban100/img_001/roi_locator.png": "ce40642244f6aaeb015ebc49643e3b3a8834e2ce0f5298a4295dcaeaf5482c95",
+    "visuals/Urban100/img_001/single.png": "601b53e4bb6600bd7fd41dce2eb25d0fbf315998661f220287b5e405e51fa1e9",
+    "visuals/Urban100/img_001/visuals.json": "5a2e502a332aa9e9151ef2eea2983f334f3775a8d6dc256cbfb8300ef9cca929",
+    "visuals/Urban100/img_010/bicubic.png": "acf9b446e758d541eab8d7d5003c9c821eac2470a01cc9f627c4921b3be5649d",
+    "visuals/Urban100/img_010/d4.png": "b6a1e0ce1a4708fb08dc0250a10ad976be4d4a97924ce165cbe9cba90d5940c6",
+    "visuals/Urban100/img_010/four_normalized.png": "a16062851a58c8939e76d06c960c6c4a11d9e8217eca01fe76a9cd5696c519e6",
+    "visuals/Urban100/img_010/gt.png": "c6275f189f033c0373fae9782c7d2c2b849222cb7487063f001f1b9ad0cd4f61",
+    "visuals/Urban100/img_010/heatmap_four_normalized.png": "075fc61a70db1f476b18e780986d7e18164a828f629bfc6decb55657ff3f896a",
+    "visuals/Urban100/img_010/heatmap_r26_b.png": "2452e8b321c79ddc1306fbcf22efcfe31693290c89f445afff9f7354377b53da",
+    "visuals/Urban100/img_010/r26_b.png": "054836de2aeea8ea56a6f5fafe2a2050f77c0d7d5499ab7f2b4c0a8c0346af7a",
+    "visuals/Urban100/img_010/roi_comparison.png": "144790ae87b02fccba457bc89b2dfb4129cbe4bf9c1aa84f8cd87442497a2e53",
+    "visuals/Urban100/img_010/roi_locator.png": "b9dd0389a589f49e6899e93f0b4931a05fdbf048647513037a0e50c27ff2ff34",
+    "visuals/Urban100/img_010/single.png": "6ed6970da77bdf09384e4e761aff5f42d49ead61b8324d19045196d8b823970f",
+    "visuals/Urban100/img_010/visuals.json": "580276b6618f22d15a9fd279c458aaea90350e23743c96d48f7e3809a863e6ca",
+    "visuals/Urban100/img_076/bicubic.png": "56cd9b3cd35bf426c6520738adc27d1da06be4dafad11aabc41c24b7051f1bf2",
+    "visuals/Urban100/img_076/d4.png": "eae9aad99f4a5fdbc431028059391d04b3a512041e9f568f9c80b1195d1c35dd",
+    "visuals/Urban100/img_076/four_normalized.png": "ca90e89d47c297655726b5859e991eff95f0e9fcf9763905defdd1ba5498ff1f",
+    "visuals/Urban100/img_076/gt.png": "ec032abb5e0dd2139ccb57deb64c9569a7703757296b147f20292c4aa1b29665",
+    "visuals/Urban100/img_076/heatmap_four_normalized.png": "483c5f9acdbb6a12ceef702e664fc8c0fabb59c5ae5edb8c9c0b380b03f9f2d3",
+    "visuals/Urban100/img_076/heatmap_r26_b.png": "0aa3582e5dc8de6585b68d14a16a9c9fa52736b4be6f6faee72a4f04ded35053",
+    "visuals/Urban100/img_076/r26_b.png": "2a1c6b4d16aa6299fc07191458e59d2ba497436a3ef810c398d4229cd97206d0",
+    "visuals/Urban100/img_076/roi_comparison.png": "091c26384ba5c52665c366011940a228b850a5418599cc1e4337dc1807eb7715",
+    "visuals/Urban100/img_076/roi_locator.png": "ffa2a0d5c5694bf859bdd29b88e3a4cb01de3a694179c9e153abb67c17ecedf7",
+    "visuals/Urban100/img_076/single.png": "425f148aa762318d79fb5d5c4f39b511929ae4de2c95035269dc555bf07383d8",
+    "visuals/Urban100/img_076/visuals.json": "687511b38c056a083e21d830b4e9ccadab4138dfa4383dc8d6d6ce1833df699b"
+  },
+  "area_spread_over_minimum": 0.04408849162585149,
+  "environment": {
+    "mindspore": "2.7.2",
+    "python": "3.11.10",
+    "machine": "aarch64",
+    "device": "Ascend",
+    "mode": "pynative",
+    "precision": "FP32 / HF32 off",
+    "conv_backend": "matmul_chunked"
+  },
+  "source_sha256": {
+    "src/drct_ms/__init__.py": "0e834a505f961e124c5b25b0cebee59e819037fa768e7e9f34794272cd5e7c55",
+    "src/drct_ms/back_projection.py": "18592cc5fdb2dbd017f7cc5e659c23ba7f8dd0f2063f0d41d000d8a8bf6ef496",
+    "src/drct_ms/checkpoint.py": "836f100cdd951bb8fd598e17017de3135161c48d09ebb401e27ffb6cfcd46416",
+    "src/drct_ms/evaluation.py": "6978b749cdd02df9e7c18fbb1626bac0ffa0c6124b23c30dc9994decc8854944",
+    "src/drct_ms/models/__init__.py": "81c3d471a5dbf0bf3ff2bf1a5f647c5389e226016a563f156aba31f44a20c125",
+    "src/drct_ms/models/convolution.py": "56ecc9b382e5c9f1b2a9b74d6e15f4f8625ba4a8639d6af72ade53b0b192f7fb",
+    "src/drct_ms/models/detail_residual.py": "e394698a9591349925ed023d3ec32b04440d024422a9c4039bcd306b63f8e249",
+    "src/drct_ms/models/drct.py": "1e1cf88983931d508a74be36097caa283a04b45fa0983578311f6dd259a78428",
+    "src/drct_ms/models/feature_adapter.py": "2f8064680286a65d51d2b7598fa666c54c627d17efd18c99cbfd477251b2c703",
+    "src/drct_ms/models/fiper.py": "04da19e4b0e0cadff5bde608a8b64446d1353cf5c151504ac9cfad58d717cdc0",
+    "src/drct_ms/models/fiper_modulation.py": "10f3ee781fadafe8d40da366dabed6e66bf5aeb6f74a1d77233aac6ae62372bb",
+    "src/drct_ms/models/fiper_reconstruction.py": "471ddd2f585cf8b251fd3c38c090b5f13d449477392733f76013d64d5a452e96",
+    "src/drct_ms/models/fiper_training.py": "3b30d46453095ee16a4f2eaaa4bc337e7d6f45b2b6119aeded3c8deaeda9c7ac",
+    "src/drct_ms/models/geometry.py": "6da312794ca75c657d0d88636add860d4f2249936ca841a64c94214e1e9c13ba",
+    "src/drct_ms/models/overlap_attention.py": "11b35fc0bc9c671c20c5be637733cbf0d190d124e4a891e1b86168772bcfcc8a",
+    "src/drct_ms/models/patch_adapter.py": "0e385a3bc6be11f0457df9b5ed53d4d47d6a29d0e98ccb6fe4e20545bdf5f764",
+    "src/drct_ms/models/pointwise_retrieval.py": "101a0ceb04d431d93c97e4425bae5772669b3bde30232cf554ed4d1509a6c3d7",
+    "src/drct_ms/models/primitives.py": "81894e18f188c8111db82c91a7c21322b0164077682466d5c560d11e85550177",
+    "src/drct_ms/models/rdg_local_mix.py": "68b9f19727703137cb1eff225020e01eeb14889d9213b991792d44528be516f8",
+    "src/drct_ms/phase_ensemble.py": "6dcc34ff3f5d11eb22dcf3290567df0914602179402add7c2e632ab358c1c157",
+    "src/drct_ms/readout_calibration.py": "a7268eb449b8041958917be1d9a3d608ebd99971932f19f1fccbc3571ef6084d",
+    "src/drct_ms/runtime.py": "1d374a0cdf808136b1b5d271c075713fc88e3c8e6039e1fcd9336ed6a68ebae0",
+    "src/drct_ms/self_ensemble.py": "6123284e41b36727d440b18ef7d1a5acf80b3eb0c2d25dacb35b1bd0bcea1237",
+    "src/drct_ms/training.py": "16efff578fd3dc9a63ea832a3238e4955685f76e05b5047fb92ea0e06183ef91",
+    "src/drct_ms/training_data.py": "f7485a080ed745a9f9f0a6fec62232d3c8a95108925d91db80f6fa5a38b44f20",
+    "tools/experiment.py": "9a011f38a66c2a00f66da1bb878e81a0137257a5a3e1fe15a09c0ac5c5e95708",
+    "tools/experiment_data.py": "e09f0aa7d906038e2a0c5802211cdf627182d6fa9372fc28df348b37d54710d7",
+    "tools/evaluate_final_benchmarks.py": "76fea610448b2391a3fd8dac179176a5cb16d4ba7be2db5f47a5428d185f2d14",
+    "tools/final_benchmark_visuals.py": "b5685013ea072741c83d7b8be221104c4d41fd0c4242202bfcaee2a71fbabbe2",
+    "tools/study_d4_view_budget.py": "c4171dbdee7d73bc18cc4c4d7c24fe77bd2ad6c92efb53a00b49c62f4736d860",
+    "tools/study_d4_early_exit.py": "9e1c66fb07e738d0ecd070a9f57a70c50067fc5456a0de2a0e769fbe65300640",
+    "tools/study_multi_origin_fusion.py": "9402c2ee5035cbc2294f44ef23bfeb8620d8caee0bbbe6ba4ee50dec270d05ea",
+    "tools/final_benchmark_shards.py": "ac8d5a654267430c407112f6cf2702be06b0103e539f31216c3b0ba7cf45cf5c"
+  }
+}
