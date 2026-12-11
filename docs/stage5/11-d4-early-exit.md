@@ -66,3 +66,17 @@ python -u -m tools.study_d4_early_exit --output "$run"
 三视角在这一档尺寸的 p50 降低 25.10%。固定三视角适合对延迟要求更高的档位，四旋转适合优先保留画质。若要继续研究图像路由，当前 0°、180° 起步且只选择两次或四次前向的结果给出了很小的理想增益，值得改变分配粒度或候选视角。 [独立采样、冻结条件和对照审计](../verification/stage5/11-d4-early-exit/followup_audit.json)
 
 2026-11-28 的云端连接与实验窗口为 16:38:32 至 16:53:32（北京时间），约 15 分钟。结束时确认 NPU 无运行进程。执行源码包的 SHA-256 为 `e2ebb40d2cedcf8bf34e180d795c1cc295505dc609f6be054440a8696c2d42d1`。完整阈值拟合、验证报告、冻结 Set14 和独立测速的执行脚本与日志在 `experiments/11-d4-early-exit/run01/records_run01.tar.gz`，本地与云端 SHA-256 均为 `11adfe49e4bd411b764580410f82dd02c550ed10f365cd18011ed3af5fcec8fd`。本地纯文本静态检查覆盖 65 个 Python 文件。 [运行环境](../verification/stage5/11-d4-early-exit/environment.json) · [退出时 NPU 状态](../verification/stage5/11-d4-early-exit/after_followup_npu.log)
+
+## 结题补测片 1
+
+五个基准沿用冻结的固定三视角 `[0,3,6]`，即 0°、180° 和逆时针 90°。时间来自共享视角前向。
+
+| 基准 | 图数 | 三视角 PSNR / SSIM | ΔPSNR（dB） | 平均前向时间（s） |
+| --- | --- | --- | --- | --- |
+| Set5 | 5 | 33.32909 / 0.9074127 | +0.06574 | 3.069 |
+| Set14 | 14 | 29.62724 / 0.8016562 | +0.04741 | 1.069 |
+| BSD100 | 100 | 28.14693 / 0.7544705 | +0.03412 | 0.977 |
+| Urban100 | 100 | 28.94980 / 0.8516638 | +0.16782 | 1.695 |
+| DIV2K-24 | 24 | 30.53142 / 0.8337000 | +0.04355 | 6.406 |
+
+[片 1 五基准汇总](../final_report_slice1.md) · [验收与逐图路径](../verification/final-benchmarks/slice1-audit.json)
